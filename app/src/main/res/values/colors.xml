@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_night">#FFFFE7C2</color>
+    <color name="brand_violet">#FF2B1766</color>
+    <color name="brand_magenta">#FFFF3FA4</color>
+    <color name="brand_cyan">#FF3FE0FF</color>
+    <color name="brand_gold">#FFFFC93C</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "cam_h": 4.0,
+  "focal": 2400.0,
+  "ground_scale": 2.0,
+  "ground_y0": 1560.0,
+  "horizon_row": 1580.0,
+  "lip_depth": 18.6053547778538,
+  "lip_row": 2070.0,
+  "planet": 2,
+  "tod": 1
+}

@@ -1,0 +1,187 @@
+package com.ngstudio.blobfall
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.View
+import android.widget.FrameLayout
+import androidx.activity.addCallback
+import androidx.activity.enableEdgeToEdge
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.fragment.app.FragmentActivity
+import androidx.core.view.ViewCompat
+import com.ngstudio.blobfall.bridge.BlastBridge
+import com.ngstudio.blobfall.bridge.SafeArea
+import org.godotengine.godot.Godot
+import org.godotengine.godot.GodotFragment
+import org.godotengine.godot.GodotHost
+import org.godotengine.godot.plugin.GodotPlugin
+import org.godotengine.godot.utils.ProcessPhoenix
+import java.lang.ref.WeakReference
+
+/**
+ * The only game Activity. Two layers:
+ * - bottom: the Godot engine (one fragment for the app's lifetime), used ONLY for the battle playground
+ *   (cannon, rover, falling Gloobs, effects);
+ * - top: the native Jetpack Compose app (every menu, plus the HUD and panels drawn over the playground).
+ * Godot idles behind the menus and starts a battle when [com.ngstudio.blobfall.bridge.BattleLink] tells it to.
+ */
+class MainActivity : FragmentActivity(), GodotHost {
+
+    private var godotFragment: GodotFragment? = null
+    private var bridge: BlastBridge? = null
+
+    @Volatile
+    var uiReady = false
+    lateinit var audio: com.ngstudio.blobfall.audio.MenuAudio
+        private set
+    lateinit var haptics: com.ngstudio.blobfall.platform.Haptics
+        private set
+    /** Save file + menu game logic (the native app owns the save while menus are on screen). */
+    lateinit var game: com.ngstudio.blobfall.data.GameData
+        private set
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        latest = WeakReference(this)
+        val splash = installSplashScreen()
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        // Keep the system splash until the native UI has drawn its first frame.
+        splash.setKeepOnScreenCondition { !uiReady }
+        game = com.ngstudio.blobfall.data.GameData(filesDir)
+        audio = com.ngstudio.blobfall.audio.MenuAudio(this)
+        haptics = com.ngstudio.blobfall.platform.Haptics(this)
+        game.settings().let {
+            audio.musicVolume = it.music.toFloat()
+            audio.sfxVolume = it.sfx.toFloat()
+            haptics.level = it.vibration
+        }
+        enterImmersiveMode()
+
+        val container = FrameLayout(this).apply {
+            id = CONTAINER_ID
+            setBackgroundColor(BRAND_NIGHT)
+        }
+        setContentView(container)
+        // Track the real safe area (status bar + cutout, even while hidden) for the game's HUD.
+        ViewCompat.setOnApplyWindowInsetsListener(container) { _, insets ->
+            SafeArea.update(insets)
+            insets
+        }
+
+        // Godot never takes focus, so the Back key always reaches the native app (not the playground).
+        val godotBox = FrameLayout(this).apply {
+            id = GODOT_ID
+            descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        }
+        container.addView(godotBox, FrameLayout.LayoutParams(-1, -1))
+        godotFragment = supportFragmentManager.findFragmentByTag(GODOT_TAG) as? GodotFragment
+            ?: GodotFragment().also {
+                supportFragmentManager.beginTransaction().replace(GODOT_ID, it, GODOT_TAG).commitNow()
+            }
+
+        // Lowest-priority Back: leave the game running in the background (Compose screens register their own
+        // handlers above this one for dialogs, sub-screens and the battle pause).
+        onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
+
+        val ui = androidx.compose.ui.platform.ComposeView(this).apply {
+            setContent { com.ngstudio.blobfall.ui.BlobfallApp(this@MainActivity) }
+        }
+        container.addView(ui, FrameLayout.LayoutParams(-1, -1))
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // Godot can't restart inside the same process: when the game is closed for good,
+        // end the process so the next launch starts cleanly (progress is saved on pause).
+        if (isFinishing) {
+            if (::audio.isInitialized) audio.release()
+            quitProcess()
+        }
+        if (latest.get() === this) latest.clear()
+    }
+
+    /**
+     * Ends the process, or, if a newer instance has already replaced this one, restarts the
+     * process cleanly into it. Android 17 relaunches a task after an app update; if the user
+     * opened the game during that moment, a second instance starts while the first one is
+     * still closing, and killing the process would close the game the user just opened.
+     */
+    private fun quitProcess() {
+        if (quitting) return
+        quitting = true
+        val newer = latest.get()?.takeIf { it !== this && !it.isFinishing && !it.isDestroyed }
+        if (newer != null) {
+            ProcessPhoenix.triggerRebirth(newer)
+        } else {
+            ProcessPhoenix.forceQuit(this)
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) enterImmersiveMode()
+    }
+
+    private fun enterImmersiveMode() {
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
+    // ---- GodotHost ----
+    override fun getActivity(): Activity = this
+
+    override fun getGodot(): Godot? = godotFragment?.godot
+
+    /** QA launch overrides: `adb shell am start -n ... -e args "--qa-screen shop"`. */
+    override fun getCommandLine(): List<String> = buildList {
+        intent?.getStringExtra("renderer")?.let { addAll(listOf("--rendering-method", it)) }
+        intent?.getStringExtra("args")?.let { add("++"); addAll(it.split(' ').filter(String::isNotBlank)) }
+    }
+
+    override fun getHostPlugins(engine: Godot): Set<GodotPlugin> =
+        setOf(bridge ?: BlastBridge(engine).also { bridge = it })
+
+    override fun onGodotMainLoopStarted() {}
+
+    override fun onResume() {
+        super.onResume()
+        if (::audio.isInitialized) audio.onResume()
+        // a new UTC day may have started while the app was away (daily missions, deals, gifts)
+        if (::game.isInitialized && !game.battleRunning) game.ensureToday()
+    }
+
+    override fun onStop() {
+        if (::game.isInitialized && !game.battleRunning) game.flush()
+        super.onStop()
+    }
+
+    override fun onPause() {
+        if (::audio.isInitialized) audio.onPause()
+        super.onPause()
+    }
+
+    override fun onGodotForceQuit(instance: Godot) {
+        runOnUiThread { quitProcess() }
+    }
+
+    override fun onGodotRestartRequested(instance: Godot) {
+        runOnUiThread { ProcessPhoenix.triggerRebirth(this) }
+    }
+
+    private companion object {
+        const val GODOT_TAG = "godot"
+        val CONTAINER_ID = View.generateViewId()
+        val GODOT_ID = View.generateViewId()
+        const val BRAND_NIGHT = 0xFFFFE7C2.toInt()
+
+        /** The most recently created instance (main thread only). */
+        var latest = WeakReference<MainActivity>(null)
+
+        /** Set once the process is being ended or restarted. */
+        var quitting = false
+    }
+}

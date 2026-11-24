@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The native menus look up paper art and menu sounds by name (Resources.getIdentifier), so release
+     resource shrinking cannot see them. Keep every synced asset (see tools/sync_native_assets.py). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/pi_*,@drawable/pa_*,@drawable/pz_*,@drawable/pr_*,@drawable/pc_*,@drawable/pp_*,@drawable/pk_*,@drawable/pu_*,@drawable/p_logo*,@raw/sfx_*,@raw/music_menu" />

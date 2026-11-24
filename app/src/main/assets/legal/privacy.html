@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<!--
+  Blobfall: Rover Blaster - Privacy Policy (v1)
+  Shown in LegalActivity (WebView, JavaScript off) and also suitable for public hosting.
+  OWNER TODO before release: replace every placeholder marked class="ph":
+    [Developer Name], [support@example.com], [Country]
+  When hosting publicly, copy fonts/LilitaOne-Regular.ttf next to this file (it falls back to system fonts otherwise).
+  Must be updated BEFORE any version with ads, purchases, analytics or internet access ships.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Privacy Policy for Blobfall: Rover Blaster. The game is fully offline and collects no personal data.">
+<title>Privacy Policy - Blobfall: Rover Blaster</title>
+<style>
+@font-face{font-family:Lilita;src:url("fonts/LilitaOne-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --night1:#1A0F3C;--night2:#2B1766;
+  --cyan:#3FE0FF;--magenta:#FF3FA4;--gold:#FFC93C;
+  --ink:#F4F1FF;--soft:#D6CFF6;--dim:#ADA3DB;
+  --display:Lilita,"Lilita One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --jelly:50% 50% 45% 45%/58% 58% 42% 42%;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#2B1766;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.65;
+  background-color:#1A0F3C;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.55) 1px,rgba(255,255,255,0) 1.6px),
+    radial-gradient(circle,rgba(63,224,255,.5) 1px,rgba(63,224,255,0) 1.6px),
+    radial-gradient(circle,rgba(255,201,60,.45) 1px,rgba(255,201,60,0) 1.6px),
+    radial-gradient(75% 440px at 100% 0,rgba(255,63,164,.22),rgba(255,63,164,0)),
+    radial-gradient(65% 400px at 0 180px,rgba(63,224,255,.14),rgba(63,224,255,0)),
+    linear-gradient(180deg,#1A0F3C 0%,#2B1766 100%);
+  background-size:150px 170px,230px 250px,290px 330px,100% 100%,100% 100%,100% 100%;
+  background-position:20px 30px,110px 140px,190px 70px,0 0,0 0,0 0;
+  background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 28px}
+h1,h2,h3{font-family:var(--display);font-weight:400;font-synthesis:none;letter-spacing:.2px;color:#fff}
+p{margin:0 0 12px}
+p:last-child,ul:last-child{margin-bottom:0}
+strong{color:#fff;font-weight:700}
+code{font-family:ui-monospace,"Roboto Mono",Menlo,monospace;font-size:.9em;color:var(--soft);background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(63,224,255,.55);text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* Cards */
+.card{
+  position:relative;margin:0 0 16px;padding:20px 18px;border-radius:22px;
+  background-color:rgba(33,18,82,.84);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid rgba(63,224,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px rgba(8,3,28,.45),0 0 22px rgba(63,224,255,.10);
+}
+main > section:nth-of-type(even){border-color:rgba(255,63,164,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px rgba(8,3,28,.45),0 0 22px rgba(255,63,164,.11)}
+section.card,nav.card{scroll-margin-top:12px}
+
+/* Hero */
+.hero{
+  display:flex;align-items:center;padding:18px 16px;overflow:hidden;
+  border-color:rgba(255,255,255,.18);
+  background:
+    radial-gradient(120% 140% at 100% 0,rgba(255,63,164,.30),rgba(255,63,164,0) 55%),
+    radial-gradient(120% 140% at 0 100%,rgba(63,224,255,.22),rgba(63,224,255,0) 55%),
+    linear-gradient(150deg,#3A1C8C,#24125A);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 30px rgba(8,3,28,.5),0 0 26px rgba(255,63,164,.18);
+}
+.hero-art{position:relative;flex:0 0 auto;font-size:10px;width:11.2em;height:10.4em;margin-right:14px}
+.hero-text{min-width:0}
+.chip{
+  display:inline-block;font-family:var(--display);font-size:13px;line-height:1;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 11px 5px;border-radius:999px;color:#2A1600;background:var(--gold);box-shadow:0 0 14px rgba(255,201,60,.45)
+}
+.hero h1{font-size:26px;line-height:1.12;margin:9px 0 6px;text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 18px rgba(255,63,164,.45)}
+.hero p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+
+/* Gloobs (pure CSS jelly creatures) */
+.gloob{
+  --g1:#FF9AD5;--g2:#FF3FA4;--g3:#B0146B;--glow:rgba(255,63,164,.55);--mouth:#5A0A36;
+  position:absolute;display:block;width:8em;height:7.2em;border-radius:var(--jelly);
+  background:
+    radial-gradient(ellipse 22% 14% at 30% 22%,rgba(255,255,255,.9),rgba(255,255,255,0)),
+    radial-gradient(ellipse 12% 8% at 20% 66%,rgba(255,200,230,.55),rgba(255,200,230,0)),
+    radial-gradient(ellipse 12% 8% at 80% 66%,rgba(255,200,230,.55),rgba(255,200,230,0)),
+    radial-gradient(circle at 40% 34%,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  box-shadow:inset -.6em -.8em 1.4em rgba(40,0,30,.35),inset .4em .5em 1em rgba(255,255,255,.22),0 0 2.2em var(--glow);
+}
+.gloob--cyan{--g1:#B4F7FF;--g2:#3FE0FF;--g3:#1479B2;--glow:rgba(63,224,255,.5);--mouth:#06324A}
+.gloob--gold{--g1:#FFEFB5;--g2:#FFC93C;--g3:#C98300;--glow:rgba(255,201,60,.5);--mouth:#5A3600}
+.gloob .eye{
+  position:absolute;top:2.3em;left:2em;width:1.7em;height:2em;border-radius:50%;
+  background:
+    radial-gradient(circle at 62% 36%,#fff 16%,rgba(255,255,255,0) 18%),
+    radial-gradient(circle at 52% 56%,#22113F 44%,rgba(34,17,63,0) 46%),
+    #fff;
+  box-shadow:0 .1em .25em rgba(0,0,0,.22)
+}
+.gloob .eye + .eye{left:auto;right:2em}
+.gloob .mouth{
+  position:absolute;left:50%;top:4.45em;width:1.6em;height:.85em;margin-left:-.8em;
+  border:0 solid var(--mouth);border-bottom-width:.26em;border-radius:0 0 1em 1em
+}
+.hero-art .g-big{font-size:1.1em;left:.1em;top:0}
+.hero-art .g-a{font-size:.42em;right:0;bottom:1.2em;transform:rotate(12deg)}
+.hero-art .g-b{font-size:.3em;left:.4em;bottom:.6em;transform:rotate(-14deg)}
+.bolt{
+  position:absolute;width:.6em;height:1.9em;border-radius:.3em;
+  background:linear-gradient(#fff,#3FE0FF);box-shadow:0 0 .8em #3FE0FF,0 0 .25em #fff
+}
+.hero-art .b1{left:4.1em;bottom:.2em}
+.hero-art .b2{left:5.6em;bottom:1.3em;height:1.5em}
+.spark{
+  position:absolute;width:1.5em;height:1.5em;background:#FFE08A;
+  -webkit-clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)
+}
+.hero-art .s1{right:.3em;top:.4em}
+.hero-art .s2{left:0;top:7.4em;width:1em;height:1em;background:#B4F7FF}
+.peek{right:18px;top:-15px;font-size:3.6px}
+.peek--left{right:auto;left:20px}
+
+/* Summary */
+.summary{
+  border-color:rgba(255,201,60,.5);
+  background-image:linear-gradient(160deg,rgba(255,201,60,.15),rgba(255,201,60,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(8,3,28,.45),0 0 22px rgba(255,201,60,.14)
+}
+.summary h2{color:var(--gold);font-size:22px;line-height:1.2;margin:0 0 6px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding-left:30px;margin:7px 0}
+.ticks li::before{
+  content:"";position:absolute;left:0;top:.36em;width:19px;height:17px;border-radius:var(--jelly);
+  background:radial-gradient(ellipse 30% 22% at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,0)),radial-gradient(circle at 40% 35%,#FFEFB5,#FFC93C 50%,#C98300);
+  box-shadow:0 0 10px rgba(255,201,60,.45)
+}
+.ticks li::after{
+  content:"";position:absolute;left:7px;top:.36em;margin-top:3px;width:5px;height:9px;
+  border:solid #3A2300;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)
+}
+
+/* Table of contents */
+.toc-card h2{font-size:20px;line-height:1.2;margin:0 0 8px;color:var(--cyan)}
+.toc{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{counter-increment:toc;break-inside:avoid;-webkit-column-break-inside:avoid}
+.toc a{
+  display:flex;align-items:center;min-height:44px;padding:6px 10px 6px 6px;margin:2px 0;border-radius:14px;
+  color:var(--ink);text-decoration:none;line-height:1.35
+}
+.toc a::before{
+  content:counter(toc);flex:0 0 auto;display:inline-block;width:28px;height:26px;margin-right:11px;padding-top:4px;
+  border-radius:var(--jelly);text-align:center;font-family:var(--display);font-size:14px;line-height:18px;color:#06324A;
+  background:radial-gradient(ellipse 30% 22% at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,0)),radial-gradient(circle at 40% 35%,#B4F7FF,#3FE0FF 50%,#1479B2)
+}
+.toc a:hover,.toc a:focus{background:rgba(63,224,255,.10)}
+
+/* Sections */
+main > section h2{display:flex;align-items:center;font-size:21px;line-height:1.2;margin:0 0 12px}
+.num{
+  flex:0 0 auto;display:inline-block;width:36px;height:33px;margin-right:12px;padding-top:7px;
+  border-radius:var(--jelly);text-align:center;font-size:16px;line-height:19px;color:#06324A;
+  background:radial-gradient(ellipse 30% 22% at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,0)),radial-gradient(circle at 40% 35%,#B4F7FF,#3FE0FF 50%,#1479B2);
+  box-shadow:0 0 14px rgba(63,224,255,.45),inset -2px -3px 6px rgba(0,30,60,.28)
+}
+main > section:nth-of-type(even) .num{
+  color:#4A0830;
+  background:radial-gradient(ellipse 30% 22% at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,0)),radial-gradient(circle at 40% 35%,#FF9AD5,#FF3FA4 50%,#B0146B);
+  box-shadow:0 0 14px rgba(255,63,164,.45),inset -2px -3px 6px rgba(60,0,30,.28)
+}
+main h3{font-size:17px;line-height:1.3;margin:16px 0 6px;color:var(--gold)}
+.dots{list-style:none;margin:0 0 12px;padding:0}
+.dots li{position:relative;padding-left:22px;margin:6px 0}
+.dots li::before{
+  content:"";position:absolute;left:3px;top:.52em;width:10px;height:9px;border-radius:var(--jelly);
+  background:radial-gradient(circle at 38% 34%,#B4F7FF,#3FE0FF 55%,#1479B2);box-shadow:0 0 8px rgba(63,224,255,.6)
+}
+.note{
+  margin:14px 0 12px;padding:12px 14px;border-radius:16px;
+  background:rgba(63,224,255,.08);border:1px solid rgba(63,224,255,.22);border-left:4px solid var(--cyan);color:var(--soft)
+}
+.note:last-child{margin-bottom:0}
+.note strong{color:var(--cyan)}
+.perm{
+  margin:4px 0 12px;padding:12px 14px;border-radius:16px;
+  background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.35)
+}
+.perm code{font-family:var(--display);font-size:17px;letter-spacing:.06em;color:var(--gold)}
+.ph{
+  color:var(--gold);background:rgba(255,201,60,.13);border:1px dashed rgba(255,201,60,.8);border-radius:6px;
+  padding:0 4px;font-weight:700;overflow-wrap:anywhere
+}
+.up{margin:14px 0 0;text-align:right;font-size:14px}
+.up a{color:var(--dim);text-decoration-color:rgba(173,163,219,.5)}
+
+/* Footer */
+.foot{text-align:center;color:var(--soft);font-size:15px;padding-top:26px}
+.foot p{margin:0 0 8px}
+.foot .big{font-family:var(--display);font-size:18px;color:#fff;letter-spacing:.3px}
+.foot .tiny{font-size:13px;color:var(--dim);margin-top:12px}
+
+/* Larger screens */
+@media (min-width:600px){
+  .wrap{padding:26px 24px 36px}
+  .card{padding:24px 26px}
+  .hero{padding:22px 26px}
+  .hero-art{font-size:12px;margin-right:22px}
+  .hero h1{font-size:32px}
+  .hero p{font-size:15.5px}
+  .toc{-webkit-columns:2;columns:2;-webkit-column-gap:16px;column-gap:16px}
+  main > section h2{font-size:23px}
+}
+@media (max-width:359px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .card{padding:18px 14px}
+  .hero-art{font-size:8px;margin-right:10px}
+  .hero h1{font-size:23px}
+}
+
+/* Motion: subtle, and only when the user has not asked for reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .hero-art .g-big{transform-origin:50% 100%;animation:squish 3.8s ease-in-out infinite}
+  .hero-art .s1{animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes squish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
+  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.75)}}
+}
+
+/* ---------------- Papercraft theme (overrides the night styles above) ---------------- */
+@font-face{font-family:Fredoka;src:url("fonts/Fredoka.ttf") format("truetype");font-weight:300 700;font-style:normal;font-display:swap}
+:root{--night1:#FFE7C2;--night2:#FFD6AE;--cyan:#1FA39A;--magenta:#FF6B5B;--gold:#C98F12;--ink:#2B2340;--soft:#5E5470;--dim:#8A7C90;
+  --display:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;--glow:transparent}
+html{background:#FFE7C2}
+body{color:var(--ink);background-color:#FFE7C2 !important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 420' preserveAspectRatio='none'><defs><filter id='s' x='-5%25' y='-30%25' width='110%25' height='160%25'><feDropShadow dx='0' dy='-5' stdDeviation='6' flood-color='%233B2235' flood-opacity='.25'/></filter></defs><path filter='url(%23s)' fill='%23BFE6D2' d='M0 170 C160 90 300 120 430 150 S700 80 860 120 S1030 150 1080 120 V420 H0Z'/><path filter='url(%23s)' fill='%237FCDB5' d='M0 250 C140 190 290 230 420 250 S690 190 840 215 S1010 250 1080 220 V420 H0Z'/><path filter='url(%23s)' fill='%233FAE9C' d='M0 330 C170 290 330 320 480 335 S760 290 900 310 S1040 330 1080 315 V420 H0Z'/></svg>"),linear-gradient(180deg,#FFF3E2 0%,#FFE7C2 40%,#FFD3AA 100%) !important;
+  background-size:100% 230px,100% 100% !important;background-position:center bottom,0 0 !important;
+  background-repeat:no-repeat,no-repeat !important;background-attachment:fixed,fixed !important;padding-bottom:120px}
+h1,h2,h3{color:var(--ink) !important;font-weight:600;text-shadow:none !important}
+strong{color:var(--ink)}
+p,li{color:var(--soft)}
+code{color:var(--ink);background:rgba(43,35,64,.07)}
+a{color:#137A73;text-decoration-color:rgba(31,163,154,.5)}
+a:focus,a:focus-visible{outline-color:#FF6B5B}
+.card,main > section:nth-of-type(even){background-color:#FFF8EC !important;background-image:none !important;border:none !important;
+  box-shadow:0 6px 0 #D9CCB3,0 14px 26px rgba(59,34,53,.16) !important;color:var(--ink)}
+.card.hero{background-color:#FFF8EC !important;box-shadow:0 7px 0 #E2CFAE,0 16px 30px rgba(59,34,53,.18) !important}
+.chip{color:#2B2340 !important;background:#FFC23D !important;box-shadow:0 3px 0 #C98F12 !important;font-family:var(--display)}
+.hero p{color:var(--soft)}
+.summary{background-color:#FFF3DE !important}
+.summary h2{color:#C94A3E !important}
+.ticks li::before{box-shadow:none !important}
+.toc-card h2{color:#137A73 !important}
+.toc a{color:var(--ink)}
+.toc a:hover,.toc a:focus{background:rgba(31,163,154,.10)}
+.toc a::before,.num{box-shadow:0 3px 0 rgba(59,34,53,.25) !important}
+main h3{color:#C94A3E !important}
+.dots li::before{box-shadow:none !important}
+.note{background:#E9F7F3 !important;border:1px solid rgba(31,163,154,.35) !important;border-left:5px solid #1FA39A !important;color:var(--soft)}
+.note strong{color:#137A73 !important}
+.perm{background:#FFF3DE !important;border:1px dashed #C98F12 !important}
+.perm code{color:#C94A3E !important}
+.ph{color:#2B2340 !important;background:#FFE08A !important;border:1px dashed #C98F12 !important}
+.up a{color:var(--dim);text-decoration-color:rgba(138,124,144,.5)}
+.foot{color:var(--soft)}
+.bolt{box-shadow:none !important}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <header class="card hero">
+    <div class="hero-art" aria-hidden="true">
+      <span class="gloob g-big"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></span>
+      <span class="bolt b1"></span>
+      <span class="bolt b2"></span>
+      <span class="gloob g-a"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></span>
+      <span class="gloob g-b"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></span>
+      <span class="spark s1"></span>
+      <span class="spark s2"></span>
+    </div>
+    <div class="hero-text">
+      <span class="chip">Privacy Policy</span>
+      <h1>Your data stays with you</h1>
+      <p>Blobfall: Rover Blaster<br>Effective 22&nbsp;Nov&nbsp;2026</p>
+    </div>
+  </header>
+
+  <section class="card summary" aria-labelledby="summary-title">
+    <span class="gloob gloob--gold peek" aria-hidden="true"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></span>
+    <h2 id="summary-title">Summary</h2>
+    <ul class="ticks">
+      <li>The game works <strong>fully offline</strong>. It has no internet permission, so it cannot send anything anywhere.</li>
+      <li>We collect <strong>nothing</strong>: no account, no name, no email, no location, no device IDs, no analytics.</li>
+      <li><strong>No ads</strong>, <strong>no in-app purchases</strong> and no third-party tracking tools.</li>
+      <li>Your progress and settings are saved <strong>only on your device</strong>, in the game&rsquo;s private storage.</li>
+      <li>If you have turned on Android backup, Android may include that save in your Google account backup. We can&rsquo;t see it.</li>
+      <li>To delete everything, use <strong>Settings &rarr; Reset progress</strong> in the game, or uninstall it.</li>
+      <li>The game is not directed to children under 13.</li>
+    </ul>
+  </section>
+
+  <nav class="card toc-card" id="contents" aria-labelledby="contents-title">
+    <h2 id="contents-title">Contents</h2>
+    <ol class="toc">
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#collect">What we collect: nothing</a></li>
+      <li><a href="#device">What stays on your device</a></li>
+      <li><a href="#backup">Android backup and transfer</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#ads">Ads, purchases and analytics</a></li>
+      <li><a href="#third-parties">Third parties</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#delete">Deleting your data</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#emails">If you email us</a></li>
+      <li><a href="#rights">Your privacy rights</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="card" id="who">
+      <h2><span class="num">1</span>Who we are</h2>
+      <p><strong>Blobfall: Rover Blaster</strong> (&ldquo;the game&rdquo;, Android package <code>com.ngstudio.blobfall</code>) is made by <span class="ph">[Developer Name]</span> (&ldquo;we&rdquo;, &ldquo;us&rdquo;), based in <span class="ph">[Country]</span>.</p>
+      <p>This policy explains what happens to information when you play version 1 of the game on Android. It goes together with our <a href="terms.html">Terms of Use</a>.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="collect">
+      <h2><span class="num">2</span>What we collect: nothing</h2>
+      <p>The game does not collect any personal information, and we do not run any servers for it. Nothing you do in the game is sent to us or to anyone else.</p>
+      <p>In particular, the game does not:</p>
+      <ul class="dots">
+        <li>ask you to create an account or sign in;</li>
+        <li>ask for your name, email address or phone number;</li>
+        <li>access your location, contacts, photos, files, camera or microphone;</li>
+        <li>use the advertising ID or any other device identifier;</li>
+        <li>include analytics, tracking, crash-reporting or advertising tools;</li>
+        <li>connect to the internet (it has no internet permission).</li>
+      </ul>
+      <p>We do not sell, rent or share personal information, because we don&rsquo;t have any.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="device">
+      <h2><span class="num">3</span>What stays on your device</h2>
+      <p>To remember your game, the app saves a small save file (and a spare copy of it, in case the first one gets damaged) in its <strong>private app storage</strong> on your device. Android keeps this storage separate from other apps. The save contains game data only, such as:</p>
+      <ul class="dots">
+        <li>your level progress, stars and best results;</li>
+        <li>coins, gems, upgrades, and the cannons, rovers, pets and themes you have unlocked or equipped;</li>
+        <li>daily mission and reward progress (timed with your device&rsquo;s clock);</li>
+        <li>game statistics, such as Gloobs popped and play time;</li>
+        <li>your settings, such as volume, vibration, graphics and reduced motion.</li>
+      </ul>
+      <p>It does not contain your name, contact details or anything else that identifies you. The game itself never sends this file off your device, and we never receive it.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="backup">
+      <h2><span class="num">4</span>Android backup and transfer</h2>
+      <p>Android has its own built-in backup, which <strong>you</strong> control in your device settings, not us. If backup is turned on, Android may include the game&rsquo;s save file in your device backup in your Google account, so your progress can come back if you reinstall the game or set up a new phone. Android may also copy the save to a new phone when you use its device-to-device transfer.</p>
+      <ul class="dots">
+        <li>Google runs this backup under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> (opens in your browser).</li>
+        <li>We, the developer, <strong>cannot access, read or restore</strong> these backups.</li>
+        <li>You can turn backup on or off, or delete backups, in your device&rsquo;s backup settings. Menu names vary by phone maker and Android version.</li>
+      </ul>
+      <div class="note"><strong>Good to know:</strong> the game has no cloud save of its own. Your progress does not sync between devices while you play.</div>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="permissions">
+      <h2><span class="num">5</span>Permissions</h2>
+      <p>The game asks for only <strong>one</strong> Android permission:</p>
+      <div class="perm">
+        <p><code>VIBRATE</code></p>
+        <p>This lets the game make short vibrations (haptic feedback) during play, for example when Zippy takes a hit. It is a &ldquo;normal&rdquo; permission that Android grants when you install the game, and it gives no access to any of your data. You can turn vibration off in the game&rsquo;s Settings.</p>
+      </div>
+      <p>The game does not request internet access, location, camera, microphone, contacts, photos or files, phone, notifications, or any other permission.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="ads">
+      <h2><span class="num">6</span>Ads, purchases and analytics</h2>
+      <p>Version 1 has <strong>no ads</strong>, <strong>no in-app purchases</strong> and <strong>no analytics</strong>.</p>
+      <p>Coins, gems and other virtual items are earned only by playing. They cannot be bought with real money, cannot be cashed out, and have no real-world value.</p>
+      <div class="note"><strong>About test builds:</strong> debug builds that the developer uses for testing (they are never released on Google Play) show a placeholder &ldquo;ad&rdquo; screen. It is a local screen inside the app: no ad network, no internet connection and no data involved. Release versions show no ads at all.</div>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="third-parties">
+      <h2><span class="num">7</span>Third parties</h2>
+      <p>Version 1 contains <strong>no third-party services</strong> that collect data: no ad networks, analytics, crash reporters, social logins or cloud saves. The game is built with the open-source Godot Engine, which does not send any data in this game.</p>
+      <h3>Google Play and Android</h3>
+      <p>You download and update the game through Google Play, and it runs on Android. Google provides those services under its own terms and privacy policy, not ours. For example, if you have chosen to share usage and diagnostics with Google in your device settings, Google Play may give developers combined statistics about installs, crashes and performance, and crash reports with technical details such as the device model and Android version. These do not tell us who you are, and we cannot use them to contact you.</p>
+      <h3>Links</h3>
+      <p>If you tap a web link on these pages, it opens in your web browser, which is a separate app with its own privacy policy.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="children">
+      <h2><span class="num">8</span>Children</h2>
+      <p>The game is <strong>not directed to children under 13</strong>, and its target audience on Google Play is ages 13 and older.</p>
+      <p>Because the game collects no personal information from anyone, it collects none from children. If you are a parent or guardian and believe your child has emailed us personal information, contact us and we will delete it.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="delete">
+      <h2><span class="num">9</span>Deleting your data</h2>
+      <p>Everything lives on your device, so you are in full control:</p>
+      <ul class="dots">
+        <li><strong>Reset progress:</strong> in the game, open <strong>Settings &rarr; Reset progress</strong> and confirm. This erases your progress, items, statistics and settings on this device and gives you a fresh start. It cannot be undone.</li>
+        <li><strong>Clear storage:</strong> you can also clear the game&rsquo;s data in Android&rsquo;s app settings (for example Settings &rarr; Apps &rarr; Blobfall &rarr; Storage &rarr; Clear storage; names vary by device).</li>
+        <li><strong>Uninstall:</strong> uninstalling the game removes its save from your device. Some Android versions ask whether to keep the app&rsquo;s data when you uninstall. If you choose to keep it, the save stays on your device.</li>
+        <li><strong>Backups:</strong> a copy in your Android backup is replaced at the next backup, and you can delete backups in your device or Google account backup settings.</li>
+      </ul>
+      <p>Since we never receive your game data, there is nothing for us to delete on our side, apart from any emails you send us (see section 11).</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="security">
+      <h2><span class="num">10</span>Security</h2>
+      <p>Because the game does not transmit any data, there is nothing to intercept on the way. The save file is kept in the game&rsquo;s private app storage, which Android protects from other apps.</p>
+      <p>Keeping your device secure, with a screen lock and up-to-date software, protects everything on it, including your save. No storage method is completely secure, but keeping data on your device and collecting nothing keeps the risk as small as possible.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="emails">
+      <h2><span class="num">11</span>If you email us</h2>
+      <p>If you contact us by email, we receive your email address and whatever you choose to write. We use it only to reply and help you, keep it only as long as needed for that, and never sell or share it, unless the law requires us to. Please don&rsquo;t send sensitive personal information.</p>
+      <p>Where laws such as the GDPR apply, our legal basis for this is our legitimate interest in answering your message.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="rights">
+      <h2><span class="num">12</span>Your privacy rights</h2>
+      <p>Depending on where you live (for example under the GDPR in the EU and UK, the CCPA in California, the LGPD in Brazil or the DPDP Act in India), you may have the right to access, correct or delete your personal information, to object to how it is used, and to complain to a data protection authority.</p>
+      <p>Because the game gives us no personal information, we normally hold nothing about you. If you have emailed us, you can ask us for a copy of that correspondence or ask us to delete it. We do not sell or share personal information and do not use it for targeted advertising.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="changes">
+      <h2><span class="num">13</span>Changes to this policy</h2>
+      <p>If we change how the game handles information, we will update this policy and its effective date.</p>
+      <p>In particular, if a future version adds ads (for example optional, opt-in rewarded ads that you choose to watch for an in-game bonus), in-app purchases or any online feature, we will update this policy, the copy inside the game and the Google Play Data safety section <strong>before that version is released</strong>, and we will ask for your consent in the game where the law requires it.</p>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+
+    <section class="card" id="contact">
+      <h2><span class="num">14</span>Contact us</h2>
+      <p>Questions about this policy or your privacy? We are happy to help.</p>
+      <ul class="dots">
+        <li>Developer: <span class="ph">[Developer Name]</span></li>
+        <li>Email: <span class="ph">[support@example.com]</span></li>
+        <li>Country: <span class="ph">[Country]</span></li>
+      </ul>
+      <p class="up"><a href="#contents">Back to contents &uarr;</a></p>
+    </section>
+  </main>
+
+  <footer class="card foot">
+    <span class="gloob gloob--cyan peek peek--left" aria-hidden="true"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></span>
+    <span class="gloob peek" aria-hidden="true"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></span>
+    <p class="big">Effective date: 22 November 2026</p>
+    <p>Privacy Policy, version 1 &middot; Blobfall: Rover Blaster</p>
+    <p>Contact: <span class="ph">[Developer Name]</span> &middot; <span class="ph">[support@example.com]</span></p>
+    <p><a href="terms.html">Read the Terms of Use</a> &middot; <a href="#top">Back to top &uarr;</a></p>
+    <p class="tiny">&copy; 2026 <span class="ph">[Developer Name]</span>. Zippy, the Gloobs and Blobfall are characters and names of this game.</p>
+  </footer>
+
+</div>
+</body>
+</html>

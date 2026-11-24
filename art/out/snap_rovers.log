@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M5 (Apple9)
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "a" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://cannons.gd:70)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://snap.gd:0)
+ERROR: Failed to load script "res://snap.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+-- rovers 
+  develop 10
+  glow pass: 6
+  develop 2
+  glow pass: 2
+-- cannons 
+SCRIPT ERROR: Invalid call. Nonexistent function 'run' in base 'GDScript'.
+          at: _go (res://snap.gd:31)
+          GDScript backtrace (most recent call first):
+              [0] _go (res://snap.gd:31)
+              [1] develop (res://lens.gd:135)
