@@ -65,22 +65,40 @@ void fragment() {
 		float edge = fill(abs(ds) - 0.012, aa);
 		col = over(col, vec4(1.0, 1.0, 1.0, edge * 0.8 * shell));
 	}
-	// dark sticker outline
+	// soft contact shadow behind the body (lifts it off the backdrop)
+	float dsh = length(q - vec2(0.06, 0.1)) - rad;
+	col = over(col, vec4(0.04, 0.02, 0.1, 0.26 * (1.0 - smoothstep(0.0, 0.2, dsh)) * ghost));
+	// dark sticker outline, a touch deeper on the underside
 	float outline = fill(d - 0.085, aa);
-	col = over(col, vec4(col_dark.rgb * 0.32, outline));
+	vec3 oc = mix(col_dark.rgb * 0.42, col_dark.rgb * 0.2, smoothstep(-1.0, 1.0, q.y));
+	col = over(col, vec4(oc, outline));
 
 	// body with pseudo-3D sphere shading
 	float body = fill(d, aa);
+	float lr = len / max(rad, 0.001);            // 0 at the centre, 1 at the edge
 	vec2 n2 = q / max(rad, 0.001);
 	float nz = sqrt(max(0.0, 1.0 - dot(n2, n2)));
 	vec3 n = normalize(vec3(n2, nz + 0.0001));
 	vec3 L = normalize(vec3(-0.45, -0.65, 0.75));
 	float diff = clamp(dot(n, L) * 0.5 + 0.55, 0.0, 1.0);
-	vec3 c = mix(col_dark.rgb, col_base.rgb, smoothstep(0.1, 0.7, diff));
-	c = mix(c, col_light.rgb, smoothstep(0.75, 1.0, diff) * 0.7);
+	vec3 c = mix(col_dark.rgb, col_base.rgb, smoothstep(0.08, 0.68, diff));
+	c = mix(c, col_light.rgb, smoothstep(0.74, 1.0, diff) * 0.62);
+	// subsurface glow: light scattered inside the jelly brightens its lower middle
+	float sss = 1.0 - smoothstep(0.0, 0.95, length(q - vec2(0.12, 0.3)));
+	c = mix(c, col_base.rgb * 1.16 + col_light.rgb * 0.14, sss * 0.36);
 	// translucency: light passing through the jelly brightens the lower-right edge
-	float trans = smoothstep(0.55, 1.0, len / rad) * smoothstep(-0.3, 0.8, q.y + q.x * 0.3);
-	c += col_light.rgb * trans * 0.35;
+	float trans = smoothstep(0.55, 1.0, lr) * smoothstep(-0.3, 0.8, q.y + q.x * 0.3);
+	c += col_light.rgb * trans * 0.3;
+	// warm bounce light from the ground on the underside
+	c += vec3(1.0, 0.92, 0.78) * smoothstep(0.35, 1.0, n2.y) * smoothstep(0.6, 1.0, lr) * 0.15;
+	// edge occlusion just inside the outline (away from the light) gives volume
+	c *= 1.0 - 0.2 * smoothstep(0.8, 1.0, lr) * smoothstep(-0.4, 0.9, q.y * 0.8 + q.x * 0.4);
+	// Fresnel rim facing the light
+	float rim = smoothstep(0.84, 0.99, lr) * clamp(dot(n2 / max(lr, 0.001), vec2(-0.57, -0.82)), 0.0, 1.0);
+	c = mix(c, col_light.rgb * 0.45 + vec3(0.55), rim * 0.5);
+	// slow caustic shimmer inside the body
+	float shim = sin(q.x * 7.0 + wob_t * 1.4 + sin(q.y * 5.0 - wob_t)) * sin(q.y * 6.0 - wob_t * 1.1);
+	c += col_light.rgb * max(shim, 0.0) * 0.07 * (1.0 - lr);
 	// inner floating bubbles
 	for (int i = 0; i < 3; i++) {
 		float fi = float(i);
@@ -88,11 +106,15 @@ void fragment() {
 		float bd = length(q - bp) - (0.045 + 0.02 * fi);
 		c = mix(c, col_light.rgb + 0.15, fill(bd, aa) * 0.35);
 	}
-	// specular: big soft gloss + small sharp sparkle
-	vec2 hp = (q - vec2(-0.36, -0.46)) / vec2(0.34, 0.22);
-	float hl = (1.0 - smoothstep(0.55, 1.0, length(hp))) * 0.75;
-	c = mix(c, vec3(1.0), hl);
-	c = mix(c, vec3(1.0), fill(length(q - vec2(-0.55, -0.2)) - 0.06, aa) * 0.85);
+	// specular: soft gloss with a crisp crescent edge, a sharp sparkle pair and a small glint below
+	vec2 hp = (q - vec2(-0.36, -0.46)) / vec2(0.35, 0.22);
+	vec2 hp2 = (q - vec2(-0.3, -0.39)) / vec2(0.35, 0.2);
+	float soft_hl = (1.0 - smoothstep(0.35, 1.0, length(hp))) * 0.5;
+	float crescent = (1.0 - smoothstep(0.82, 1.0, length(hp))) * smoothstep(0.75, 1.05, length(hp2));
+	c = mix(c, vec3(1.0), clamp(soft_hl + crescent * 0.75, 0.0, 0.9));
+	c = mix(c, vec3(1.0), fill(length(q - vec2(-0.56, -0.2)) - 0.058, aa) * 0.9);
+	c = mix(c, vec3(1.0), fill(length(q - vec2(-0.47, -0.07)) - 0.026, aa) * 0.7);
+	c = mix(c, vec3(1.0), fill(length((q - vec2(0.4, 0.58)) / vec2(1.7, 0.75)) - 0.07, aa) * 0.3);
 	// cracks at low HP
 	if (crack > 0.0) {
 		float cr = abs(sin(ang * 4.0 + len * 9.0 + sin(ang * 11.0) * 0.6));

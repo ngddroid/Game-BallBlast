@@ -47,7 +47,7 @@ Alternatives:
 
 ## 3. Full description (max 4000)
 
-1,631 / 4,000 characters (counted with line breaks; 1,595 without). Paste everything inside the block:
+2,025 / 4,000 characters (counted with line breaks; 1,985 without). Paste everything inside the block:
 
 ```text
 Zippy the little robot has a big cannon, and the sky is raining Gloobs!
@@ -71,8 +71,9 @@ HOW TO PLAY
 
 GEAR UP YOUR ROVER
 • Spend coins on upgrades for a stronger, faster cannon
-• Unlock new cannons, each with its own style of fire
-• Collect new rovers and cute pets to ride along with Zippy
+• Unlock 30 cannons, each with its own style of fire: lightning, flames, boomerangs, rainbow beams and more
+• Collect 30 vehicles, from a taxi and an ice cream van to a mech walker and a UFO, each with its own perk
+• Add side weapons and cute pets to ride along with Zippy
 • Earn planet themes and menu color themes to change how your game looks
 • Everything is earned with in-game coins by playing
 

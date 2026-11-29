@@ -12,7 +12,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +37,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -56,6 +57,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -220,13 +224,15 @@ fun BattleOverlay(
             if (hud.hint && panel == Panel.None) HoldHint()
         }
         if (hud.superVisible) {
+            // Small, in the ground strip below the rover and inside the gesture-safe bottom band, inset from the
+            // edge so a press never starts Android's back swipe.
             SuperButton(
-                hud.superCharge, hud.superOn,
-                Modifier
+                hud.superCharge, hud.superOn, enabled = panel == Panel.None,
+                modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
-                    .padding(end = 18.dp, bottom = 150.dp),
-            ) { BattleLink.send("super") }
+                    .padding(end = 26.dp, bottom = 26.dp),
+            )
         }
         if (tutorial != null && panel == Panel.None) TutorialHand(tutorial)
         startTitle?.let { (t, sub) -> key(t, sub) { StartTitle(t, sub) } }
@@ -304,25 +310,64 @@ private fun BossBar(name: String, hp: Float) {
     }
 }
 
+/**
+ * Super (power) button: 52 dp, charge ring + bolt, a ping ring when ready. It takes no touches itself; presses are
+ * detected on touch-down by [SuperTouch] (see there), so the finger that presses it keeps steering the rover.
+ */
 @Composable
-private fun SuperButton(charge: Float, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun SuperButton(charge: Float, on: Boolean, enabled: Boolean, modifier: Modifier) {
     val ready = charge >= 0.999f && !on
-    val t = rememberInfiniteTransition(label = "super")
-    val glow by t.animateFloat(0.92f, 1.08f, infiniteRepeatable(tween(500), RepeatMode.Reverse), label = "g")
     val fb = LocalFeedback.current
+    val density = LocalDensity.current
+    SideEffect { SuperTouch.armed = ready && enabled }
+    DisposableEffect(Unit) {
+        SuperTouch.onFire = {
+            fb.haptic("select")
+            BattleLink.send("super")
+        }
+        SuperTouch.onButtonTouch = { BattleLink.send("button_touch") }
+        onDispose { SuperTouch.clear() }
+    }
+    val presses by SuperTouch.presses
+    val bump = remember { Animatable(1f) }
+    LaunchedEffect(presses) {
+        if (presses > 0) {
+            bump.snapTo(0.78f)
+            bump.animateTo(1f, spring(dampingRatio = 0.4f, stiffness = 600f))
+        }
+    }
+    val t = rememberInfiniteTransition(label = "super")
+    val ping by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1000, easing = FastOutSlowInEasing), RepeatMode.Restart), label = "ping")
+    val glow by t.animateFloat(0.94f, 1.06f, infiniteRepeatable(tween(450), RepeatMode.Reverse), label = "g")
     Box(
         modifier
-            .size(74.dp)
-            .graphicsLayer { val k = if (ready) glow else 1f; scaleX = k; scaleY = k }
-            .clickable(enabled = ready) { fb.haptic("select"); onClick() }
-            .paper(if (ready) Styles.Gold else Styles.Dark, 37.dp, 6.dp),
+            .size(56.dp)
+            .onGloballyPositioned { c ->
+                val b = c.boundsInWindow()
+                // generous 76 dp hit circle around a 52 dp button
+                SuperTouch.place(b.center.x, b.center.y, with(density) { 38.dp.toPx() })
+            },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(64.dp).padding(bottom = 6.dp)) {
-            drawArc(Ink.Cream.copy(alpha = 0.25f), -90f, 360f, false, style = Stroke(6.dp.toPx()))
-            drawArc(Ink.Mustard, -90f, 360f * charge.coerceIn(0f, 1f), false, style = Stroke(6.dp.toPx(), cap = StrokeCap.Round))
+        if (ready) {
+            Canvas(Modifier.size(56.dp)) {
+                val r = size.minDimension / 2f * (0.95f + ping * 0.6f)
+                drawCircle(Ink.Mustard.copy(alpha = (1f - ping) * 0.8f), r, style = Stroke(3.dp.toPx()))
+            }
         }
-        PIcon("lightning", 34.dp, Modifier.padding(bottom = 6.dp))
+        Box(
+            Modifier
+                .size(52.dp)
+                .graphicsLayer { val k = bump.value * (if (ready) glow else 1f); scaleX = k; scaleY = k; alpha = if (on) 0.6f else 1f }
+                .paper(if (ready) Styles.Gold else Styles.Dark, 26.dp, 5.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(44.dp).padding(bottom = 5.dp)) {
+                drawArc(Ink.Cream.copy(alpha = 0.25f), -90f, 360f, false, style = Stroke(4.dp.toPx()))
+                drawArc(Ink.Mustard, -90f, 360f * charge.coerceIn(0f, 1f), false, style = Stroke(4.dp.toPx(), cap = StrokeCap.Round))
+            }
+            PIcon("lightning", 24.dp, Modifier.padding(bottom = 5.dp))
+        }
     }
 }
 

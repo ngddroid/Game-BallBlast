@@ -68,7 +68,7 @@ private fun spriteImage(prefix: String, name: String): ImageBitmap? {
  * point under the cannon mount at the bottom centre of the canvas. [bodyWidthFrac] = body width / canvas width.
  */
 @Composable
-fun RoverSprite(rover: String, cannon: String, modifier: Modifier = Modifier, bodyWidthFrac: Float = 0.8f, wheelAngle: Float = 0f) {
+fun RoverSprite(rover: String, cannon: String, modifier: Modifier = Modifier, bodyWidthFrac: Float = 0.8f, wheelAngle: Float = 0f, side: String = "") {
     val ctx = LocalContext.current
     val man = remember { SpriteManifest.get(ctx) }
     val info = man["rovers/${rover}_body"]?.jsonObject ?: man["rovers/classic_zip_body"]!!.jsonObject
@@ -77,16 +77,26 @@ fun RoverSprite(rover: String, cannon: String, modifier: Modifier = Modifier, bo
     val wheelName = info["wheel_sprite"]?.jsonPrimitive?.content?.substringAfterLast('/')?.removeSuffix(".png")
     val wheel = wheelName?.let { spriteImage("pr_", it) }
     val can = spriteImage("pc_", cannon) ?: spriteImage("pc_", "blaster")
-    val spin = rover != "hover_tank"
+    val pod = if (side.isNotEmpty()) spriteImage("ps_", side) else null
+    val spin = (info["wheel_kind"]?.jsonPrimitive?.content ?: "wheel") == "wheel"
+    val sizes = info["wheel_sizes"]?.jsonArray?.map { it.jsonPrimitive.doubleOrNull?.toFloat() ?: 1f } ?: emptyList()
     Canvas(modifier) {
         if (body == null) return@Canvas
-        val W = size.width * bodyWidthFrac
-        val s = W / body.width
-        val H = body.height * s
         val gy = info.pt("pivot")?.second ?: 1f
         val cm = info.pt("cannon_mount") ?: (0.5f to 0.3f)
         val ox = size.width * 0.5f
         val oy = size.height * 0.97f
+        // Fit the whole assembly (tall cannons such as the Tesla Coil included) inside the canvas.
+        var W = size.width * bodyWidthFrac
+        if (can != null) {
+            val k0 = (info["cannon_scale"]?.jsonObject?.get(cannon)?.jsonPrimitive?.doubleOrNull ?: 0.9).toFloat()
+            val cp0 = cinfo.pt("pivot") ?: (0.5f to 0.95f)
+            // cannon top above the ground point, per unit of body width
+            val rise = (gy - cm.second) * body.height / body.width + cp0.second * can.height * k0 / body.width
+            if (rise > 0f) W = minOf(W, (oy - size.height * 0.02f) / rise)
+        }
+        val s = W / body.width
+        val H = body.height * s
         val bodyPos = Offset(ox - cm.first * W, oy - gy * H)
         drawOval(Ink.Shadow.copy(alpha = 0.22f), topLeft = Offset(ox - W * 0.5f, oy - H * 0.04f), size = Size(W, H * 0.12f))
         drawImage(body, dstOffset = IntOffset(bodyPos.x.toInt(), bodyPos.y.toInt()), dstSize = IntSize(W.toInt(), H.toInt()), srcSize = IntSize(body.width, body.height))
@@ -100,14 +110,24 @@ fun RoverSprite(rover: String, cannon: String, modifier: Modifier = Modifier, bo
             drawImage(can, dstOffset = IntOffset((mx - cp.first * cw).toInt(), (my - cp.second * ch).toInt()), dstSize = IntSize(cw.toInt(), ch.toInt()), srcSize = IntSize(can.width, can.height))
         }
         if (wheel != null) {
-            val wd = info.num("wheel_scale", 0.3f) * W
-            info["wheels"]?.jsonArray?.forEach { w ->
+            val wd0 = info.num("wheel_scale", 0.3f) * W
+            info["wheels"]?.jsonArray?.forEachIndexed { i, w ->
+                val wd = wd0 * (sizes.getOrNull(i) ?: 1f)
                 val a = w.jsonArray
                 val cx = bodyPos.x + (a[0].jsonPrimitive.doubleOrNull ?: 0.25).toFloat() * W
                 val cy = bodyPos.y + (a[1].jsonPrimitive.doubleOrNull ?: 0.95).toFloat() * H
                 rotate(if (spin) wheelAngle else 0f, Offset(cx, cy)) {
                     drawImage(wheel, dstOffset = IntOffset((cx - wd / 2).toInt(), (cy - wd / 2).toInt()), dstSize = IntSize(wd.toInt(), wd.toInt()), srcSize = IntSize(wheel.width, wheel.height))
                 }
+            }
+        }
+        // side weapon: two pods floating beside the body, or the Arc Drone above it (like in battle)
+        if (pod != null) {
+            val ph = H * (if (side == "arc_drone") 0.62f else 0.5f)
+            val pw = ph * pod.width / pod.height
+            val spots = if (side == "arc_drone") listOf(Offset(ox + W * 0.5f, oy - H * 1.2f)) else listOf(Offset(ox - W * 0.6f, oy - H * 0.42f), Offset(ox + W * 0.6f, oy - H * 0.42f))
+            for (c in spots) {
+                drawImage(pod, dstOffset = IntOffset((c.x - pw / 2).toInt(), (c.y - ph).toInt()), dstSize = IntSize(pw.toInt(), ph.toInt()), srcSize = IntSize(pod.width, pod.height))
             }
         }
     }

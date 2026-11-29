@@ -94,3 +94,60 @@ Memory during a battle: ~296 MB PSS (graphics ~95 MB).
 | Realme menu smoothness (release): Home idle 0% janky frames over 6 s (~61 fps); Shop fast scrolling 3.5% janky | ✅ |
 | APK sizes: release 52 MB, debug 70 MB (arm64-v8a) | |
 
+
+## Upgrade pass (28 Nov 2026) — wrap fix, power button, 4 new cannons, graphics
+Plan: [`UPGRADE_PLAN.md`](UPGRADE_PLAN.md). Device: **Samsung Galaxy A07 (SM-A076B)**, Android 16, MediaTek mt6835,
+720×1600, 3-button navigation, volume muted during tests. Desktop checks with Godot 4.7.2.
+
+| Check | Result |
+|---|---|
+| Lost balls, original code: rover parked at an edge, levels 11–70, 120 runs | ❌ 48 runs lost a ball for good (level could never finish) |
+| Lost balls after the fix: levels 11–6020 + every new cannon, 510 runs | ✅ 0 lost |
+| Bot, levels 11–60 × 2 seeds, original vs new simulation | ✅ identical results (100/100) |
+| Cannon balance, bot at expected upgrades, levels 30–70 × 2 | ✅ all 9 cannons 82/82, average clear 16.5–19.6 s |
+| Samsung: onboarding → Level 1 → Level 2, Level 60 boss and up to Level 65 with Tesla / Frost / Rocket / Plasma | ✅ 60 FPS, 18–126 draw calls |
+| Samsung: Garage lists the 9 cannons with sprites; rover preview fits tall cannons | ✅ (preview fit in the build after the first install) |
+| Script check, Kotlin unit tests (Godot fixtures regenerated for the new catalog) | ✅ 0 errors, 46 / 46 |
+| Builds | ✅ debug 68 MB, release 52.7 MB (arm64-v8a) |
+| Super button press on the Samsung, one finger (touch-down on the button, then drag) | ✅ Super fires on touch-down; the same finger keeps steering and firing |
+| Super button, second finger while the first steers (real 2-pointer injection) | ✅ Super fires (pointer 1); the first finger keeps steering |
+| Release build smoke test on the Samsung | ✅ Home + battle, no crash |
+
+## Vehicles, side weapons, smoothness (28 Nov 2026, later)
+Plan: [`VEHICLES_WEAPONS_PLAN.md`](VEHICLES_WEAPONS_PLAN.md). Device: Samsung Galaxy A07 (SM-A076B), volume muted.
+
+| Check | Result |
+|---|---|
+| 4 new vehicles (Moon Buggy, Tread Tank, Blaze Rig, Jet Bike) in Garage, Home and battle | ✅ Samsung; Tread Tank starts with its shield |
+| 4 side weapons (Wing Blasters, Seeker Missiles, Arc Drone, Side Lasers) in Garage, Home and battle | ✅ Samsung (Arc Drone) + desktop (all four) |
+| Garage sections as two rows (UPGRADES · CANNONS · SIDE ARMS / VEHICLES · PETS · SUPERS) | ✅ Samsung |
+| Side weapon balance, bot boss levels 40–110 × 3 | ✅ none 24.0 s → wing 23.2 s, seekers 23.1 s, drone 22.7 s, lasers 22.8 s |
+| Frame pacing, 90 FPS setting on the 120 Hz panel (SurfaceFlinger timestats) | ❌ before: 66% at 8 ms + 32% at 16 ms (judder) → ✅ after: 99% at 11 ms |
+| Frame pacing, 60 FPS setting | ✅ 99% at 16–17 ms |
+| Battle FPS with new gear on the Samsung | ✅ 60 (draw calls 33–55) |
+| Endless / Daily / Boss Rush with side weapons (desktop) | ✅ no script errors |
+| Monkey test on the Samsung (taps + swipes, no system keys) | ⚠️ ~3,500 events without a crash, then the phone left Wi-Fi debugging — random swipes can open the quick-settings panel, so this phone's Wi-Fi was probably switched off. Not re-run. |
+| After reconnecting: crash buffer and log after the monkey run | ✅ no crash, no script error, no ANR |
+| Double-tap on the power button (2 taps 150 ms apart, real injected touches) | ✅ no dash (control double-tap on open ground: 1 dash) |
+| Rover at the left / right wall with Wing Blasters | ✅ the outer pod rises above the body, no overlap |
+| Kotlin unit tests (Godot fixtures regenerated; parity now covers vehicle perks, side weapon, start shield) | ✅ 46 / 46 |
+| Builds | ✅ debug 69.4 MB, release 54.0 MB |
+
+Bugs fixed in this pass: beams (Pulse Laser, Side Lasers) kept drawing for a moment after a loss; double-tapping the
+pass-through power button triggered the double-tap dash; at the arena walls the outer side pod overlapped the rover
+(it now rises above the body); 90 FPS judder on 120 Hz phones.
+
+## Gear expansion (29 Nov 2026) — 30 cannons, 30 vehicles, collection Garage
+Plan and market research: [`GEAR_EXPANSION_PLAN.md`](GEAR_EXPANSION_PLAN.md). Device: Samsung Galaxy A07, volume muted.
+
+| Check | Result |
+|---|---|
+| 21 new cannons (data-driven mechanics) and 20 new vehicles rendered in the art studio, packed, synced | ✅ 30 + 30 sprites, manifest with per-wheel sizes for mixed-wheel vehicles |
+| Cannon balance, bot at expected upgrades, levels 30–70 | ✅ all 30 cannons 41/41, average clear 16.5–19.7 s (Blaster 18.1 s) |
+| Lost-ball stress test with the new weapons (flame, boomerang, mortar, rail, meteor) | ✅ 0 lost |
+| Garage: rarity grid, COLLECTION x / 30, detail sheet, BUY → EQUIPPED, STAR UP | ✅ Samsung |
+| TRY (debug ad → one level with an unowned cannon, "TRYING: WAVE GUN" banner) | ✅ Samsung; the item is not kept after the battle |
+| Battles with Mech Walker + Inferno, UFO Saucer + Rainbow Ray, Pumpkin Coach + Star Thrower | ✅ Samsung, 60 FPS |
+| Release build smoke test | ✅ Samsung, no crash |
+| Kotlin unit tests (Godot fixtures regenerated, parity covers perks: shield every, revive) | ✅ 46 / 46 |
+| Builds | ✅ debug 76.7 MB, release 61.2 MB (game data 20 MB) |

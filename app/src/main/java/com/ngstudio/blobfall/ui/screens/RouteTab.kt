@@ -63,9 +63,8 @@ fun RouteTab(d: HomeData, onPlay: (Int) -> Unit, onLocked: (Int) -> Unit) {
         LazyColumn(Modifier.fillMaxSize(), state = state, reverseLayout = true) {
             items(MAX_LEVEL, key = { it }) { i -> RouteNode(d, i + 1, onPlay, onLocked) }
         }
-        Box(Modifier.align(Alignment.TopCenter).padding(top = 6.dp)) {
-            OutlinedText("STAR ROUTE", Type.Display.copy(fontSize = 24.sp), th.card.face, th.ink, 3.dp)
-        }
+        // a solid ribbon, so level nodes scrolling underneath never clash with the title
+        com.ngstudio.blobfall.ui.kit.Ribbon("STAR ROUTE", Styles.Purple, Modifier.align(Alignment.TopCenter).padding(top = 2.dp).width(250.dp))
         PaperButton("", Styles.Coral, Modifier.align(Alignment.BottomEnd).padding(14.dp).width(58.dp), icon = "play", height = 56.dp) {
             scope.launch { state.animateScrollToItem((cur - 3).coerceAtLeast(0)) }
         }

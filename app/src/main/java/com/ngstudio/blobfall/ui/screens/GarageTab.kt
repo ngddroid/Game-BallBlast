@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.dp
@@ -41,28 +42,35 @@ data class UpgradeUi(val key: String, val name: String, val icon: String, val le
 data class GearUi(
     val id: String, val name: String, val desc: String, val levelReq: Int, val currency: String, val price: Long,
     val owned: Boolean, val equipped: Boolean, val locked: Boolean, val stars: Int = 0, val starCost: Long = 0, val starCurrency: String = "coins",
+    val rarity: String = "common",
 )
 
 interface GarageData {
     val rover: String
     val cannon: String
+    val side: String get() = ""
     val firepower: String
     val upgrades: List<UpgradeUi>
     val cannons: List<GearUi>
     val rovers: List<GearUi>
     val pets: List<GearUi>
     val supers: List<GearUi>
+    val sides: List<GearUi> get() = emptyList()
     fun buyUpgrade(key: String): Buy
     fun equip(group: String, id: String)
     fun buy(group: String, id: String): Buy
     fun starUp(id: String): Buy
 }
 
-private val SECTIONS = listOf("upgrades" to "UPGRADES", "cannons" to "CANNONS", "rovers" to "ROVERS", "pets" to "PETS", "supers" to "SUPERS")
+/** Garage sections, shown as two rows of three tabs. */
+private val SECTIONS = listOf(
+    "upgrades" to "UPGRADES", "cannons" to "CANNONS", "sides" to "SIDE ARMS",
+    "rovers" to "VEHICLES", "pets" to "PETS", "supers" to "SUPERS",
+)
 
 /** Garage: rover preview on a paper turntable, upgrades and the gear collections. */
 @Composable
-fun GarageTab(d: GarageData, onResult: (Buy, String) -> Unit) {
+fun GarageTab(d: GarageData, onResult: (Buy, String) -> Unit, onTry: ((String, String) -> Unit)? = null, onDetail: ((String, String) -> Unit)? = null) {
     var section by remember { mutableStateOf("upgrades") }
     var t by remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) { while (true) withFrameNanos { t = it } }
@@ -83,11 +91,15 @@ fun GarageTab(d: GarageData, onResult: (Buy, String) -> Unit) {
                     drawCircle(Ink.Paper, 3f, Offset(cx, cy))
                 }
             }
-            RoverSprite(d.rover, d.cannon, Modifier.fillMaxWidth(0.6f).height(160.dp).padding(bottom = 18.dp), 0.62f)
+            RoverSprite(d.rover, d.cannon, Modifier.fillMaxWidth(0.72f).height(160.dp).padding(bottom = 18.dp), 0.52f, side = d.side)
         }
-        Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            for ((id, label) in SECTIONS) {
-                PaperButton(label, if (id == section) Styles.Blue else Styles.Dark, Modifier.weight(1f), height = 40.dp, fontSize = 9f, sound = "ui_tab") { section = id }
+        Column(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            for (row in SECTIONS.chunked(3)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for ((id, label) in row) {
+                        PaperButton(label, if (id == section) Styles.Blue else Styles.Dark, Modifier.weight(1f), height = 36.dp, fontSize = 11f, sound = "ui_tab") { section = id }
+                    }
+                }
             }
         }
         Column(
@@ -103,8 +115,10 @@ fun GarageTab(d: GarageData, onResult: (Buy, String) -> Unit) {
                         }
                     }
                 }
-                "cannons" -> d.cannons.forEach { g -> GearRow("cannons", g, "pc_", d, onResult) }
-                "rovers" -> d.rovers.forEach { g -> GearRow("rovers", g, "pr_", d, onResult) }
+                // big collections: rarity grid + detail sheet (GearGrid.kt)
+                "cannons" -> GearSection("cannons", d.cannons, d, onResult, onTry, onDetail)
+                "rovers" -> GearSection("rovers", d.rovers, d, onResult, onTry, onDetail)
+                "sides" -> GearSection("sides", d.sides, d, onResult, onTry, onDetail)
                 "pets" -> d.pets.forEach { g -> GearRow("pets", g, "pp_", d, onResult) }
                 else -> d.supers.forEach { g -> GearRow("supers", g, "pi_", d, onResult) }
             }
@@ -115,12 +129,19 @@ fun GarageTab(d: GarageData, onResult: (Buy, String) -> Unit) {
 
 @Composable
 private fun GearRow(group: String, g: GearUi, prefix: String, d: GarageData, onResult: (Buy, String) -> Unit) {
-    val icon = when (group) {
-        "rovers" -> "${g.id}_body"
-        "supers" -> "lightning"
-        else -> g.id
+    // each Super gets its own picture; the "No pet" card shows a paw instead of an empty slot
+    val (icon, iconPrefix) = when {
+        group == "rovers" -> "${g.id}_body" to prefix
+        group == "supers" -> when (g.id) {
+            "freeze_nova" -> "pu_freeze" to "pk_"
+            "meteor_call" -> "flame" to "pi_"
+            else -> "lightning" to "pi_"
+        }
+        group == "pets" && g.id.isEmpty() -> "paw" to "pi_"
+        group == "sides" && g.id.isEmpty() -> "target" to "pi_"
+        else -> g.id to prefix
     }
-    ItemCard(icon, g.name, g.desc, iconPrefix = prefix, iconSize = 56) {
+    ItemCard(icon, g.name, g.desc, iconPrefix = iconPrefix, iconSize = 56, tag = null) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             when {
                 g.equipped -> PaperButton("EQUIPPED", Styles.Blue, Modifier.width(112.dp), height = 48.dp, fontSize = 13f) {}

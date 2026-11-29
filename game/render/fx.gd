@@ -73,6 +73,15 @@ func sparks(x: float, y: float, c: Color, count: int, speed: float = 600.0) -> v
 func flash(x: float, y: float, c: Color, size: float, life: float = 0.22) -> void:
 	_spawn(flashes, x, y, 0.0, 0.0, life, size, c, 0.0, 0.0, randf_range(-2.0, 2.0))
 
+## Glossy jelly glints: small bright droplets that fly out, stretch along their path and fall.
+func glints(x: float, y: float, c: Color, count: int) -> void:
+	if quality_low:
+		count = max(2, count / 2)
+	for k in count:
+		var a := randf_range(-PI * 0.95, -PI * 0.05)
+		var sp := randf_range(380.0, 1100.0)
+		_spawn(additive, x, y, cos(a) * sp, sin(a) * sp, randf_range(0.35, 0.6), randf_range(16.0, 26.0), Color(c.r, c.g, c.b, 0.95), 1600.0, 0.8, 0.0, 0.0018)
+
 func glow(x: float, y: float, c: Color, size: float, life: float = 0.25) -> void:
 	_spawn(additive, x, y, 0.0, 0.0, life, size, c, 0.0)
 

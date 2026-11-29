@@ -48,10 +48,12 @@ object BattleLink {
     /** Debug: battles are played by the bot (Settings → AUTOPLAY). */
     var autoplay = false
 
-    fun start(mode: String, level: Int) = send("start", buildJsonObject {
+    /** [trial]: gear to try for this one battle (Garage TRY), slot to id, e.g. "cannon" to "rail_gun". */
+    fun start(mode: String, level: Int, trial: Map<String, String> = emptyMap()) = send("start", buildJsonObject {
         put("mode", JsonPrimitive(mode))
         put("level", JsonPrimitive(level))
         if (autoplay) put("autoplay", JsonPrimitive(true))
+        if (trial.isNotEmpty()) put("trial", buildJsonObject { trial.forEach { (k, v) -> put(k, JsonPrimitive(v)) } })
     })
 
     internal fun onGodotReady() {

@@ -225,10 +225,13 @@ Four full‑screen **live mini‑scenes**, each with one large **NEXT** button a
 ### 5.5 GARAGE tab
 - **Preview:** the rover on a turntable (pre‑rendered 3D frames) with the equipped cannon and pet.
 - **Sub‑tabs:**
-  - **Cannons**: 5 weapon types, 1–5 stars each.
-  - **Rovers**: 6 skins, each with one small perk.
+  - **Cannons**: 30 weapon types in six rarities, 1–5 stars each.
+  - **Side Arms**: 4 side weapons (pods or a drone beside the rover).
+  - **Vehicles**: 30, each with one perk.
   - **Pets**: 4 helpers.
   - **Supers**: 3 ultimates.
+- *Updated 29 Nov 2026:* the Garage grew from 5 cannons and 6 rovers. Cannons, Vehicles and Side Arms are rarity
+  grids with a detail sheet and TRY (see `GEAR_EXPANSION_PLAN.md`).
 - **Upgrade panel:**
   - **Power**
   - **Fire Rate** (extra bullet streams at Rate 12/24/36)
@@ -352,25 +355,42 @@ From L500 on, **elite combos** appear (for example an armored Triplet), and ever
   - **Freeze Nova**: stops all Gloobs for 3 s
   - **Meteor Call**: 6 homing meteors
 
-### 6.6 Cannons, rovers and pets (Garage content)
-| Cannons | Unlock | Style |
-|---|---|---|
-| Blaster | start | Straight glowing bolts, extra streams with upgrades |
-| Twin Spread | L20 | Fan of bolts, wide coverage |
-| Pulse Laser | L40 | A continuous beam that heats up the more it fires |
-| Ricochet Discs | L70 | Discs bounce off walls |
-| Rocket Pod | L120 | Slower homing rockets with a small splash |
+### 6.6 Cannons, vehicles, side weapons and pets (Garage content)
+*Updated 29 Nov 2026.* The full lists (names, rarities, unlock levels, prices, perks) live in `tools/gen_catalog.py`;
+the design and the market research behind them are in `GEAR_EXPANSION_PLAN.md`.
 
-**Rovers (6)**, each with one small perk:
+**Cannons (30)**, each with its own mechanic, in six rarities (Common grey, Uncommon green, Rare blue, Epic purple,
+Legendary gold, Mythic red):
 
-| Rover | Perk |
+| Rarity | Cannons |
 |---|---|
-| Classic Zip | none (starter) |
-| Monster Wheels | +1 heart |
-| Hover Tank | faster dash |
-| Candy Cart | +10% coins |
-| Steam Walker | +15% Super charge |
-| Star Shuttle | bigger magnet |
+| Common | Blaster (start), Scatter Gun, Burst Rifle, Twin Spread |
+| Uncommon | Wave Gun, Spiral Blaster, Gatling Buzz, Acid Spitter, Pulse Laser |
+| Rare | Star Thrower, Flame Jet, Tesla Coil, Boomerang, Ricochet Discs, Bubble Mortar |
+| Epic | Star Sniper, Plasma Orb, Swarm Launcher, Thunder Cannon, Rocket Pod, Shrapnel Cannon |
+| Legendary | Rail Gun, Frost Shard, Prism Beam, Cryo Storm, Inferno |
+| Mythic | Void Launcher, Sun Lance, Meteor Gun, Rainbow Ray |
+
+Mechanics used: straight, fan, burst, sine wave, sweep, continuous beam(s), chain lightning, wall bounce, boomerang,
+lobbed shell, homing, splash, shards, pierce, instant rail, sky strike, chill (slow) and burn (damage over time).
+With the bot at the expected upgrades every cannon clears levels at about the Blaster's pace.
+
+**Side weapons (4):** Wing Blasters (L12), Seeker Missiles (L35), Arc Drone (L60), Side Lasers (L100). They fire
+while the cannon fires and deal a share of its damage per second.
+
+**Vehicles (30)**, each a different archetype with one perk:
+
+| Rarity | Vehicles |
+|---|---|
+| Common | Classic Zip (start), Taxi, Tuk-Tuk, Police Cruiser |
+| Uncommon | Monster Wheels, Ice Cream Van, Hover Tank, School Bus |
+| Rare | Moon Buggy, Ambulance, Candy Cart, Tractor, Tread Tank, Hot Rod |
+| Epic | Steam Crawler, F1 Racer, Bulldozer, Star Shuttle, Garbage Truck, Blaze Rig, Cement Mixer |
+| Legendary | Mars Rover, Jet Bike, Snowmobile, Pirate Cart, UFO Saucer |
+| Mythic | Mech Walker, Dragon Wagon, Lunar Lander, Pumpkin Coach |
+
+Perk types: extra hearts, damage, fire rate, crit, faster dash, Super charge, magnet, coin bonus, starting shield,
+a shield every 20 s, free revive.
 
 **Pets (4):**
 

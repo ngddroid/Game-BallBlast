@@ -1,4 +1,4 @@
-## Blobfall rovers: six chassis (no wheels) plus their wheel / thruster sprites.
+## Blobfall rovers: ten chassis (no wheels) plus their wheel / thruster sprites.
 ## Conventions: front = -X (screen left), ground at y = 0, near side = +Z (towards the camera).
 ## Anchors: wheel<i> (centre of the near wheel face), wheel<i>_top (centre + R up), mount (cannon socket top), ground.
 extends RefCounted
@@ -6,7 +6,13 @@ extends RefCounted
 const K = preload("res://kit.gd")
 const F = preload("res://face.gd")
 
-const IDS := ["classic_zip", "monster_wheels", "hover_tank", "candy_cart", "steam_crawler", "star_shuttle"]
+const IDS := ["classic_zip", "monster_wheels", "hover_tank", "candy_cart", "steam_crawler", "star_shuttle", "moon_buggy", "tread_tank", "blaze_rig", "jet_bike", "police_cruiser", "ambulance", "f1_racer", "tractor", "ice_cream_van", "school_bus", "bulldozer", "mars_rover", "snowmobile", "ufo_saucer", "garbage_truck", "cement_mixer", "taxi_cab", "hot_rod", "pirate_cart", "dragon_wagon", "lunar_lander", "mech_walker", "pumpkin_coach", "tuk_tuk"]
+## Vehicles 11-30 are modelled in rovers2.gd.
+const IDS2 := ["police_cruiser", "ambulance", "f1_racer", "tractor", "ice_cream_van", "school_bus", "bulldozer", "mars_rover", "snowmobile", "ufo_saucer", "garbage_truck", "cement_mixer", "taxi_cab", "hot_rod", "pirate_cart", "dragon_wagon", "lunar_lander", "mech_walker", "pumpkin_coach", "tuk_tuk"]
+## Vehicles that float on thrusters instead of rolling on wheels.
+const HOVER := ["hover_tank", "jet_bike", "ufo_saucer", "lunar_lander"]
+## Vehicles on skis or feet (side-view sprites that do not spin).
+const FOOT := ["snowmobile", "mech_walker"]
 const YAW := -16.0
 const PITCH := 9.0
 const BODY_PPU := 250.0
@@ -20,8 +26,11 @@ static func run(lens, filt: String) -> void:
 		if filt != "" and not id.begins_with(filt):
 			continue
 		await lens.shoot(oblique(body(id)), "rovers/%s_body" % id, {"ppu": BODY_PPU, "margin": 0.03})
-		if id == "hover_tank":
-			await lens.shoot(oblique(thruster()), "rovers/%s_thruster" % id, {"ppu": WHEEL_PPU, "margin": 0.04})
+		if id in HOVER:
+			var tm: Node3D = thruster(K.MAGENTA if id == "jet_bike" else K.CYAN) if id in ["hover_tank", "jet_bike"] else wheel(id)
+			await lens.shoot(oblique(tm), "rovers/%s_thruster" % id, {"ppu": WHEEL_PPU, "margin": 0.04})
+		elif id in FOOT:
+			await lens.shoot(oblique(wheel(id)), "rovers/%s_foot" % id, {"ppu": WHEEL_PPU, "margin": 0.04})
 		else:
 			await lens.shoot(wheel(id), "rovers/%s_wheel" % id, {"rig": "wheel", "ppu": WHEEL_PPU, "margin": 0.04})
 
@@ -34,6 +43,8 @@ static func oblique(n: Node3D) -> Node3D:
 	return root
 
 static func body(id: String) -> Node3D:
+	if id in IDS2:
+		return load("res://rovers2.gd").body(id)
 	match id:
 		"classic_zip":
 			return _classic()
@@ -45,6 +56,14 @@ static func body(id: String) -> Node3D:
 			return _candy()
 		"steam_crawler":
 			return _steam()
+		"moon_buggy":
+			return _buggy()
+		"tread_tank":
+			return _tank()
+		"blaze_rig":
+			return _rig()
+		"jet_bike":
+			return _bike()
 		_:
 			return _shuttle()
 
@@ -331,6 +350,8 @@ static func _tire(w: Node3D, R: float, rim: float, width: float, rub: Material, 
 		K.box(w, rub, Vector3(cos(a), sin(a), 0) * (R - block.x * 0.25), block, minf(block.x, block.y) * 0.4, Vector3(0, 0, rad_to_deg(a)))
 
 static func wheel(id: String) -> Node3D:
+	if id in IDS2:
+		return load("res://rovers2.gd").wheel(id)
 	var w := Node3D.new()
 	match id:
 		"classic_zip":
@@ -391,6 +412,34 @@ static func wheel(id: String) -> Node3D:
 			K.ball(w, K.candy(Color("E5484D"), 0.3), Vector3(0, 0, 0.2), Vector3(0.12, 0.12, 0.1), Vector3.ZERO, 24)
 			K.mark(w, "center", Vector3.ZERO)
 			K.mark(w, "rim", Vector3(R, 0, 0))
+		"moon_buggy":
+			# big spoked moon wheel: chunky tyre, chrome spokes, gold hub
+			var R := 0.72
+			_tire(w, R, 0.5, 0.5, K.rubber(Color("34295C")), 16, Vector3(0.14, 0.12, 0.5))
+			K.torus(w, K.candy(Color("FF8A2B"), 0.26), Vector3(0, 0, 0.08), 0.44, 0.52, Vector3(90, 0, 0), 64, 14)
+			for i in 8:
+				var a := TAU * i / 8.0
+				K.box(w, K.chrome(), Vector3(cos(a), sin(a), 0) * 0.26 + Vector3(0, 0, 0.1), Vector3(0.44, 0.05, 0.05), 0.02, Vector3(0, 0, rad_to_deg(a)))
+			K.lathe(w, K.gold(), PackedVector2Array([Vector2(0.14, 0.0), Vector2(0.14, 0.2), Vector2(0.11, 0.26), Vector2(0.0, 0.28)]), Vector3.ZERO, Vector3(90, 0, 0), 40)
+			K.mark(w, "center", Vector3.ZERO)
+			K.mark(w, "rim", Vector3(R, 0, 0))
+		"tread_tank":
+			# small road wheel that sits inside the track
+			var R := 0.36
+			K.lathe(w, K.rubber(Color("2C2348")), PackedVector2Array([Vector2(0.24, -0.1), Vector2(0.34, -0.1), Vector2(0.36, -0.06), Vector2(0.36, 0.06), Vector2(0.34, 0.1), Vector2(0.24, 0.1)]), Vector3.ZERO, Vector3(90, 0, 0), 64)
+			K.lathe(w, K.candy(Color("2E8F67"), 0.28), PackedVector2Array([Vector2(0.26, 0.0), Vector2(0.26, 0.1), Vector2(0.22, 0.14), Vector2(0.0, 0.15)]), Vector3.ZERO, Vector3(90, 0, 0), 48)
+			bolt_ring(w, K.gold(), Vector3(0, 0, 0.14), 0.15, 5, 0.06)
+			K.ball(w, K.chrome(), Vector3(0, 0, 0.15), Vector3(0.12, 0.12, 0.08), Vector3.ZERO, 24)
+			K.mark(w, "center", Vector3.ZERO)
+			K.mark(w, "rim", Vector3(R, 0, 0))
+		"blaze_rig":
+			var R := 0.56
+			_tire(w, R, 0.32, 0.44, K.rubber(Color("2B2150")), 18, Vector3(0.08, 0.11, 0.42))
+			K.lathe(w, K.candy(K.WHITE, 0.24), PackedVector2Array([Vector2(0.34, 0.0), Vector2(0.34, 0.1), Vector2(0.31, 0.15), Vector2(0.0, 0.17)]), Vector3.ZERO, Vector3(90, 0, 0), 64)
+			K.cyl(w, K.candy(Color("E83B3B"), 0.25), Vector3(0, 0, 0.16), 0.2, 0.2, 0.04, Vector3(90, 0, 0), 48)
+			bolt_ring(w, K.chrome(), Vector3(0, 0, 0.18), 0.13, 6, 0.05)
+			K.mark(w, "center", Vector3.ZERO)
+			K.mark(w, "rim", Vector3(R, 0, 0))
 		_:
 			var R := 0.5
 			_tire(w, R, 0.3, 0.36, K.rubber(Color("2B2150")), 20, Vector3(0.06, 0.08, 0.34))
@@ -402,15 +451,155 @@ static func wheel(id: String) -> Node3D:
 			K.mark(w, "rim", Vector3(R, 0, 0))
 	return w
 
-## Hover-tank pad: a chunky puck with a glowing underside and a soft beam.
-static func thruster() -> Node3D:
+## Hover pad: a chunky puck with a glowing underside and a soft beam (cyan for the Hover Tank, pink for the Jet Bike).
+static func thruster(c := K.CYAN) -> Node3D:
 	var t := Node3D.new()
 	K.lathe(t, K.anod(K.VIOLET2), K.pill_profile(0.36, 0.26, 0.1), Vector3(0, 0.0, 0), Vector3.ZERO, 64)
 	K.torus(t, K.chrome(), Vector3(0, -0.02, 0), 0.34, 0.42, Vector3.ZERO, 64, 12)
-	K.cyl(t, K.glow(K.CYAN, 2.8), Vector3(0, -0.13, 0), 0.26, 0.3, 0.04, Vector3.ZERO, 48)
-	K.ball(t, K.glow(Color(0.8, 1.0, 1.0), 2.0), Vector3(0, -0.14, 0), Vector3(0.36, 0.1, 0.36), Vector3.ZERO, 32)
-	K.cyl(t, K.beam(K.CYAN, 1.5, 0.5, -0.5), Vector3(0, -0.3, 0), 0.27, 0.33, 0.32, Vector3.ZERO, 48)
+	K.cyl(t, K.glow(c, 2.8), Vector3(0, -0.13, 0), 0.26, 0.3, 0.04, Vector3.ZERO, 48)
+	K.ball(t, K.glow(c.lerp(Color.WHITE, 0.75), 2.0), Vector3(0, -0.14, 0), Vector3(0.36, 0.1, 0.36), Vector3.ZERO, 32)
+	K.cyl(t, K.beam(c, 1.5, 0.5, -0.5), Vector3(0, -0.3, 0), 0.27, 0.33, 0.32, Vector3.ZERO, 48)
 	K.ball(t, K.gold(), Vector3(0, 0.14, 0), Vector3(0.14, 0.08, 0.14), Vector3.ZERO, 24)
 	K.mark(t, "center", Vector3(0, 0.0, 0))
 	K.mark(t, "rim", Vector3(0.3, 0.0, 0))
 	return t
+
+# ------------------------------------------------------------------ 7. Moon Buggy: open space buggy with a roll cage and a dish
+static func _buggy() -> Node3D:
+	var r := Node3D.new()
+	var R := 0.72
+	var wx := [-1.4, 1.4]
+	var shell := K.candy(Color("F2F4FF"), 0.24)
+	var orange := K.candy(Color("FF8A2B"), 0.26)
+	K.box(r, shell, Vector3(0, 1.1, 0), Vector3(3.5, 0.62, 1.7), 0.26, Vector3.ZERO, Vector2(0.92, 0.95))
+	K.box(r, orange, Vector3(0, 0.84, 0), Vector3(3.3, 0.22, 1.76), 0.1)
+	K.box(r, K.candy(K.VIOLET2, 0.3), Vector3(0, 1.42, 0), Vector3(3.2, 0.12, 1.74), 0.05)
+	for x in wx:
+		well(r, Vector3(x, R, 0.9), R + 0.08, 0.92, orange, 0.07)
+	# roll cage arching over the seat
+	for z in [-0.62, 0.62]:
+		K.tube(r, K.chrome(), K.spline([Vector3(-1.5, 1.4, z), Vector3(-1.3, 2.4, z), Vector3(-0.55, 2.62, z), Vector3(0.0, 2.35, z), Vector3(0.1, 1.45, z)], 12), 0.06, 12)
+	K.tube(r, K.chrome(), PackedVector3Array([Vector3(-0.55, 2.62, -0.62), Vector3(-0.55, 2.62, 0.62)]), 0.06, 12)
+	# dish antenna on a mast at the back
+	K.cyl(r, K.silver(), Vector3(1.5, 1.95, -0.5), 0.04, 0.05, 1.1, Vector3.ZERO, 16)
+	var dish := K.group(r, Vector3(1.5, 2.55, -0.5), Vector3(0, 0, 32))
+	K.lathe(dish, K.candy(K.WHITE, 0.25), PackedVector2Array([Vector2(0, 0), Vector2(0.2, 0.02), Vector2(0.4, 0.1), Vector2(0.48, 0.18), Vector2(0.44, 0.19), Vector2(0.18, 0.08), Vector2(0, 0.06)]), Vector3.ZERO, Vector3.ZERO, 48)
+	K.cyl(dish, K.silver(), Vector3(0, 0.16, 0), 0.02, 0.02, 0.3, Vector3.ZERO, 12)
+	K.ball(dish, K.glow(K.CYAN, 2.2), Vector3(0, 0.32, 0), Vector3.ONE * 0.11, Vector3.ZERO, 16)
+	# side stripes, bumper and lamps
+	K.box(r, K.candy(K.CYAN, 0.25), Vector3(0.0, 1.12, 0.86), Vector3(2.2, 0.1, 0.04), 0.03)
+	K.capsule(r, K.chrome(), Vector3(-1.84, 0.98, 0), 0.1, 1.6, Vector3(90, 0, 0))
+	lamp(r, Vector3(-1.74, 1.22, 0.6), Vector3(-0.75, 0.1, 0.65), 0.14, Color(0.75, 0.97, 1.0), K.chrome())
+	lamp(r, Vector3(1.75, 1.2, 0.6), Vector3(0.75, 0.1, 0.65), 0.1, K.CORAL, K.chrome())
+	cockpit(r, Vector3(-0.78, 1.55, 0.0), 0.62, K.gold())
+	socket(r, Vector3(0.75, 1.5, 0.0), K.candy(K.VIOLET2, 0.3), K.gold())
+	wheel_marks(r, wx, R, 1.02)
+	return r
+
+## Stadium outline (two half circles joined by straight runs), counter-clockwise.
+static func _stadium(half: float, rad: float, n: int) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for i in n:
+		var a := -PI * 0.5 + PI * float(i) / float(n - 1)
+		pts.append(Vector2(half + cos(a) * rad, sin(a) * rad))
+	for i in n:
+		var a := PI * 0.5 + PI * float(i) / float(n - 1)
+		pts.append(Vector2(-half + cos(a) * rad, sin(a) * rad))
+	return pts
+
+# ------------------------------------------------------------------ 8. Tread Tank: armoured tank on a rubber track
+static func _tank() -> Node3D:
+	var r := Node3D.new()
+	var R := 0.36
+	var cy := 0.5
+	var wx := [-1.26, -0.42, 0.42, 1.26]
+	var hull := K.pattern(4, Color("3FB984"), K.VIOLET2, {"col_c": K.GOLD, "ec": Vector2(0.55, -0.08), "er": 0.25, "zmin": 0.6, "rough": 0.28, "dir": Vector3(0, 0.0, 0.0)})
+	var armor := K.candy(Color("2E8F67"), 0.3)
+	var rub := K.rubber(Color("2C2348"))
+	# track belts (near and far side) with lugs on the near one
+	for z in [0.8, -0.8]:
+		K.puff(r, rub, [_stadium(1.62, 0.5, 48), K.reverse(_stadium(1.62, 0.39, 48))], Vector3(0, cy, z), Vector3.ZERO, 0.05, 0.0, 0.0, 120)
+	for i in 14:
+		var x := -1.6 + i * (3.2 / 13.0)
+		for yy in [cy + 0.5, cy - 0.5]:
+			K.box(r, rub, Vector3(x, yy, 0.8), Vector3(0.1, 0.09, 0.34), 0.03)
+	# sprockets at both ends of the track
+	for sx in [-1.0, 1.0]:
+		K.puff(r, K.gold(), [K.gear_pts(9, 0.3, 0.22, 0.5)], Vector3(sx * 1.62, cy, 0.84), Vector3.ZERO, 0.03, 0.06, 0.0, 90)
+	# hull: fender plate over the tracks, armoured body, turret ring
+	K.box(r, armor, Vector3(0, 1.12, 0), Vector3(3.95, 0.3, 1.95), 0.12)
+	K.box(r, hull, Vector3(0, 1.55, 0), Vector3(3.5, 0.62, 1.62), 0.26, Vector3.ZERO, Vector2(0.88, 0.9))
+	K.lathe(r, armor, PackedVector2Array([Vector2(0, 0), Vector2(0.74, 0), Vector2(0.78, 0.1), Vector2(0.7, 0.34), Vector2(0.52, 0.46), Vector2(0, 0.48)]), Vector3(0.45, 1.82, 0), Vector3.ZERO, 64)
+	for i in 4:
+		K.ball(r, K.gold(), Vector3(-1.2 + i * 0.8, 1.12, 0.98), Vector3(0.1, 0.1, 0.06), Vector3.ZERO, 16)
+	K.puff(r, K.gold(), [K.fillet(K.star_pts(5, 0.2, 0.09), 0.03, 4)], Vector3(-0.35, 1.55, 0.82), Vector3.ZERO, 0.04, 0.0, 0.0, 60)
+	lamp(r, Vector3(-1.78, 1.5, 0.58), Vector3(-0.75, 0.1, 0.65), 0.13, Color(0.75, 0.97, 1.0), K.chrome())
+	cockpit(r, Vector3(-1.02, 2.02, 0.0), 0.6, K.gold())
+	socket(r, Vector3(0.45, 2.3, 0.0), armor, K.gold())
+	for i in wx.size():
+		K.mark(r, "wheel%d" % i, Vector3(wx[i], cy, 0.98))
+		K.mark(r, "wheel%d_top" % i, Vector3(wx[i], cy + R, 0.98))
+	K.mark(r, "ground", Vector3(0, 0, 0.98))
+	return r
+
+# ------------------------------------------------------------------ 9. Blaze Rig: red fire-rescue truck with a ladder and siren
+static func _rig() -> Node3D:
+	var r := Node3D.new()
+	var R := 0.56
+	var wx := [-1.45, 0.62, 1.55]
+	var red := K.candy(Color("E83B3B"), 0.24)
+	var white := K.candy(K.WHITE, 0.24)
+	K.box(r, K.candy(K.NIGHT, 0.45, 0.4), Vector3(0.05, 0.8, 0), Vector3(4.3, 0.3, 1.5), 0.12)
+	K.box(r, red, Vector3(0.62, 1.45, 0), Vector3(2.95, 1.22, 1.75), 0.3, Vector3.ZERO, Vector2(0.96, 0.95))
+	K.box(r, red, Vector3(-1.45, 1.36, 0), Vector3(1.4, 1.08, 1.7), 0.36, Vector3.ZERO, Vector2(0.84, 0.9))
+	K.box(r, white, Vector3(0.6, 1.2, 0.0), Vector3(3.0, 0.16, 1.8), 0.06)
+	K.box(r, K.candy(K.GOLD, 0.25), Vector3(0.6, 1.95, 0.0), Vector3(3.0, 0.1, 1.8), 0.04)
+	for i in 3:
+		K.box(r, K.chrome(), Vector3(-0.2 + i * 0.75, 1.5, 0.87), Vector3(0.6, 0.5, 0.05), 0.08)
+	for x in wx:
+		well(r, Vector3(x, R, 0.9), R + 0.08, 0.95, white, 0.06)
+	# ladder on the roof behind the hose socket
+	for z in [-0.4, 0.4]:
+		K.tube(r, K.chrome(), PackedVector3Array([Vector3(1.0, 2.12, z), Vector3(2.15, 2.4, z)]), 0.05, 10)
+	for i in 5:
+		var t := float(i) / 4.0
+		var p := Vector3(1.0, 2.12, 0).lerp(Vector3(2.15, 2.4, 0), t)
+		K.tube(r, K.chrome(), PackedVector3Array([p + Vector3(0, 0, -0.4), p + Vector3(0, 0, 0.4)]), 0.032, 8)
+	# siren lights on the cab roof
+	K.box(r, K.glow(Color("FF3B3B"), 2.4), Vector3(-1.85, 1.98, 0.32), Vector3(0.3, 0.16, 0.3), 0.06)
+	K.box(r, K.glow(Color("3B8BFF"), 2.4), Vector3(-1.85, 1.98, -0.32), Vector3(0.3, 0.16, 0.3), 0.06)
+	K.capsule(r, K.chrome(), Vector3(-2.18, 0.98, 0), 0.11, 1.5, Vector3(90, 0, 0))
+	lamp(r, Vector3(-2.08, 1.3, 0.55), Vector3(-0.8, 0.1, 0.6), 0.14, Color(1.0, 0.95, 0.75), K.chrome())
+	K.puff(r, K.gold(), [K.fillet(K.star_pts(5, 0.2, 0.09), 0.03, 4)], Vector3(-1.45, 1.35, 0.86), Vector3.ZERO, 0.04, 0.0, 0.0, 60)
+	cockpit(r, Vector3(-1.15, 2.05, 0.0), 0.56, K.gold())
+	socket(r, Vector3(0.35, 2.02, 0.0), red, K.gold())
+	wheel_marks(r, wx, R, 1.0)
+	return r
+
+# ------------------------------------------------------------------ 10. Jet Bike: sleek hover bike on two pink thrusters
+static func _bike() -> Node3D:
+	var r := Node3D.new()
+	var skin := K.pattern(2, K.MAGENTA, K.WHITE, {"dir": Vector3(0, -1, 0), "offset": -0.1, "rough": 0.22})
+	var fus := K.group(r, Vector3(0.0, 1.22, 0), Vector3(0, 0, -90))
+	K.lathe(fus, skin, PackedVector2Array([Vector2(0, -2.0), Vector2(0.24, -1.92), Vector2(0.44, -1.65), Vector2(0.57, -1.05), Vector2(0.62, 0.0), Vector2(0.6, 1.2), Vector2(0.5, 1.68), Vector2(0.4, 1.85), Vector2(0, 1.85)]), Vector3.ZERO, Vector3.ZERO, 72, Vector3(1.0, 1.0, 0.85))
+	K.torus(fus, K.gold(), Vector3(0, 0.55, 0), 0.58, 0.65, Vector3.ZERO, 72, 12)
+	# underside wing plate that holds the thrusters
+	K.box(r, K.candy(K.VIOLET2, 0.3), Vector3(0.0, 0.78, 0.2), Vector3(3.0, 0.18, 1.3), 0.09)
+	# exhaust nozzle + glow
+	K.lathe(r, K.chrome(), PackedVector2Array([Vector2(0.32, 0.0), Vector2(0.38, 0.0), Vector2(0.48, 0.35), Vector2(0.48, 0.35), Vector2(0.4, 0.35), Vector2(0.3, 0.05)]), Vector3(1.82, 1.22, 0), Vector3(0, 0, -90), 48)
+	K.ball(r, K.glow(K.MAGENTA, 2.4), Vector3(2.25, 1.22, 0), Vector3(0.55, 0.48, 0.48), Vector3.ZERO, 32)
+	K.ball(r, K.glow(Color(1, 0.85, 0.95), 2.0), Vector3(2.1, 1.22, 0), Vector3(0.32, 0.32, 0.32), Vector3.ZERO, 24)
+	# tail fin + speed stripes
+	var fin := K.fillet(PackedVector2Array([Vector2(0, 0), Vector2(0.72, 0), Vector2(0.92, 0.62), Vector2(0.46, 0.66)]), 0.1, 6)
+	K.puff(r, K.candy(K.VIOLET2, 0.28), [fin], Vector3(1.0, 1.7, 0.0), Vector3.ZERO, 0.06, 0.02, 0.0, 70)
+	K.box(r, K.glow(K.CYAN, 1.8), Vector3(-0.3, 1.0, 0.56), Vector3(1.8, 0.05, 0.05), 0.02)
+	lamp(r, Vector3(-1.84, 1.24, 0.32), Vector3(-0.85, 0.0, 0.5), 0.12, Color(0.75, 0.97, 1.0), K.chrome())
+	cockpit(r, Vector3(-0.6, 1.78, 0.0), 0.6, K.gold())
+	socket(r, Vector3(0.62, 1.78, 0.0), K.candy(K.VIOLET2, 0.3), K.gold(), 0.42)
+	var R := 0.3
+	for i in 2:
+		var x: float = [-1.12, 1.12][i]
+		K.mark(r, "wheel%d" % i, Vector3(x, 0.48, 0.35))
+		K.mark(r, "wheel%d_top" % i, Vector3(x, 0.48 + R, 0.35))
+	K.mark(r, "ground", Vector3(0, -0.05, 0.35))
+	return r

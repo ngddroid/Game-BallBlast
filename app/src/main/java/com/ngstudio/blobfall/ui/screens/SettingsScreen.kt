@@ -160,7 +160,11 @@ private fun SettingRow(icon: String, title: String, sub: String?, modifier: Modi
             PIcon(icon, 44.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                BasicText(title, style = Type.Title.copy(color = th.card.text, fontSize = 18.sp))
+                // one line, shrinking a little when a wide control leaves less room ("VIBRATION" next to 3 choices)
+                BasicText(
+                    title, style = Type.Title.copy(color = th.card.text, fontSize = 18.sp), maxLines = 1, softWrap = false,
+                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 18.sp),
+                )
                 if (sub != null) BasicText(sub, style = Type.Small.copy(color = th.ink2))
             }
             trailing()

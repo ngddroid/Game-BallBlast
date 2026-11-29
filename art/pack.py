@@ -31,8 +31,13 @@ OUTLINE_ALPHA = 0.70
 OUTLINE_PX = 3
 PAD = 7  # transparent margin around the outline
 
-ROVERS = ['classic_zip', 'monster_wheels', 'hover_tank', 'candy_cart', 'steam_crawler', 'star_shuttle']
-CANNONS = ['blaster', 'twin_spread', 'pulse_laser', 'ricochet', 'rocket_pod']
+ROVERS = ['classic_zip', 'monster_wheels', 'hover_tank', 'candy_cart', 'steam_crawler', 'star_shuttle', 'moon_buggy', 'tread_tank', 'blaze_rig', 'jet_bike',
+          'police_cruiser', 'ambulance', 'f1_racer', 'tractor', 'ice_cream_van', 'school_bus', 'bulldozer', 'mars_rover', 'snowmobile', 'ufo_saucer', 'garbage_truck', 'cement_mixer', 'taxi_cab', 'hot_rod', 'pirate_cart', 'dragon_wagon', 'lunar_lander', 'mech_walker', 'pumpkin_coach', 'tuk_tuk']
+HOVER = ('hover_tank', 'jet_bike', 'ufo_saucer', 'lunar_lander')
+FOOT = ('snowmobile', 'mech_walker')
+SIDES = ['wing_blasters', 'seeker_missiles', 'arc_drone', 'side_lasers']
+CANNONS = ['blaster', 'twin_spread', 'pulse_laser', 'ricochet', 'rocket_pod', 'gatling', 'tesla_coil', 'plasma_orb', 'frost_shard',
+           'scatter_gun', 'burst_rifle', 'wave_gun', 'flame_jet', 'boomerang', 'star_thrower', 'acid_spitter', 'bubble_mortar', 'spiral_blaster', 'star_sniper', 'rail_gun', 'swarm_launcher', 'prism_beam', 'thunder_cannon', 'shrapnel_cannon', 'cryo_storm', 'inferno', 'void_launcher', 'sun_lance', 'meteor_gun', 'rainbow_ray']
 
 manifest = {}
 
@@ -200,7 +205,7 @@ def rovers():
         img, xf, js = finish('rovers/%s_body' % rid, width=420)
         rel = 'rovers/%s_body' % rid
         save(img, rel)
-        wname = 'thruster' if rid == 'hover_tank' else 'wheel'
+        wname = 'thruster' if rid in HOVER else ('foot' if rid in FOOT else 'wheel')
         wimg, wxf, wjs = finish('rovers/%s_%s' % (rid, wname), long=150, center='center', square=True)
         wrel = 'rovers/%s_%s' % (rid, wname)
         save(wimg, wrel)
@@ -216,6 +221,18 @@ def rovers():
             diam.append(2 * math.hypot(t[0] - c[0], t[1] - c[1]))
             i += 1
         ground = xf.norm(an['ground'])[1]
+        # wheels of different sizes on one vehicle (tractor, racer, hot rod): size of each wheel relative to the
+        # wheel sprite's own radius, written only when they differ
+        sizes = []
+        if wname == 'wheel':
+            wc = wxf.px(wjs['anchors']['center'])
+            wr = wxf.px(wjs['anchors']['rim'])
+            r_model = math.hypot(wr[0] - wc[0], wr[1] - wc[1]) * bppu / wppu
+            sizes = [round((d / 2) / r_model, 3) for d in diam]
+        extra_sizes = {}
+        if sizes and max(sizes) / min(sizes) > 1.05:
+            top = max(sizes)
+            extra_sizes = {'wheel_sizes': [round(x / top, 3) for x in sizes]}
         entry(wrel, wimg, wxf.norm(wjs['anchors']['center']), ppu=wppu,
               spin=(wname == 'wheel'))
         entry(rel, img, (0.5, ground),
@@ -228,7 +245,17 @@ def rovers():
               wheel_diameter=round(sum(diam) / len(diam) / img.width, 4),
               cannon_mount=xf.norm(an['mount']),
               cannon_scale={cid: round(bppu / p, 4) for cid, p in cannon_ppu.items()},
-              ground_y=ground)
+              ground_y=ground, **extra_sizes)
+
+
+# ------------------------------------------------------------------ side weapons (pods beside the rover)
+def sides():
+    for sid in SIDES:
+        img, xf, js = finish('sides/' + sid, height=150)
+        rel = 'sides/' + sid
+        save(img, rel)
+        an = js['anchors']
+        entry(rel, img, xf.norm(an['pivot']), muzzle=xf.norm(an['muzzle']), ppu=final_ppu(js, xf))
 
 
 # ------------------------------------------------------------------ manifest + contact sheet
@@ -662,7 +689,7 @@ def backdrops():
     bd.run()
 
 
-GROUPS = {'icons': icons, 'rovers': rovers, 'zippy': zippy, 'pets': pets, 'pickups': pickups, 'gear': gear, 'boss': boss,
+GROUPS = {'icons': icons, 'rovers': rovers, 'sides': sides, 'zippy': zippy, 'pets': pets, 'pickups': pickups, 'gear': gear, 'boss': boss,
           'avatars': avatars, 'logo': logo, 'appicon': appicon, 'feature': feature, 'backdrops': backdrops}
 SPRITE_FREE = {'backdrops', 'sheet'}  # groups that do not touch the sprite manifest
 

@@ -133,6 +133,7 @@ class MetaTest {
             eq["cannon"] = sp[0].s
             Gd.dictAt(Gd.dictAt(g.save.data, "owned"), "cannons")[sp[0].s] = sp[1].l
             eq["rover"] = sp[2].s
+            eq["side"] = if (sp.size > 8) sp[8].s else ""
             val u = Gd.dictAt(g.save.data, "upgrades")
             u["power"] = sp[3].l
             u["rate"] = sp[4].l
@@ -154,6 +155,10 @@ class MetaTest {
             assertEquals(x["rover"]!!.s, lo.rover)
             assertEquals(x["dash_cd"]!!.d, lo.dashCd, 0.0)
             assertEquals(x["super_mul"]!!.d, lo.superMul, 0.0)
+            assertEquals(x["side"]!!.s, lo.side)
+            assertEquals(x["start_shield"]!!.b, lo.startShield)
+            assertEquals(x["shield_every"]!!.d, lo.shieldEvery, 0.0)
+            assertEquals(x["revive"]!!.i, lo.revive)
             assertEquals("FIREPOWER  " + o["firepower"]!!.s + " / sec", lo.firepowerText)
             assertEquals(o["coin_mul"]!!.d, g.player.coinMultiplier(), 0.0)
         }

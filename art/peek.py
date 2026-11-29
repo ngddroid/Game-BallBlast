@@ -19,7 +19,7 @@ def raw(n):
 
 def assemble(rid, cid):
     body, bj = raw('rovers/%s_body' % rid)
-    wn = 'rovers/%s_thruster' % rid if rid == 'hover_tank' else 'rovers/%s_wheel' % rid
+    wn = 'rovers/%s_thruster' % rid if rid in ('hover_tank', 'jet_bike') else 'rovers/%s_wheel' % rid
     wheel, wj = raw(wn)
     can, cj = raw('cannons/' + cid)
     canvas = Image.new('RGBA', (body.width + 400, body.height + 1400), (0, 0, 0, 0))

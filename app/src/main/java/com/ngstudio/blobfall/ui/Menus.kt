@@ -29,6 +29,7 @@ import com.ngstudio.blobfall.ui.kit.paper
 import com.ngstudio.blobfall.ui.screens.Buy
 import com.ngstudio.blobfall.ui.screens.ConfirmPopup
 import com.ngstudio.blobfall.ui.screens.GarageTab
+import com.ngstudio.blobfall.ui.screens.GearDetailPopup
 import com.ngstudio.blobfall.ui.screens.HomeScreen
 import com.ngstudio.blobfall.ui.screens.InfoPopup
 import com.ngstudio.blobfall.ui.screens.LockedLevelPopup
@@ -57,7 +58,9 @@ fun Menus(app: AppModel, version: Long) {
     val a = remember(version) { GameAdapter(game) }
     val ctx = app.activity
 
-    fun handle(buy: Buy, name: String) {
+    /** Shows the result of an action taken through [ad] (toasts, "not enough" popup). */
+    fun handleWith(ad: GameAdapter, buy: Buy, name: String) {
+        val a = ad
         when (buy) {
             Buy.OK -> {
                 val msg = (a.lastResult as? ActionResult.Ok)?.message.orEmpty()
@@ -74,6 +77,8 @@ fun Menus(app: AppModel, version: Long) {
             }
         }
     }
+
+    fun handle(buy: Buy, name: String) = handleWith(a, buy, name)
 
     fun reward(title: String, icon: String, res: ActionResult) {
         when (res) {
@@ -198,7 +203,24 @@ fun Menus(app: AppModel, version: Long) {
             ) { tab ->
                 when (tab) {
                     "shop" -> ShopTab(a, onOpenChest = { reward("FREE CHEST", "chest_wood_open", a.openFreeChest()) }, onResult = ::handle)
-                    "garage" -> GarageTab(a, onResult = ::handle)
+                    "garage" -> {
+                        val tryGear: ((String, String) -> Unit)? = if (!Ads.gateway.isAvailable) null else { group, id ->
+                            // one battle with an item you do not own yet, after a rewarded ad
+                            app.closePopup()
+                            app.watchAd("try_gear") { ok ->
+                                val slot = when (group) { "cannons" -> "cannon"; "rovers" -> "rover"; else -> "side" }
+                                if (ok) app.startBattle("level", game.currentLevel(), mapOf(slot to id))
+                            }
+                        }
+                        GarageTab(a, onResult = ::handle, onTry = tryGear, onDetail = { group, id ->
+                            app.popup = {
+                                // live: rebuilt from the save on every change (buy, equip, star up)
+                                val v = rememberGameVersion(game)
+                                val ad = remember(v) { GameAdapter(game) }
+                                GearDetailPopup(group, id, ad, onResult = { b, n -> handleWith(ad, b, n) }, onTry = tryGear, onClose = app::closePopup)
+                            }
+                        })
+                    }
                     "route" -> RouteTab(a, onPlay = { app.startBattle("level", it) }, onLocked = ::locked)
                     "quests" -> QuestsTab(a,
                         onClaimLogin = { reward("DAILY GIFT", "gift", a.claimDailyGift()) },

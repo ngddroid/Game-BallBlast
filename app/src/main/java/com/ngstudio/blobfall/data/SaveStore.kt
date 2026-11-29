@@ -57,13 +57,14 @@ class SaveStore(val dir: File) {
             "rovers" to mutableListOf<Any?>("classic_zip"),
             "pets" to mutableListOf<Any?>(),
             "supers" to mutableListOf<Any?>("mega_beam"),
+            "sides" to mutableListOf<Any?>(),
             "themes" to mutableListOf<Any?>(),
             "ui_themes" to mutableListOf<Any?>("sky"),
             "trails" to mutableListOf<Any?>("classic"),
             "avatars" to mutableListOf<Any?>(1L),
         ),
         "equipped" to linkedMapOf<String, Any?>(
-            "cannon" to "blaster", "rover" to "classic_zip", "pet" to "", "super" to "mega_beam",
+            "cannon" to "blaster", "rover" to "classic_zip", "pet" to "", "super" to "mega_beam", "side" to "",
             "theme" to "", "ui_theme" to "sky", "trail" to "classic", "avatar" to 1L,
         ),
         "settings" to linkedMapOf<String, Any?>(

@@ -25,8 +25,7 @@ static func apply_starter_help(lvl: Dictionary) -> void:
 
 static func coin_multiplier() -> float:
 	var m := 1.0 + Econ.coin_bonus(Save.upgrade("coin"))
-	if Save.data["equipped"].get("rover", "") == "candy_cart":
-		m += 0.1
+	m += float(Catalog.perks(str(Save.data["equipped"].get("rover", ""))).get("coins", 0.0))
 	return m
 
 ## Applies the outcome of a battle to the save and returns what the result panel shows.

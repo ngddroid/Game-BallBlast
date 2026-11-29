@@ -610,6 +610,49 @@ def sfx_shot_rocket():
     return lp1(c.x, 9000)
 
 
+def sfx_shot_gatling():
+    """Tiny dry tick for the six-barrel stream (plays many times a second, so very short)."""
+    d = 0.05
+    n = N(d)
+    f = ramp([(0, 1700), (0.01, 1150), (d, 540)], n, log=True)
+    body = emul(osc(f, n, "tri"), decay(n, 0.011, att=0.002))
+    click = fit(hiss(0.012, seed_of("gatling"), 3800, 1.2, "bp", decay(N(0.012), 0.003)), n)
+    return lp1(eadd(gain(body, 0.6), gain(click, 0.7)), 7500)
+
+
+def sfx_shot_tesla():
+    """Electric crack: a burst of tiny crackles over a short FM buzz."""
+    d = 0.22
+    n = N(d)
+    c = Canvas(d)
+    rnd = random.Random(seed_of("tesla"))
+    for _ in range(24):
+        c.add(rnd.uniform(0.0, 0.15), hiss(0.006, rnd.randrange(1 << 30), rnd.uniform(2500, 6500), 2.0, "bp", decay(N(0.006), 0.0015)), rnd.uniform(0.25, 0.7))
+    c.add(0, emul(fm(170.0, 0.5, 2.6, n), decay(n, 0.05, att=0.003)), 0.45)
+    c.add(0, ping(2400, 0.05, 0.012, 0.001, "tri"), 0.2)
+    return lp1(c.x, 9500)
+
+
+def sfx_shot_plasma():
+    """Soft whoomp with a wobbling glow tail."""
+    d = 0.3
+    n = N(d)
+    f = ramp([(0, 210), (0.04, 560), (d, 170)], n, log=True)
+    body = emul(osc(f, n), lfo(19.0, n, 0.35, 0.65))
+    air = hiss(d, seed_of("plasma"), [(0, 600), (d, 2600)], 1.3, "bp")
+    env = ramp([(0, 0), (0.02, 1), (0.12, 0.55), (d, 0)], n)
+    return mono_verb(lp1(emul(eadd(gain(body, 0.8), gain(air, 0.35)), env), 6000), 0.15)
+
+
+def sfx_shot_frost():
+    """Crystalline ping with an icy hiss."""
+    c = Canvas(0.16)
+    c.add(0, chime(hz("B6"), 0.15, 0.8), 0.5)
+    c.add(0.004, ping(2900, 0.08, 0.02), 0.25)
+    c.add(0, hiss(0.05, seed_of("frost"), [(0, 6000), (0.05, 3000)], 1.5, "bp", decay(N(0.05), 0.012)), 0.4)
+    return lp1(c.x, 10000)
+
+
 def sfx_hit_soft():
     d = 0.05
     n = N(d)
@@ -1164,6 +1207,8 @@ def sfx_splash_logo():
 
 SFX = {   # name: (renderer, peak dBFS)
     "shot_blaster": (sfx_shot_blaster, -9), "shot_spread": (sfx_shot_spread, -9), "laser_loop": (sfx_laser_loop, -6),
+    "shot_gatling": (sfx_shot_gatling, -10), "shot_tesla": (sfx_shot_tesla, -6), "shot_plasma": (sfx_shot_plasma, -6),
+    "shot_frost": (sfx_shot_frost, -8),
     "shot_ricochet": (sfx_shot_ricochet, -6), "shot_rocket": (sfx_shot_rocket, -4), "hit_soft": (sfx_hit_soft, -10),
     "hit_shell": (sfx_hit_shell, -7), "hit_metal": (sfx_hit_metal, -7), "split": (sfx_split, -4),
     "pop_small": (sfx_pop_small, -4), "pop_big": (sfx_pop_big, -3), "coin": (sfx_coin, -5),
@@ -1184,6 +1229,7 @@ SFX = {   # name: (renderer, peak dBFS)
 }
 SFX_LEN = {   # exact target lengths (sec); renders are cut/padded to these
     "shot_blaster": 0.07, "shot_spread": 0.08, "laser_loop": 1.0, "shot_ricochet": 0.12, "shot_rocket": 0.25,
+    "shot_gatling": 0.05, "shot_tesla": 0.22, "shot_plasma": 0.3, "shot_frost": 0.16,
     "hit_soft": 0.05, "hit_shell": 0.07, "hit_metal": 0.09, "split": 0.26, "pop_small": 0.2, "pop_big": 0.45,
     "coin": 0.12, "coin_burst": 0.6, "gem": 0.4, "powerup": 0.6, "shield_up": 0.5, "shield_break": 0.4,
     "freeze": 0.7, "bomb": 0.9, "magnet": 0.5, "fever_start": 1.2, "combo": 0.15, "dash": 0.25, "rover_hit": 0.45,

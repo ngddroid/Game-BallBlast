@@ -181,10 +181,11 @@ func _ready() -> void:
 	out["bossrush"] = brs
 	# ---------------- player loadout / level
 	var lds := []
-	for spec in [["blaster", 1, "classic_zip", 0, 0, 0, 0, 0], ["twin_spread", 3, "monster_wheels", 10, 12, 1, 4, 3], ["rocket_pod", 5, "star_shuttle", 100, 43, 1, 20, 20], ["pulse_laser", 2, "hover_tank", 3, 25, 0, 2, 5], ["ricochet", 4, "steam_crawler", 0, 0, 0, 0, 0], ["blaster", 1, "candy_cart", 0, 0, 0, 0, 0]]:
+	for spec in [["blaster", 1, "classic_zip", 0, 0, 0, 0, 0], ["twin_spread", 3, "monster_wheels", 10, 12, 1, 4, 3], ["rocket_pod", 5, "star_shuttle", 100, 43, 1, 20, 20], ["pulse_laser", 2, "hover_tank", 3, 25, 0, 2, 5], ["ricochet", 4, "steam_crawler", 0, 0, 0, 0, 0], ["blaster", 1, "candy_cart", 0, 0, 0, 0, 0], ["gatling", 2, "moon_buggy", 5, 10, 0, 1, 2, "wing_blasters"], ["tesla_coil", 1, "tread_tank", 20, 15, 2, 3, 1, "seeker_missiles"], ["plasma_orb", 3, "blaze_rig", 40, 30, 1, 5, 4, "arc_drone"], ["frost_shard", 5, "jet_bike", 80, 40, 3, 8, 6, "side_lasers"], ["rail_gun", 2, "ambulance", 30, 20, 1, 2, 3, ""], ["meteor_gun", 4, "lunar_lander", 60, 35, 2, 6, 5, "arc_drone"], ["inferno", 3, "pumpkin_coach", 90, 44, 4, 9, 8, "wing_blasters"], ["scatter_gun", 1, "f1_racer", 7, 9, 0, 1, 1, ""], ["sun_lance", 5, "mech_walker", 120, 48, 5, 12, 10, "seeker_missiles"]]:
 		sv.data["equipped"]["cannon"] = spec[0]
 		sv.data["owned"]["cannons"][spec[0]] = spec[1]
 		sv.data["equipped"]["rover"] = spec[2]
+		sv.data["equipped"]["side"] = spec[8] if spec.size() > 8 else ""
 		sv.data["upgrades"]["power"] = spec[3]
 		sv.data["upgrades"]["rate"] = spec[4]
 		sv.data["upgrades"]["armor"] = spec[5]

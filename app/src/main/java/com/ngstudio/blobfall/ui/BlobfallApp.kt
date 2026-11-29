@@ -151,7 +151,7 @@ class AppModel(val activity: MainActivity) {
     }
 
     /** Hands the save file to Godot and starts a battle on the playground. */
-    fun startBattle(mode: String, level: Int) {
+    fun startBattle(mode: String, level: Int, trial: Map<String, String> = emptyMap()) {
         beforeBattle()
         battle.reset()
         battle.hud.mode = mode
@@ -159,7 +159,7 @@ class AppModel(val activity: MainActivity) {
         battle.hud.progress = 0f
         activity.audio.stopMusic()
         route = Route.Battle(mode, level)
-        BattleLink.start(mode, level)
+        BattleLink.start(mode, level, trial)
     }
 
     fun leaveBattle() = BattleLink.send("quit")

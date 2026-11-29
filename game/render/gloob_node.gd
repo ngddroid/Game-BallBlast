@@ -160,7 +160,7 @@ func sync(alpha: float, delta: float, frozen: bool) -> void:
 	elif hp_frac < 0.3:
 		mood = 2.0
 	_mat.set_shader_parameter("mood", mood)
-	_mat.set_shader_parameter("frozen", 0.8 if frozen else 0.0)
+	_mat.set_shader_parameter("frozen", 0.8 if frozen else (0.5 if b.chill_t > 0.0 else 0.0))
 	_mat.set_shader_parameter("crack", 0.0)
 	_mat.set_shader_parameter("shell", b.shell / max(b.shell_max, 0.001) if b.shell_max > 0.0 else 0.0)
 	_mat.set_shader_parameter("ghost", 0.35 if b.phased else 1.0)
@@ -194,6 +194,11 @@ func sync(alpha: float, delta: float, frozen: bool) -> void:
 func step_to(x: float, y: float) -> void:
 	_prev = _cur
 	_cur = Vector2(x, y)
+
+## The ball went through a portal edge: jump without smearing across the screen.
+func snap() -> void:
+	_prev = _cur
+	position = _cur
 
 func on_bounce(size: int) -> void:
 	_squash_v += 7.0 - size * 0.6

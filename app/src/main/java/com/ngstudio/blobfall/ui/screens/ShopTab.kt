@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,8 +50,8 @@ import com.ngstudio.blobfall.ui.theme.Type
 /** Outcome of a purchase or claim. */
 enum class Buy { OK, NO_COINS, NO_GEMS, LOCKED, NONE }
 
-data class DealUi(val name: String, val icon: String, val group: String, val currency: String, val price: Long, val owned: Boolean)
-data class PlanetThemeUi(val id: String, val name: String, val levelReq: Int, val price: Long, val owned: Boolean, val equipped: Boolean, val locked: Boolean, val color: Color)
+data class DealUi(val name: String, val icon: String, val group: String, val currency: String, val price: Long, val owned: Boolean, val iconPrefix: String = "pi_")
+data class PlanetThemeUi(val id: String, val name: String, val levelReq: Int, val price: Long, val owned: Boolean, val equipped: Boolean, val locked: Boolean, val color: Color, val image: String? = null)
 data class MenuThemeUi(val id: String, val name: String, val price: Long, val owned: Boolean, val equipped: Boolean)
 data class TrailUi(val id: String, val name: String, val color: Color, val currency: String, val price: Long, val owned: Boolean, val equipped: Boolean)
 
@@ -87,7 +88,7 @@ fun ShopTab(d: ShopData, onOpenChest: () -> Unit, onResult: (Buy, String) -> Uni
         }
         Section("DAILY DEALS", Styles.Coral)
         d.deals.forEachIndexed { i, deal ->
-            ItemCard(deal.icon, deal.name, "-30% today only · ${deal.group}") {
+            ItemCard(deal.icon, deal.name, "-30% today only · ${deal.group}", iconPrefix = deal.iconPrefix, iconSize = if (deal.iconPrefix == "pi_") 48 else 56) {
                 if (deal.owned) PaperButton("OWNED", Styles.Grey, Modifier.width(112.dp), height = 52.dp, fontSize = 15f) {}
                 else PaperButton(Fmt.short(deal.price), Styles.Coral, Modifier.width(112.dp), icon = if (deal.currency == "gems") "gem" else "coin",
                     height = 52.dp, fontSize = 16f, sound = "purchase") { onResult(d.buyDeal(i), deal.name) }
@@ -101,7 +102,7 @@ fun ShopTab(d: ShopData, onOpenChest: () -> Unit, onResult: (Buy, String) -> Uni
                 t.locked -> "LV ${t.levelReq}"
                 t.owned -> "USE"
                 else -> Fmt.short(t.price)
-            }, t.equipped) { onResult(d.pickPlanetTheme(t.id), t.name) }
+            }, t.equipped, image = t.image, dim = t.locked) { onResult(d.pickPlanetTheme(t.id), t.name) }
         }
         Section("MENU THEMES", Styles.Purple)
         Grid(d.menuThemes, 3) { t ->
@@ -158,7 +159,7 @@ fun Section(title: String, style: PaperStyle) {
 
 /** Paper card row: icon sticker, title, description, trailing action. */
 @Composable
-fun ItemCard(icon: String, title: String, desc: String, iconPrefix: String = "pi_", swatch: Color? = null, iconSize: Int = 48, trailing: @Composable RowScope.() -> Unit) {
+fun ItemCard(icon: String, title: String, desc: String, iconPrefix: String = "pi_", swatch: Color? = null, iconSize: Int = 48, tag: Pair<String, Color>? = null, trailing: @Composable RowScope.() -> Unit) {
     val th = LocalMenuTheme.current
     PaperCard(Modifier.fillMaxWidth().popIn(60)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -170,6 +171,14 @@ fun ItemCard(icon: String, title: String, desc: String, iconPrefix: String = "pi
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 BasicText(title, style = Type.Title.copy(color = th.card.text, fontSize = 17.sp))
+                if (tag != null) {
+                    Box(
+                        Modifier.padding(vertical = 3.dp)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(7.dp))
+                            .background(tag.second)
+                            .padding(horizontal = 7.dp, vertical = 1.dp),
+                    ) { BasicText(tag.first, style = Type.Label.copy(color = Color.White, fontSize = 10.sp)) }
+                }
                 BasicText(desc, style = Type.Small.copy(color = th.ink2))
             }
             Spacer(Modifier.width(8.dp))
@@ -191,7 +200,9 @@ fun <T> Grid(items: List<T>, cols: Int, cell: @Composable (T) -> Unit) {
 }
 
 @Composable
-private fun ThemeTile(name: String, bg: Brush, tag: String, on: Boolean, ink: Color = Ink.Ink, onClick: () -> Unit) {
+private fun ThemeTile(name: String, bg: Brush, tag: String, on: Boolean, ink: Color = Ink.Ink, image: String? = null, dim: Boolean = false, onClick: () -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val imgId = remember(image) { if (image == null) 0 else ctx.resources.getIdentifier(image, "drawable", ctx.packageName) }
     Box(
         Modifier.fillMaxWidth().aspectRatio(0.9f).popIn(80)
             .clickable { onClick() }
@@ -199,7 +210,18 @@ private fun ThemeTile(name: String, bg: Brush, tag: String, on: Boolean, ink: Co
     ) {
         Column(Modifier.fillMaxSize().padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(12.dp)).background(bg).border(2.dp, Ink.Cream, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                BasicText(name, style = Type.Number.copy(color = ink, fontSize = 13.sp, textAlign = TextAlign.Center), modifier = Modifier.padding(4.dp))
+                if (imgId != 0) {
+                    // real planet preview, name on a soft shade at the bottom; locked planets are dimmed
+                    androidx.compose.foundation.Image(
+                        androidx.compose.ui.res.painterResource(imgId), null, Modifier.fillMaxSize(),
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        alpha = if (dim) 0.55f else 1f,
+                    )
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color(0x99000000))))
+                    OutlinedText(name, Type.Number.copy(fontSize = 12.sp), Ink.Cream, Ink.Ink, 1.5.dp, Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp, start = 3.dp, end = 3.dp))
+                } else {
+                    BasicText(name, style = Type.Number.copy(color = ink, fontSize = 13.sp, textAlign = TextAlign.Center), modifier = Modifier.padding(4.dp))
+                }
             }
             Spacer(Modifier.height(4.dp))
             OutlinedText(tag, Type.Number.copy(fontSize = 13.sp), if (on) Ink.Cream else Ink.Ink, if (on) Styles.Green.outline else Ink.Ink, if (on) 1.5.dp else 0.dp)

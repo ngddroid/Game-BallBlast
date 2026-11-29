@@ -9,10 +9,13 @@ const VOICES := 18
 # Per-sound minimum spacing (seconds) and default pitch jitter.
 const LIMITS := {
 	"shot_blaster": 0.05, "shot_spread": 0.06, "hit_soft": 0.035, "hit_shell": 0.05, "hit_metal": 0.05,
+	"shot_gatling": 0.07, "shot_tesla": 0.08, "shot_plasma": 0.1, "shot_frost": 0.07, "shot_ricochet": 0.07,
+	"shot_rocket": 0.08,
 	"coin": 0.03, "countup": 0.03, "pop_small": 0.03, "split": 0.04, "combo": 0.05, "ui_tap": 0.04,
 }
 const JITTER := {
 	"shot_blaster": 0.06, "shot_spread": 0.06, "hit_soft": 0.12, "pop_small": 0.12, "pop_big": 0.06,
+	"shot_gatling": 0.1, "shot_tesla": 0.08, "shot_plasma": 0.05, "shot_frost": 0.08,
 	"split": 0.1, "coin": 0.0, "hit_shell": 0.08, "hit_metal": 0.08, "boss_hit": 0.06,
 }
 

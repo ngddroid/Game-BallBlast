@@ -53,6 +53,7 @@ class GameAdapter(val game: GameData) : HomeData, ShopData, GarageData, QuestsDa
     override val currentLevel get() = game.currentLevel()
     override val rover get() = loadout.rover
     override val cannon get() = loadout.weapon
+    override val side get() = loadout.side
     override fun isDone(level: Int) = game.isDone(level)
     override fun isOpen(level: Int) = game.isOpen(level)
     override fun stars(level: Int) = game.starCount(level)
@@ -85,11 +86,19 @@ class GameAdapter(val game: GameData) : HomeData, ShopData, GarageData, QuestsDa
     override val freeChestGems get() = chest.contents.gems
     override val deals: List<DealUi>
         get() = dealList.map { d ->
-            DealUi(d.item.name, groupIcon(d.group), d.group.key.replaceFirstChar { it.uppercase() }, d.item.currency, d.price, d.owned)
+            // cannons, rovers and pets show their own sprite (like the Garage); other groups their group icon
+            val (icon, prefix) = when (d.group) {
+                Group.CANNONS -> d.item.id to "pc_"
+                Group.ROVERS -> "${d.item.id}_body" to "pr_"
+                Group.PETS -> d.item.id to "pp_"
+                else -> groupIcon(d.group) to "pi_"
+            }
+            DealUi(d.item.name, icon, d.group.key.replaceFirstChar { it.uppercase() }, d.item.currency, d.price, d.owned, prefix)
         }
     override val planetThemes: List<PlanetThemeUi>
         get() = game.items(Group.THEMES).map { c ->
-            PlanetThemeUi(c.item.id, c.item.name, c.item.level, c.item.price, c.owned, c.equipped, c.state == ItemState.LOCKED, hex(c.item.color, Color(0xFFFFC23D)))
+            PlanetThemeUi(c.item.id, c.item.name, c.item.level, c.item.price, c.owned, c.equipped, c.state == ItemState.LOCKED, hex(c.item.color, Color(0xFFFFC23D)),
+                image = if (c.item.planet >= 0) "pb_planet_${c.item.planet}" else null)
         }
     override val menuThemes: List<MenuThemeUi>
         get() = game.items(Group.UI_THEMES).map { c -> MenuThemeUi(c.item.id, c.item.name, c.item.price, c.owned, c.equipped) }
@@ -130,6 +139,7 @@ class GameAdapter(val game: GameData) : HomeData, ShopData, GarageData, QuestsDa
     override val rovers get() = gear(Group.ROVERS)
     override val pets get() = gear(Group.PETS)
     override val supers get() = gear(Group.SUPERS)
+    override val sides get() = gear(Group.SIDES)
     override fun buyUpgrade(key: String): Buy = r(game.buyUpgrade(key))
     override fun equip(group: String, id: String) {
         Group.of(group)?.let { r(game.equip(it, id)) }
@@ -140,7 +150,7 @@ class GameAdapter(val game: GameData) : HomeData, ShopData, GarageData, QuestsDa
     private fun gear(group: Group): List<GearUi> = game.items(group).map { c ->
         GearUi(
             c.item.id, c.title, c.subtitle, c.item.level, c.item.currency, c.item.price, c.owned, c.equipped, c.state == ItemState.LOCKED,
-            c.stars, c.starCost?.first ?: 0L,
+            c.stars, c.starCost?.first ?: 0L, rarity = c.item.rarity,
         )
     }
 
@@ -190,6 +200,7 @@ class GameAdapter(val game: GameData) : HomeData, ShopData, GarageData, QuestsDa
     override fun set(key: String, value: Any) {
         val v: Any = if (value is Float) value.toDouble() else value
         lastResult = game.setSetting(key, v)
+        if (key == "fps") com.ngstudio.blobfall.platform.FrameRate.request((v as? Number)?.toInt() ?: 60)
     }
 
     companion object {

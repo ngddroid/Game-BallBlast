@@ -61,7 +61,8 @@ All melodies and progressions are original to this project.
 
 ## Sound effects
 
-Peak levels are set per sound. Very frequent sounds and UI sounds are quieter.
+Peak levels are set per sound. Very frequent sounds and UI sounds are quieter. The 21 data-driven cannons reuse these shot
+sounds at other pitches (`SPEC_SFX` in `game/render/battle_view.gd`); beam cannons use `laser_loop`.
 
 | Name | Length | Peak | Description |
 |------|--------|------|-------------|
@@ -70,6 +71,10 @@ Peak levels are set per sound. Very frequent sounds and UI sounds are quieter.
 | laser_loop | 1.0 s | -6 | humming beam, exactly periodic loop |
 | shot_ricochet | 120 ms | -6 | whirring disc "vwip" |
 | shot_rocket | 250 ms | -4 | pop and small rocket whoosh |
+| shot_gatling | 50 ms | -10 | tiny dry tick for the six-barrel stream |
+| shot_tesla | 220 ms | -6 | electric crack over a short buzz |
+| shot_plasma | 300 ms | -6 | soft whoomp with a wobbling glow tail |
+| shot_frost | 160 ms | -8 | crystalline ping with an icy hiss |
 | hit_soft | 50 ms | -10 | squishy jelly "thup" |
 | hit_shell | 70 ms | -7 | crystal tick |
 | hit_metal | 90 ms | -7 | small metallic ping |

@@ -323,6 +323,22 @@
    "ref_radius": 256,
    "layer": "front"
   },
+  "cannons/acid_spitter": {
+   "path": "cannons/acid_spitter.png",
+   "size": [
+    146,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9397
+   ],
+   "muzzle": [
+    0.5,
+    0.0185
+   ],
+   "ppu": 119.7169
+  },
   "cannons/blaster": {
    "path": "cannons/blaster.png",
    "size": [
@@ -339,6 +355,182 @@
    ],
    "ppu": 101.2138
   },
+  "cannons/boomerang": {
+   "path": "cannons/boomerang.png",
+   "size": [
+    190,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9423
+   ],
+   "muzzle": [
+    0.5,
+    0.0218
+   ],
+   "ppu": 122.7541
+  },
+  "cannons/bubble_mortar": {
+   "path": "cannons/bubble_mortar.png",
+   "size": [
+    152,
+    300
+   ],
+   "pivot": [
+    0.4988,
+    0.9502
+   ],
+   "muzzle": [
+    0.4988,
+    0.306
+   ],
+   "ppu": 99.7863
+  },
+  "cannons/burst_rifle": {
+   "path": "cannons/burst_rifle.png",
+   "size": [
+    144,
+    300
+   ],
+   "pivot": [
+    0.446,
+    0.9461
+   ],
+   "muzzle": [
+    0.446,
+    0.026
+   ],
+   "ppu": 103.7472
+  },
+  "cannons/cryo_storm": {
+   "path": "cannons/cryo_storm.png",
+   "size": [
+    176,
+    300
+   ],
+   "pivot": [
+    0.4989,
+    0.9461
+   ],
+   "muzzle": [
+    0.4989,
+    -0.0472
+   ],
+   "ppu": 117.1727
+  },
+  "cannons/flame_jet": {
+   "path": "cannons/flame_jet.png",
+   "size": [
+    144,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9458
+   ],
+   "muzzle": [
+    0.5,
+    0.0756
+   ],
+   "ppu": 104.6646
+  },
+  "cannons/frost_shard": {
+   "path": "cannons/frost_shard.png",
+   "size": [
+    163,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.943
+   ],
+   "muzzle": [
+    0.5,
+    -0.0142
+   ],
+   "ppu": 108.7245
+  },
+  "cannons/gatling": {
+   "path": "cannons/gatling.png",
+   "size": [
+    191,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9458
+   ],
+   "muzzle": [
+    0.5,
+    0.0413
+   ],
+   "ppu": 107.5189
+  },
+  "cannons/inferno": {
+   "path": "cannons/inferno.png",
+   "size": [
+    157,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9478
+   ],
+   "muzzle": [
+    0.5,
+    0.0679
+   ],
+   "ppu": 110.1545
+  },
+  "cannons/meteor_gun": {
+   "path": "cannons/meteor_gun.png",
+   "size": [
+    180,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9473
+   ],
+   "muzzle": [
+    0.5,
+    0.057
+   ],
+   "ppu": 109.2217
+  },
+  "cannons/plasma_orb": {
+   "path": "cannons/plasma_orb.png",
+   "size": [
+    161,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9458
+   ],
+   "muzzle": [
+    0.5,
+    0.0593
+   ],
+   "ppu": 104.5808
+  },
+  "cannons/prism_beam": {
+   "path": "cannons/prism_beam.png",
+   "size": [
+    165,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9435
+   ],
+   "muzzle": [
+    0.5,
+    -0.0373
+   ],
+   "ppu": 109.3919
+  },
   "cannons/pulse_laser": {
    "path": "cannons/pulse_laser.png",
    "size": [
@@ -354,6 +546,38 @@
     -0.0967
    ],
    "ppu": 113.5061
+  },
+  "cannons/rail_gun": {
+   "path": "cannons/rail_gun.png",
+   "size": [
+    124,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9442
+   ],
+   "muzzle": [
+    0.5,
+    0.0284
+   ],
+   "ppu": 99.6048
+  },
+  "cannons/rainbow_ray": {
+   "path": "cannons/rainbow_ray.png",
+   "size": [
+    211,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9341
+   ],
+   "muzzle": [
+    0.5,
+    -0.1812
+   ],
+   "ppu": 142.5217
   },
   "cannons/ricochet": {
    "path": "cannons/ricochet.png",
@@ -387,6 +611,150 @@
    ],
    "ppu": 105.7054
   },
+  "cannons/scatter_gun": {
+   "path": "cannons/scatter_gun.png",
+   "size": [
+    177,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9429
+   ],
+   "muzzle": [
+    0.5,
+    0.06
+   ],
+   "ppu": 117.7316
+  },
+  "cannons/shrapnel_cannon": {
+   "path": "cannons/shrapnel_cannon.png",
+   "size": [
+    140,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9474
+   ],
+   "muzzle": [
+    0.5,
+    0.0224
+   ],
+   "ppu": 109.1123
+  },
+  "cannons/spiral_blaster": {
+   "path": "cannons/spiral_blaster.png",
+   "size": [
+    163,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.948
+   ],
+   "muzzle": [
+    0.5,
+    0.0118
+   ],
+   "ppu": 107.9517
+  },
+  "cannons/star_sniper": {
+   "path": "cannons/star_sniper.png",
+   "size": [
+    115,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9468
+   ],
+   "muzzle": [
+    0.5,
+    0.0379
+   ],
+   "ppu": 91.6956
+  },
+  "cannons/star_thrower": {
+   "path": "cannons/star_thrower.png",
+   "size": [
+    175,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9461
+   ],
+   "muzzle": [
+    0.5,
+    -0.0127
+   ],
+   "ppu": 113.1
+  },
+  "cannons/sun_lance": {
+   "path": "cannons/sun_lance.png",
+   "size": [
+    147,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9468
+   ],
+   "muzzle": [
+    0.5,
+    0.0229
+   ],
+   "ppu": 96.0565
+  },
+  "cannons/swarm_launcher": {
+   "path": "cannons/swarm_launcher.png",
+   "size": [
+    187,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9444
+   ],
+   "muzzle": [
+    0.5,
+    0.0275
+   ],
+   "ppu": 123.3422
+  },
+  "cannons/tesla_coil": {
+   "path": "cannons/tesla_coil.png",
+   "size": [
+    132,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9523
+   ],
+   "muzzle": [
+    0.5,
+    0.1097
+   ],
+   "ppu": 95.0168
+  },
+  "cannons/thunder_cannon": {
+   "path": "cannons/thunder_cannon.png",
+   "size": [
+    157,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9497
+   ],
+   "muzzle": [
+    0.5,
+    0.056
+   ],
+   "ppu": 103.435
+  },
   "cannons/twin_spread": {
    "path": "cannons/twin_spread.png",
    "size": [
@@ -416,6 +784,38 @@
      0.1854
     ]
    ]
+  },
+  "cannons/void_launcher": {
+   "path": "cannons/void_launcher.png",
+   "size": [
+    197,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9475
+   ],
+   "muzzle": [
+    0.5,
+    0.1049
+   ],
+   "ppu": 107.6681
+  },
+  "cannons/wave_gun": {
+   "path": "cannons/wave_gun.png",
+   "size": [
+    166,
+    300
+   ],
+   "pivot": [
+    0.5,
+    0.9472
+   ],
+   "muzzle": [
+    0.5,
+    0.0138
+   ],
+   "ppu": 110.1117
   },
   "gear/coil": {
    "path": "gear/coil.png",
@@ -1207,6 +1607,249 @@
     0.5
    ]
   },
+  "rovers/ambulance_body": {
+   "path": "rovers/ambulance_body.png",
+   "size": [
+    420,
+    193
+   ],
+   "pivot": [
+    0.5,
+    1.3167
+   ],
+   "ppu": 87.0497,
+   "wheels": [
+    [
+     0.2554,
+     1.0641
+    ],
+    [
+     0.8358,
+     1.0641
+    ]
+   ],
+   "wheel_sprite": "rovers/ambulance_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2653,
+   "wheel_texture_scale": 0.7429,
+   "wheel_diameter": 0.2321,
+   "cannon_mount": [
+    0.6347,
+    0.144
+   ],
+   "cannon_scale": {
+    "blaster": 0.8601,
+    "twin_spread": 0.8338,
+    "pulse_laser": 0.7669,
+    "ricochet": 0.8224,
+    "rocket_pod": 0.8235,
+    "gatling": 0.8096,
+    "tesla_coil": 0.9162,
+    "plasma_orb": 0.8324,
+    "frost_shard": 0.8006,
+    "scatter_gun": 0.7394,
+    "burst_rifle": 0.8391,
+    "wave_gun": 0.7906,
+    "flame_jet": 0.8317,
+    "boomerang": 0.7091,
+    "star_thrower": 0.7697,
+    "acid_spitter": 0.7271,
+    "bubble_mortar": 0.8724,
+    "spiral_blaster": 0.8064,
+    "star_sniper": 0.9493,
+    "rail_gun": 0.874,
+    "swarm_launcher": 0.7058,
+    "prism_beam": 0.7958,
+    "thunder_cannon": 0.8416,
+    "shrapnel_cannon": 0.7978,
+    "cryo_storm": 0.7429,
+    "inferno": 0.7903,
+    "void_launcher": 0.8085,
+    "sun_lance": 0.9062,
+    "meteor_gun": 0.797,
+    "rainbow_ray": 0.6108
+   },
+   "ground_y": 1.3167
+  },
+  "rovers/ambulance_wheel": {
+   "path": "rovers/ambulance_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 117.1802,
+   "spin": true
+  },
+  "rovers/blaze_rig_body": {
+   "path": "rovers/blaze_rig_body.png",
+   "size": [
+    420,
+    210
+   ],
+   "pivot": [
+    0.5,
+    1.2496
+   ],
+   "ppu": 83.4704,
+   "wheels": [
+    [
+     0.2727,
+     1.0271
+    ],
+    [
+     0.6841,
+     1.0271
+    ],
+    [
+     0.8689,
+     1.0271
+    ]
+   ],
+   "wheel_sprite": "rovers/blaze_rig_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2544,
+   "wheel_texture_scale": 0.7123,
+   "wheel_diameter": 0.2226,
+   "cannon_mount": [
+    0.5768,
+    0.3195
+   ],
+   "cannon_scale": {
+    "blaster": 0.8247,
+    "twin_spread": 0.7996,
+    "pulse_laser": 0.7354,
+    "ricochet": 0.7886,
+    "rocket_pod": 0.7897,
+    "gatling": 0.7763,
+    "tesla_coil": 0.8785,
+    "plasma_orb": 0.7981,
+    "frost_shard": 0.7677,
+    "scatter_gun": 0.709,
+    "burst_rifle": 0.8046,
+    "wave_gun": 0.7581,
+    "flame_jet": 0.7975,
+    "boomerang": 0.68,
+    "star_thrower": 0.738,
+    "acid_spitter": 0.6972,
+    "bubble_mortar": 0.8365,
+    "spiral_blaster": 0.7732,
+    "star_sniper": 0.9103,
+    "rail_gun": 0.838,
+    "swarm_launcher": 0.6767,
+    "prism_beam": 0.763,
+    "thunder_cannon": 0.807,
+    "shrapnel_cannon": 0.765,
+    "cryo_storm": 0.7124,
+    "inferno": 0.7578,
+    "void_launcher": 0.7753,
+    "sun_lance": 0.869,
+    "meteor_gun": 0.7642,
+    "rainbow_ray": 0.5857
+   },
+   "ground_y": 1.2496
+  },
+  "rovers/blaze_rig_wheel": {
+   "path": "rovers/blaze_rig_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 117.1802,
+   "spin": true
+  },
+  "rovers/bulldozer_body": {
+   "path": "rovers/bulldozer_body.png",
+   "size": [
+    420,
+    314
+   ],
+   "pivot": [
+    0.5,
+    0.9658
+   ],
+   "ppu": 86.9751,
+   "wheels": [
+    [
+     0.3567,
+     0.8329
+    ],
+    [
+     0.5099,
+     0.8329
+    ],
+    [
+     0.659,
+     0.8329
+    ],
+    [
+     0.8123,
+     0.8329
+    ]
+   ],
+   "wheel_sprite": "rovers/bulldozer_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.1564,
+   "wheel_texture_scale": 0.438,
+   "wheel_diameter": 0.1408,
+   "cannon_mount": [
+    0.4365,
+    0.4294
+   ],
+   "cannon_scale": {
+    "blaster": 0.8593,
+    "twin_spread": 0.8331,
+    "pulse_laser": 0.7663,
+    "ricochet": 0.8217,
+    "rocket_pod": 0.8228,
+    "gatling": 0.8089,
+    "tesla_coil": 0.9154,
+    "plasma_orb": 0.8317,
+    "frost_shard": 0.8,
+    "scatter_gun": 0.7388,
+    "burst_rifle": 0.8383,
+    "wave_gun": 0.7899,
+    "flame_jet": 0.831,
+    "boomerang": 0.7085,
+    "star_thrower": 0.769,
+    "acid_spitter": 0.7265,
+    "bubble_mortar": 0.8716,
+    "spiral_blaster": 0.8057,
+    "star_sniper": 0.9485,
+    "rail_gun": 0.8732,
+    "swarm_launcher": 0.7052,
+    "prism_beam": 0.7951,
+    "thunder_cannon": 0.8409,
+    "shrapnel_cannon": 0.7971,
+    "cryo_storm": 0.7423,
+    "inferno": 0.7896,
+    "void_launcher": 0.8078,
+    "sun_lance": 0.9055,
+    "meteor_gun": 0.7963,
+    "rainbow_ray": 0.6103
+   },
+   "ground_y": 0.9658
+  },
+  "rovers/bulldozer_wheel": {
+   "path": "rovers/bulldozer_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 198.5841,
+   "spin": true
+  },
   "rovers/candy_cart_body": {
    "path": "rovers/candy_cart_body.png",
    "size": [
@@ -1242,12 +1885,118 @@
     "twin_spread": 0.7854,
     "pulse_laser": 0.7223,
     "ricochet": 0.7746,
-    "rocket_pod": 0.7756
+    "rocket_pod": 0.7756,
+    "gatling": 0.7625,
+    "tesla_coil": 0.8629,
+    "plasma_orb": 0.784,
+    "frost_shard": 0.7541,
+    "scatter_gun": 0.6964,
+    "burst_rifle": 0.7903,
+    "wave_gun": 0.7446,
+    "flame_jet": 0.7833,
+    "boomerang": 0.6679,
+    "star_thrower": 0.7249,
+    "acid_spitter": 0.6848,
+    "bubble_mortar": 0.8216,
+    "spiral_blaster": 0.7595,
+    "star_sniper": 0.8941,
+    "rail_gun": 0.8231,
+    "swarm_launcher": 0.6647,
+    "prism_beam": 0.7495,
+    "thunder_cannon": 0.7926,
+    "shrapnel_cannon": 0.7514,
+    "cryo_storm": 0.6997,
+    "inferno": 0.7443,
+    "void_launcher": 0.7615,
+    "sun_lance": 0.8535,
+    "meteor_gun": 0.7506,
+    "rainbow_ray": 0.5753
    },
    "ground_y": 1.1838
   },
   "rovers/candy_cart_wheel": {
    "path": "rovers/candy_cart_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 113.3333,
+   "spin": true
+  },
+  "rovers/cement_mixer_body": {
+   "path": "rovers/cement_mixer_body.png",
+   "size": [
+    420,
+    202
+   ],
+   "pivot": [
+    0.5,
+    1.2741
+   ],
+   "ppu": 85.151,
+   "wheels": [
+    [
+     0.219,
+     1.0296
+    ],
+    [
+     0.6549,
+     1.0296
+    ],
+    [
+     0.8475,
+     1.0296
+    ]
+   ],
+   "wheel_sprite": "rovers/cement_mixer_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2683,
+   "wheel_texture_scale": 0.7513,
+   "wheel_diameter": 0.2352,
+   "cannon_mount": [
+    0.5393,
+    0.1064
+   ],
+   "cannon_scale": {
+    "blaster": 0.8413,
+    "twin_spread": 0.8157,
+    "pulse_laser": 0.7502,
+    "ricochet": 0.8045,
+    "rocket_pod": 0.8056,
+    "gatling": 0.792,
+    "tesla_coil": 0.8962,
+    "plasma_orb": 0.8142,
+    "frost_shard": 0.7832,
+    "scatter_gun": 0.7233,
+    "burst_rifle": 0.8208,
+    "wave_gun": 0.7733,
+    "flame_jet": 0.8136,
+    "boomerang": 0.6937,
+    "star_thrower": 0.7529,
+    "acid_spitter": 0.7113,
+    "bubble_mortar": 0.8533,
+    "spiral_blaster": 0.7888,
+    "star_sniper": 0.9286,
+    "rail_gun": 0.8549,
+    "swarm_launcher": 0.6904,
+    "prism_beam": 0.7784,
+    "thunder_cannon": 0.8232,
+    "shrapnel_cannon": 0.7804,
+    "cryo_storm": 0.7267,
+    "inferno": 0.773,
+    "void_launcher": 0.7909,
+    "sun_lance": 0.8865,
+    "meteor_gun": 0.7796,
+    "rainbow_ray": 0.5975
+   },
+   "ground_y": 1.2741
+  },
+  "rovers/cement_mixer_wheel": {
+   "path": "rovers/cement_mixer_wheel.png",
    "size": [
     150,
     150
@@ -1294,7 +2043,32 @@
     "twin_spread": 0.8799,
     "pulse_laser": 0.8093,
     "ricochet": 0.8678,
-    "rocket_pod": 0.869
+    "rocket_pod": 0.869,
+    "gatling": 0.8543,
+    "tesla_coil": 0.9667,
+    "plasma_orb": 0.8783,
+    "frost_shard": 0.8448,
+    "scatter_gun": 0.7802,
+    "burst_rifle": 0.8854,
+    "wave_gun": 0.8342,
+    "flame_jet": 0.8776,
+    "boomerang": 0.7483,
+    "star_thrower": 0.8122,
+    "acid_spitter": 0.7673,
+    "bubble_mortar": 0.9205,
+    "spiral_blaster": 0.8509,
+    "star_sniper": 1.0017,
+    "rail_gun": 0.9222,
+    "swarm_launcher": 0.7447,
+    "prism_beam": 0.8397,
+    "thunder_cannon": 0.888,
+    "shrapnel_cannon": 0.8418,
+    "cryo_storm": 0.7839,
+    "inferno": 0.8339,
+    "void_launcher": 0.8531,
+    "sun_lance": 0.9563,
+    "meteor_gun": 0.841,
+    "rainbow_ray": 0.6445
    },
    "ground_y": 1.1921
   },
@@ -1309,6 +2083,326 @@
     0.5
    ],
    "ppu": 105.8491,
+   "spin": true
+  },
+  "rovers/dragon_wagon_body": {
+   "path": "rovers/dragon_wagon_body.png",
+   "size": [
+    420,
+    176
+   ],
+   "pivot": [
+    0.5,
+    1.3263
+   ],
+   "ppu": 75.6334,
+   "wheels": [
+    [
+     0.3342,
+     1.0685
+    ],
+    [
+     0.7844,
+     1.0685
+    ]
+   ],
+   "wheel_sprite": "rovers/dragon_wagon_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2468,
+   "wheel_texture_scale": 0.6909,
+   "wheel_diameter": 0.2161,
+   "cannon_mount": [
+    0.6727,
+    0.3938
+   ],
+   "cannon_scale": {
+    "blaster": 0.7473,
+    "twin_spread": 0.7245,
+    "pulse_laser": 0.6663,
+    "ricochet": 0.7146,
+    "rocket_pod": 0.7155,
+    "gatling": 0.7034,
+    "tesla_coil": 0.796,
+    "plasma_orb": 0.7232,
+    "frost_shard": 0.6956,
+    "scatter_gun": 0.6424,
+    "burst_rifle": 0.729,
+    "wave_gun": 0.6869,
+    "flame_jet": 0.7226,
+    "boomerang": 0.6161,
+    "star_thrower": 0.6687,
+    "acid_spitter": 0.6318,
+    "bubble_mortar": 0.758,
+    "spiral_blaster": 0.7006,
+    "star_sniper": 0.8248,
+    "rail_gun": 0.7593,
+    "swarm_launcher": 0.6132,
+    "prism_beam": 0.6914,
+    "thunder_cannon": 0.7312,
+    "shrapnel_cannon": 0.6932,
+    "cryo_storm": 0.6455,
+    "inferno": 0.6866,
+    "void_launcher": 0.7025,
+    "sun_lance": 0.7874,
+    "meteor_gun": 0.6925,
+    "rainbow_ray": 0.5307
+   },
+   "ground_y": 1.3263
+  },
+  "rovers/dragon_wagon_wheel": {
+   "path": "rovers/dragon_wagon_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 109.4634,
+   "spin": true
+  },
+  "rovers/f1_racer_body": {
+   "path": "rovers/f1_racer_body.png",
+   "size": [
+    420,
+    146
+   ],
+   "pivot": [
+    0.5,
+    1.0893
+   ],
+   "ppu": 79.9213,
+   "wheels": [
+    [
+     0.2537,
+     0.8156
+    ],
+    [
+     0.8246,
+     0.6952
+    ]
+   ],
+   "wheel_sprite": "rovers/f1_racer_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.311,
+   "wheel_texture_scale": 0.8708,
+   "wheel_diameter": 0.2322,
+   "cannon_mount": [
+    0.6616,
+    0.3166
+   ],
+   "cannon_scale": {
+    "blaster": 0.7896,
+    "twin_spread": 0.7656,
+    "pulse_laser": 0.7041,
+    "ricochet": 0.7551,
+    "rocket_pod": 0.7561,
+    "gatling": 0.7433,
+    "tesla_coil": 0.8411,
+    "plasma_orb": 0.7642,
+    "frost_shard": 0.7351,
+    "scatter_gun": 0.6788,
+    "burst_rifle": 0.7703,
+    "wave_gun": 0.7258,
+    "flame_jet": 0.7636,
+    "boomerang": 0.6511,
+    "star_thrower": 0.7066,
+    "acid_spitter": 0.6676,
+    "bubble_mortar": 0.8009,
+    "spiral_blaster": 0.7403,
+    "star_sniper": 0.8716,
+    "rail_gun": 0.8024,
+    "swarm_launcher": 0.648,
+    "prism_beam": 0.7306,
+    "thunder_cannon": 0.7727,
+    "shrapnel_cannon": 0.7325,
+    "cryo_storm": 0.6821,
+    "inferno": 0.7255,
+    "void_launcher": 0.7423,
+    "sun_lance": 0.832,
+    "meteor_gun": 0.7317,
+    "rainbow_ray": 0.5608
+   },
+   "ground_y": 1.0893,
+   "wheel_sizes": [
+    0.694,
+    1.0
+   ]
+  },
+  "rovers/f1_racer_wheel": {
+   "path": "rovers/f1_racer_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 91.7791,
+   "spin": true
+  },
+  "rovers/garbage_truck_body": {
+   "path": "rovers/garbage_truck_body.png",
+   "size": [
+    420,
+    200
+   ],
+   "pivot": [
+    0.5,
+    1.2682
+   ],
+   "ppu": 83.8843,
+   "wheels": [
+    [
+     0.2157,
+     1.025
+    ],
+    [
+     0.6651,
+     1.025
+    ],
+    [
+     0.8448,
+     1.025
+    ]
+   ],
+   "wheel_sprite": "rovers/garbage_truck_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2643,
+   "wheel_texture_scale": 0.7402,
+   "wheel_diameter": 0.2317,
+   "cannon_mount": [
+    0.5812,
+    0.1064
+   ],
+   "cannon_scale": {
+    "blaster": 0.8288,
+    "twin_spread": 0.8035,
+    "pulse_laser": 0.739,
+    "ricochet": 0.7925,
+    "rocket_pod": 0.7936,
+    "gatling": 0.7802,
+    "tesla_coil": 0.8828,
+    "plasma_orb": 0.8021,
+    "frost_shard": 0.7715,
+    "scatter_gun": 0.7125,
+    "burst_rifle": 0.8085,
+    "wave_gun": 0.7618,
+    "flame_jet": 0.8015,
+    "boomerang": 0.6834,
+    "star_thrower": 0.7417,
+    "acid_spitter": 0.7007,
+    "bubble_mortar": 0.8406,
+    "spiral_blaster": 0.7771,
+    "star_sniper": 0.9148,
+    "rail_gun": 0.8422,
+    "swarm_launcher": 0.6801,
+    "prism_beam": 0.7668,
+    "thunder_cannon": 0.811,
+    "shrapnel_cannon": 0.7688,
+    "cryo_storm": 0.7159,
+    "inferno": 0.7615,
+    "void_launcher": 0.7791,
+    "sun_lance": 0.8733,
+    "meteor_gun": 0.768,
+    "rainbow_ray": 0.5886
+   },
+   "ground_y": 1.2682
+  },
+  "rovers/garbage_truck_wheel": {
+   "path": "rovers/garbage_truck_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 113.3333,
+   "spin": true
+  },
+  "rovers/hot_rod_body": {
+   "path": "rovers/hot_rod_body.png",
+   "size": [
+    420,
+    200
+   ],
+   "pivot": [
+    0.5,
+    1.2371
+   ],
+   "ppu": 94.1558,
+   "wheels": [
+    [
+     0.2077,
+     1.0018
+    ],
+    [
+     0.8578,
+     0.8888
+    ]
+   ],
+   "wheel_sprite": "rovers/hot_rod_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.3761,
+   "wheel_texture_scale": 1.0532,
+   "wheel_diameter": 0.278,
+   "cannon_mount": [
+    0.7697,
+    0.3883
+   ],
+   "cannon_scale": {
+    "blaster": 0.9303,
+    "twin_spread": 0.9019,
+    "pulse_laser": 0.8295,
+    "ricochet": 0.8896,
+    "rocket_pod": 0.8907,
+    "gatling": 0.8757,
+    "tesla_coil": 0.9909,
+    "plasma_orb": 0.9003,
+    "frost_shard": 0.866,
+    "scatter_gun": 0.7997,
+    "burst_rifle": 0.9076,
+    "wave_gun": 0.8551,
+    "flame_jet": 0.8996,
+    "boomerang": 0.767,
+    "star_thrower": 0.8325,
+    "acid_spitter": 0.7865,
+    "bubble_mortar": 0.9436,
+    "spiral_blaster": 0.8722,
+    "star_sniper": 1.0268,
+    "rail_gun": 0.9453,
+    "swarm_launcher": 0.7634,
+    "prism_beam": 0.8607,
+    "thunder_cannon": 0.9103,
+    "shrapnel_cannon": 0.8629,
+    "cryo_storm": 0.8036,
+    "inferno": 0.8548,
+    "void_launcher": 0.8745,
+    "sun_lance": 0.9802,
+    "meteor_gun": 0.8621,
+    "rainbow_ray": 0.6606
+   },
+   "ground_y": 1.2371,
+   "wheel_sizes": [
+    0.676,
+    1.0
+   ]
+  },
+  "rovers/hot_rod_wheel": {
+   "path": "rovers/hot_rod_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 89.4024,
    "spin": true
   },
   "rovers/hover_tank_body": {
@@ -1346,7 +2440,32 @@
     "twin_spread": 0.8574,
     "pulse_laser": 0.7886,
     "ricochet": 0.8456,
-    "rocket_pod": 0.8468
+    "rocket_pod": 0.8468,
+    "gatling": 0.8325,
+    "tesla_coil": 0.942,
+    "plasma_orb": 0.8559,
+    "frost_shard": 0.8232,
+    "scatter_gun": 0.7603,
+    "burst_rifle": 0.8627,
+    "wave_gun": 0.8129,
+    "flame_jet": 0.8552,
+    "boomerang": 0.7292,
+    "star_thrower": 0.7914,
+    "acid_spitter": 0.7476,
+    "bubble_mortar": 0.897,
+    "spiral_blaster": 0.8291,
+    "star_sniper": 0.9761,
+    "rail_gun": 0.8986,
+    "swarm_launcher": 0.7257,
+    "prism_beam": 0.8182,
+    "thunder_cannon": 0.8653,
+    "shrapnel_cannon": 0.8203,
+    "cryo_storm": 0.7639,
+    "inferno": 0.8126,
+    "void_launcher": 0.8313,
+    "sun_lance": 0.9318,
+    "meteor_gun": 0.8195,
+    "rainbow_ray": 0.628
    },
    "ground_y": 1.1731
   },
@@ -1361,6 +2480,395 @@
     0.5
    ],
    "ppu": 131.4753,
+   "spin": false
+  },
+  "rovers/ice_cream_van_body": {
+   "path": "rovers/ice_cream_van_body.png",
+   "size": [
+    420,
+    304
+   ],
+   "pivot": [
+    0.5,
+    1.1888
+   ],
+   "ppu": 90.8684,
+   "wheels": [
+    [
+     0.2231,
+     1.0244
+    ],
+    [
+     0.8072,
+     1.0244
+    ]
+   ],
+   "wheel_sprite": "rovers/ice_cream_van_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2733,
+   "wheel_texture_scale": 0.7653,
+   "wheel_diameter": 0.238,
+   "cannon_mount": [
+    0.6406,
+    0.3877
+   ],
+   "cannon_scale": {
+    "blaster": 0.8978,
+    "twin_spread": 0.8704,
+    "pulse_laser": 0.8006,
+    "ricochet": 0.8585,
+    "rocket_pod": 0.8596,
+    "gatling": 0.8451,
+    "tesla_coil": 0.9563,
+    "plasma_orb": 0.8689,
+    "frost_shard": 0.8358,
+    "scatter_gun": 0.7718,
+    "burst_rifle": 0.8759,
+    "wave_gun": 0.8252,
+    "flame_jet": 0.8682,
+    "boomerang": 0.7402,
+    "star_thrower": 0.8034,
+    "acid_spitter": 0.759,
+    "bubble_mortar": 0.9106,
+    "spiral_blaster": 0.8418,
+    "star_sniper": 0.991,
+    "rail_gun": 0.9123,
+    "swarm_launcher": 0.7367,
+    "prism_beam": 0.8307,
+    "thunder_cannon": 0.8785,
+    "shrapnel_cannon": 0.8328,
+    "cryo_storm": 0.7755,
+    "inferno": 0.8249,
+    "void_launcher": 0.844,
+    "sun_lance": 0.946,
+    "meteor_gun": 0.832,
+    "rainbow_ray": 0.6376
+   },
+   "ground_y": 1.1888
+  },
+  "rovers/ice_cream_van_wheel": {
+   "path": "rovers/ice_cream_van_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 118.7302,
+   "spin": true
+  },
+  "rovers/jet_bike_body": {
+   "path": "rovers/jet_bike_body.png",
+   "size": [
+    420,
+    204
+   ],
+   "pivot": [
+    0.5,
+    1.2594
+   ],
+   "ppu": 89.5852,
+   "wheels": [
+    [
+     0.2246,
+     1.0266
+    ],
+    [
+     0.7024,
+     1.0266
+    ]
+   ],
+   "wheel_sprite": "rovers/jet_bike_thruster.png",
+   "wheel_kind": "thruster",
+   "wheel_scale": 0.2434,
+   "wheel_texture_scale": 0.6814,
+   "wheel_diameter": 0.128,
+   "cannon_mount": [
+    0.5756,
+    0.3637
+   ],
+   "cannon_scale": {
+    "blaster": 0.8851,
+    "twin_spread": 0.8581,
+    "pulse_laser": 0.7893,
+    "ricochet": 0.8464,
+    "rocket_pod": 0.8475,
+    "gatling": 0.8332,
+    "tesla_coil": 0.9428,
+    "plasma_orb": 0.8566,
+    "frost_shard": 0.824,
+    "scatter_gun": 0.7609,
+    "burst_rifle": 0.8635,
+    "wave_gun": 0.8136,
+    "flame_jet": 0.8559,
+    "boomerang": 0.7298,
+    "star_thrower": 0.7921,
+    "acid_spitter": 0.7483,
+    "bubble_mortar": 0.8978,
+    "spiral_blaster": 0.8299,
+    "star_sniper": 0.977,
+    "rail_gun": 0.8994,
+    "swarm_launcher": 0.7263,
+    "prism_beam": 0.8189,
+    "thunder_cannon": 0.8661,
+    "shrapnel_cannon": 0.821,
+    "cryo_storm": 0.7646,
+    "inferno": 0.8133,
+    "void_launcher": 0.832,
+    "sun_lance": 0.9326,
+    "meteor_gun": 0.8202,
+    "rainbow_ray": 0.6286
+   },
+   "ground_y": 1.2594
+  },
+  "rovers/jet_bike_thruster": {
+   "path": "rovers/jet_bike_thruster.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 131.4753,
+   "spin": false
+  },
+  "rovers/lunar_lander_body": {
+   "path": "rovers/lunar_lander_body.png",
+   "size": [
+    420,
+    359
+   ],
+   "pivot": [
+    0.5,
+    0.9815
+   ],
+   "ppu": 101.6016,
+   "wheels": [
+    [
+     0.2924,
+     0.8117
+    ],
+    [
+     0.6553,
+     0.8117
+    ]
+   ],
+   "wheel_sprite": "rovers/lunar_lander_thruster.png",
+   "wheel_kind": "thruster",
+   "wheel_scale": 0.276,
+   "wheel_texture_scale": 0.7728,
+   "wheel_diameter": 0.1451,
+   "cannon_mount": [
+    0.5808,
+    0.2265
+   ],
+   "cannon_scale": {
+    "blaster": 1.0038,
+    "twin_spread": 0.9732,
+    "pulse_laser": 0.8951,
+    "ricochet": 0.9599,
+    "rocket_pod": 0.9612,
+    "gatling": 0.945,
+    "tesla_coil": 1.0693,
+    "plasma_orb": 0.9715,
+    "frost_shard": 0.9345,
+    "scatter_gun": 0.863,
+    "burst_rifle": 0.9793,
+    "wave_gun": 0.9227,
+    "flame_jet": 0.9707,
+    "boomerang": 0.8277,
+    "star_thrower": 0.8983,
+    "acid_spitter": 0.8487,
+    "bubble_mortar": 1.0182,
+    "spiral_blaster": 0.9412,
+    "star_sniper": 1.108,
+    "rail_gun": 1.02,
+    "swarm_launcher": 0.8237,
+    "prism_beam": 0.9288,
+    "thunder_cannon": 0.9823,
+    "shrapnel_cannon": 0.9312,
+    "cryo_storm": 0.8671,
+    "inferno": 0.9224,
+    "void_launcher": 0.9437,
+    "sun_lance": 1.0577,
+    "meteor_gun": 0.9302,
+    "rainbow_ray": 0.7129
+   },
+   "ground_y": 0.9815
+  },
+  "rovers/lunar_lander_thruster": {
+   "path": "rovers/lunar_lander_thruster.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 131.4753,
+   "spin": false
+  },
+  "rovers/mars_rover_body": {
+   "path": "rovers/mars_rover_body.png",
+   "size": [
+    420,
+    285
+   ],
+   "pivot": [
+    0.5,
+    1.1458
+   ],
+   "ppu": 103.9959,
+   "wheels": [
+    [
+     0.1764,
+     0.9706
+    ],
+    [
+     0.5354,
+     0.9706
+    ],
+    [
+     0.8944,
+     0.9706
+    ]
+   ],
+   "wheel_sprite": "rovers/mars_rover_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2731,
+   "wheel_texture_scale": 0.7647,
+   "wheel_diameter": 0.2377,
+   "cannon_mount": [
+    0.6609,
+    0.3601
+   ],
+   "cannon_scale": {
+    "blaster": 1.0275,
+    "twin_spread": 0.9962,
+    "pulse_laser": 0.9162,
+    "ricochet": 0.9825,
+    "rocket_pod": 0.9838,
+    "gatling": 0.9672,
+    "tesla_coil": 1.0945,
+    "plasma_orb": 0.9944,
+    "frost_shard": 0.9565,
+    "scatter_gun": 0.8833,
+    "burst_rifle": 1.0024,
+    "wave_gun": 0.9445,
+    "flame_jet": 0.9936,
+    "boomerang": 0.8472,
+    "star_thrower": 0.9195,
+    "acid_spitter": 0.8687,
+    "bubble_mortar": 1.0422,
+    "spiral_blaster": 0.9634,
+    "star_sniper": 1.1341,
+    "rail_gun": 1.0441,
+    "swarm_launcher": 0.8431,
+    "prism_beam": 0.9507,
+    "thunder_cannon": 1.0054,
+    "shrapnel_cannon": 0.9531,
+    "cryo_storm": 0.8875,
+    "inferno": 0.9441,
+    "void_launcher": 0.9659,
+    "sun_lance": 1.0827,
+    "meteor_gun": 0.9522,
+    "rainbow_ray": 0.7297
+   },
+   "ground_y": 1.1458
+  },
+  "rovers/mars_rover_wheel": {
+   "path": "rovers/mars_rover_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 136.0,
+   "spin": true
+  },
+  "rovers/mech_walker_body": {
+   "path": "rovers/mech_walker_body.png",
+   "size": [
+    420,
+    324
+   ],
+   "pivot": [
+    0.5,
+    1.235
+   ],
+   "ppu": 119.4118,
+   "wheels": [
+    [
+     0.2863,
+     1.0691
+    ],
+    [
+     0.7981,
+     1.0691
+    ]
+   ],
+   "wheel_sprite": "rovers/mech_walker_foot.png",
+   "wheel_kind": "foot",
+   "wheel_scale": 0.3411,
+   "wheel_texture_scale": 0.9552,
+   "wheel_diameter": 0.2559,
+   "cannon_mount": [
+    0.6848,
+    0.2902
+   ],
+   "cannon_scale": {
+    "blaster": 1.1798,
+    "twin_spread": 1.1438,
+    "pulse_laser": 1.052,
+    "ricochet": 1.1282,
+    "rocket_pod": 1.1297,
+    "gatling": 1.1106,
+    "tesla_coil": 1.2567,
+    "plasma_orb": 1.1418,
+    "frost_shard": 1.0983,
+    "scatter_gun": 1.0143,
+    "burst_rifle": 1.151,
+    "wave_gun": 1.0845,
+    "flame_jet": 1.1409,
+    "boomerang": 0.9728,
+    "star_thrower": 1.0558,
+    "acid_spitter": 0.9975,
+    "bubble_mortar": 1.1967,
+    "spiral_blaster": 1.1062,
+    "star_sniper": 1.3023,
+    "rail_gun": 1.1989,
+    "swarm_launcher": 0.9681,
+    "prism_beam": 1.0916,
+    "thunder_cannon": 1.1545,
+    "shrapnel_cannon": 1.0944,
+    "cryo_storm": 1.0191,
+    "inferno": 1.084,
+    "void_launcher": 1.1091,
+    "sun_lance": 1.2431,
+    "meteor_gun": 1.0933,
+    "rainbow_ray": 0.8378
+   },
+   "ground_y": 1.235
+  },
+  "rovers/mech_walker_foot": {
+   "path": "rovers/mech_walker_foot.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 125.0139,
    "spin": false
   },
   "rovers/monster_wheels_body": {
@@ -1398,7 +2906,32 @@
     "twin_spread": 0.7674,
     "pulse_laser": 0.7058,
     "ricochet": 0.7569,
-    "rocket_pod": 0.7579
+    "rocket_pod": 0.7579,
+    "gatling": 0.7451,
+    "tesla_coil": 0.8431,
+    "plasma_orb": 0.766,
+    "frost_shard": 0.7368,
+    "scatter_gun": 0.6805,
+    "burst_rifle": 0.7722,
+    "wave_gun": 0.7275,
+    "flame_jet": 0.7654,
+    "boomerang": 0.6526,
+    "star_thrower": 0.7083,
+    "acid_spitter": 0.6692,
+    "bubble_mortar": 0.8028,
+    "spiral_blaster": 0.7421,
+    "star_sniper": 0.8737,
+    "rail_gun": 0.8043,
+    "swarm_launcher": 0.6495,
+    "prism_beam": 0.7323,
+    "thunder_cannon": 0.7745,
+    "shrapnel_cannon": 0.7342,
+    "cryo_storm": 0.6837,
+    "inferno": 0.7273,
+    "void_launcher": 0.7441,
+    "sun_lance": 0.834,
+    "meteor_gun": 0.7335,
+    "rainbow_ray": 0.5621
    },
    "ground_y": 1.343
   },
@@ -1414,6 +2947,468 @@
    ],
    "ppu": 76.9811,
    "spin": true
+  },
+  "rovers/moon_buggy_body": {
+   "path": "rovers/moon_buggy_body.png",
+   "size": [
+    420,
+    228
+   ],
+   "pivot": [
+    0.5,
+    1.2634
+   ],
+   "ppu": 87.0497,
+   "wheels": [
+    [
+     0.2263,
+     0.9885
+    ],
+    [
+     0.8066,
+     0.9885
+    ]
+   ],
+   "wheel_sprite": "rovers/moon_buggy_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.3464,
+   "wheel_texture_scale": 0.9698,
+   "wheel_diameter": 0.2985,
+   "cannon_mount": [
+    0.6148,
+    0.5672
+   ],
+   "cannon_scale": {
+    "blaster": 0.8601,
+    "twin_spread": 0.8338,
+    "pulse_laser": 0.7669,
+    "ricochet": 0.8224,
+    "rocket_pod": 0.8235,
+    "gatling": 0.8096,
+    "tesla_coil": 0.9162,
+    "plasma_orb": 0.8324,
+    "frost_shard": 0.8006,
+    "scatter_gun": 0.7394,
+    "burst_rifle": 0.8391,
+    "wave_gun": 0.7906,
+    "flame_jet": 0.8317,
+    "boomerang": 0.7091,
+    "star_thrower": 0.7697,
+    "acid_spitter": 0.7271,
+    "bubble_mortar": 0.8724,
+    "spiral_blaster": 0.8064,
+    "star_sniper": 0.9493,
+    "rail_gun": 0.874,
+    "swarm_launcher": 0.7058,
+    "prism_beam": 0.7958,
+    "thunder_cannon": 0.8416,
+    "shrapnel_cannon": 0.7978,
+    "cryo_storm": 0.7429,
+    "inferno": 0.7903,
+    "void_launcher": 0.8085,
+    "sun_lance": 0.9062,
+    "meteor_gun": 0.797,
+    "rainbow_ray": 0.6108
+   },
+   "ground_y": 1.2634
+  },
+  "rovers/moon_buggy_wheel": {
+   "path": "rovers/moon_buggy_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 89.76,
+   "spin": true
+  },
+  "rovers/pirate_cart_body": {
+   "path": "rovers/pirate_cart_body.png",
+   "size": [
+    420,
+    322
+   ],
+   "pivot": [
+    0.5,
+    1.1987
+   ],
+   "ppu": 85.2941,
+   "wheels": [
+    [
+     0.2908,
+     1.0344
+    ],
+    [
+     0.8188,
+     1.0344
+    ]
+   ],
+   "wheel_sprite": "rovers/pirate_cart_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2783,
+   "wheel_texture_scale": 0.7792,
+   "wheel_diameter": 0.2518,
+   "cannon_mount": [
+    0.6929,
+    0.5974
+   ],
+   "cannon_scale": {
+    "blaster": 0.8427,
+    "twin_spread": 0.817,
+    "pulse_laser": 0.7514,
+    "ricochet": 0.8059,
+    "rocket_pod": 0.8069,
+    "gatling": 0.7933,
+    "tesla_coil": 0.8977,
+    "plasma_orb": 0.8156,
+    "frost_shard": 0.7845,
+    "scatter_gun": 0.7245,
+    "burst_rifle": 0.8221,
+    "wave_gun": 0.7746,
+    "flame_jet": 0.8149,
+    "boomerang": 0.6948,
+    "star_thrower": 0.7541,
+    "acid_spitter": 0.7125,
+    "bubble_mortar": 0.8548,
+    "spiral_blaster": 0.7901,
+    "star_sniper": 0.9302,
+    "rail_gun": 0.8563,
+    "swarm_launcher": 0.6915,
+    "prism_beam": 0.7797,
+    "thunder_cannon": 0.8246,
+    "shrapnel_cannon": 0.7817,
+    "cryo_storm": 0.7279,
+    "inferno": 0.7743,
+    "void_launcher": 0.7922,
+    "sun_lance": 0.888,
+    "meteor_gun": 0.7809,
+    "rainbow_ray": 0.5985
+   },
+   "ground_y": 1.1987
+  },
+  "rovers/pirate_cart_wheel": {
+   "path": "rovers/pirate_cart_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 109.4634,
+   "spin": true
+  },
+  "rovers/police_cruiser_body": {
+   "path": "rovers/police_cruiser_body.png",
+   "size": [
+    420,
+    190
+   ],
+   "pivot": [
+    0.5,
+    1.3233
+   ],
+   "ppu": 88.3377,
+   "wheels": [
+    [
+     0.2844,
+     1.0443
+    ],
+    [
+     0.8312,
+     1.0443
+    ]
+   ],
+   "wheel_sprite": "rovers/police_cruiser_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2882,
+   "wheel_texture_scale": 0.807,
+   "wheel_diameter": 0.2524,
+   "cannon_mount": [
+    0.6524,
+    0.2167
+   ],
+   "cannon_scale": {
+    "blaster": 0.8728,
+    "twin_spread": 0.8462,
+    "pulse_laser": 0.7783,
+    "ricochet": 0.8346,
+    "rocket_pod": 0.8357,
+    "gatling": 0.8216,
+    "tesla_coil": 0.9297,
+    "plasma_orb": 0.8447,
+    "frost_shard": 0.8125,
+    "scatter_gun": 0.7503,
+    "burst_rifle": 0.8515,
+    "wave_gun": 0.8023,
+    "flame_jet": 0.844,
+    "boomerang": 0.7196,
+    "star_thrower": 0.7811,
+    "acid_spitter": 0.7379,
+    "bubble_mortar": 0.8853,
+    "spiral_blaster": 0.8183,
+    "star_sniper": 0.9634,
+    "rail_gun": 0.8869,
+    "swarm_launcher": 0.7162,
+    "prism_beam": 0.8075,
+    "thunder_cannon": 0.854,
+    "shrapnel_cannon": 0.8096,
+    "cryo_storm": 0.7539,
+    "inferno": 0.8019,
+    "void_launcher": 0.8205,
+    "sun_lance": 0.9196,
+    "meteor_gun": 0.8088,
+    "rainbow_ray": 0.6198
+   },
+   "ground_y": 1.3233
+  },
+  "rovers/police_cruiser_wheel": {
+   "path": "rovers/police_cruiser_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 109.4634,
+   "spin": true
+  },
+  "rovers/pumpkin_coach_body": {
+   "path": "rovers/pumpkin_coach_body.png",
+   "size": [
+    420,
+    285
+   ],
+   "pivot": [
+    0.5,
+    1.2095
+   ],
+   "ppu": 98.3527,
+   "wheels": [
+    [
+     0.2057,
+     0.9818
+    ],
+    [
+     0.8145,
+     0.9818
+    ]
+   ],
+   "wheel_sprite": "rovers/pumpkin_coach_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.3412,
+   "wheel_texture_scale": 0.9555,
+   "wheel_diameter": 0.3091,
+   "cannon_mount": [
+    0.6225,
+    0.2191
+   ],
+   "cannon_scale": {
+    "blaster": 0.9717,
+    "twin_spread": 0.9421,
+    "pulse_laser": 0.8665,
+    "ricochet": 0.9292,
+    "rocket_pod": 0.9304,
+    "gatling": 0.9147,
+    "tesla_coil": 1.0351,
+    "plasma_orb": 0.9404,
+    "frost_shard": 0.9046,
+    "scatter_gun": 0.8354,
+    "burst_rifle": 0.948,
+    "wave_gun": 0.8932,
+    "flame_jet": 0.9397,
+    "boomerang": 0.8012,
+    "star_thrower": 0.8696,
+    "acid_spitter": 0.8215,
+    "bubble_mortar": 0.9856,
+    "spiral_blaster": 0.9111,
+    "star_sniper": 1.0726,
+    "rail_gun": 0.9874,
+    "swarm_launcher": 0.7974,
+    "prism_beam": 0.8991,
+    "thunder_cannon": 0.9509,
+    "shrapnel_cannon": 0.9014,
+    "cryo_storm": 0.8394,
+    "inferno": 0.8929,
+    "void_launcher": 0.9135,
+    "sun_lance": 1.0239,
+    "meteor_gun": 0.9005,
+    "rainbow_ray": 0.6901
+   },
+   "ground_y": 1.2095
+  },
+  "rovers/pumpkin_coach_wheel": {
+   "path": "rovers/pumpkin_coach_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 102.9358,
+   "spin": true
+  },
+  "rovers/school_bus_body": {
+   "path": "rovers/school_bus_body.png",
+   "size": [
+    420,
+    206
+   ],
+   "pivot": [
+    0.5,
+    1.2393
+   ],
+   "ppu": 75.2967,
+   "wheels": [
+    [
+     0.2822,
+     1.02
+    ],
+    [
+     0.82,
+     1.02
+    ]
+   ],
+   "wheel_sprite": "rovers/school_bus_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2457,
+   "wheel_texture_scale": 0.6879,
+   "wheel_diameter": 0.2151,
+   "cannon_mount": [
+    0.6461,
+    0.2269
+   ],
+   "cannon_scale": {
+    "blaster": 0.7439,
+    "twin_spread": 0.7213,
+    "pulse_laser": 0.6634,
+    "ricochet": 0.7114,
+    "rocket_pod": 0.7123,
+    "gatling": 0.7003,
+    "tesla_coil": 0.7925,
+    "plasma_orb": 0.72,
+    "frost_shard": 0.6925,
+    "scatter_gun": 0.6396,
+    "burst_rifle": 0.7258,
+    "wave_gun": 0.6838,
+    "flame_jet": 0.7194,
+    "boomerang": 0.6134,
+    "star_thrower": 0.6658,
+    "acid_spitter": 0.629,
+    "bubble_mortar": 0.7546,
+    "spiral_blaster": 0.6975,
+    "star_sniper": 0.8212,
+    "rail_gun": 0.756,
+    "swarm_launcher": 0.6105,
+    "prism_beam": 0.6883,
+    "thunder_cannon": 0.728,
+    "shrapnel_cannon": 0.6901,
+    "cryo_storm": 0.6426,
+    "inferno": 0.6836,
+    "void_launcher": 0.6993,
+    "sun_lance": 0.7839,
+    "meteor_gun": 0.6894,
+    "rainbow_ray": 0.5283
+   },
+   "ground_y": 1.2393
+  },
+  "rovers/school_bus_wheel": {
+   "path": "rovers/school_bus_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 109.4634,
+   "spin": true
+  },
+  "rovers/snowmobile_body": {
+   "path": "rovers/snowmobile_body.png",
+   "size": [
+    420,
+    217
+   ],
+   "pivot": [
+    0.5,
+    1.3401
+   ],
+   "ppu": 111.0503,
+   "wheels": [
+    [
+     0.2302,
+     1.1252
+    ],
+    [
+     0.8119,
+     1.1252
+    ]
+   ],
+   "wheel_sprite": "rovers/snowmobile_foot.png",
+   "wheel_kind": "foot",
+   "wheel_scale": 0.5554,
+   "wheel_texture_scale": 1.5551,
+   "wheel_diameter": 0.1586,
+   "cannon_mount": [
+    0.7412,
+    0.4162
+   ],
+   "cannon_scale": {
+    "blaster": 1.0972,
+    "twin_spread": 1.0637,
+    "pulse_laser": 0.9784,
+    "ricochet": 1.0492,
+    "rocket_pod": 1.0506,
+    "gatling": 1.0328,
+    "tesla_coil": 1.1687,
+    "plasma_orb": 1.0619,
+    "frost_shard": 1.0214,
+    "scatter_gun": 0.9432,
+    "burst_rifle": 1.0704,
+    "wave_gun": 1.0085,
+    "flame_jet": 1.061,
+    "boomerang": 0.9047,
+    "star_thrower": 0.9819,
+    "acid_spitter": 0.9276,
+    "bubble_mortar": 1.1129,
+    "spiral_blaster": 1.0287,
+    "star_sniper": 1.2111,
+    "rail_gun": 1.1149,
+    "swarm_launcher": 0.9003,
+    "prism_beam": 1.0152,
+    "thunder_cannon": 1.0736,
+    "shrapnel_cannon": 1.0178,
+    "cryo_storm": 0.9477,
+    "inferno": 1.0081,
+    "void_launcher": 1.0314,
+    "sun_lance": 1.1561,
+    "meteor_gun": 1.0167,
+    "rainbow_ray": 0.7792
+   },
+   "ground_y": 1.3401
+  },
+  "rovers/snowmobile_foot": {
+   "path": "rovers/snowmobile_foot.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 71.412,
+   "spin": false
   },
   "rovers/star_shuttle_body": {
    "path": "rovers/star_shuttle_body.png",
@@ -1450,7 +3445,32 @@
     "twin_spread": 0.7467,
     "pulse_laser": 0.6868,
     "ricochet": 0.7365,
-    "rocket_pod": 0.7375
+    "rocket_pod": 0.7375,
+    "gatling": 0.7251,
+    "tesla_coil": 0.8205,
+    "plasma_orb": 0.7454,
+    "frost_shard": 0.717,
+    "scatter_gun": 0.6622,
+    "burst_rifle": 0.7514,
+    "wave_gun": 0.708,
+    "flame_jet": 0.7448,
+    "boomerang": 0.6351,
+    "star_thrower": 0.6893,
+    "acid_spitter": 0.6512,
+    "bubble_mortar": 0.7812,
+    "spiral_blaster": 0.7221,
+    "star_sniper": 0.8502,
+    "rail_gun": 0.7827,
+    "swarm_launcher": 0.632,
+    "prism_beam": 0.7126,
+    "thunder_cannon": 0.7537,
+    "shrapnel_cannon": 0.7145,
+    "cryo_storm": 0.6653,
+    "inferno": 0.7077,
+    "void_launcher": 0.724,
+    "sun_lance": 0.8116,
+    "meteor_gun": 0.7138,
+    "rainbow_ray": 0.547
    },
    "ground_y": 1.088
   },
@@ -1506,7 +3526,32 @@
     "twin_spread": 0.7809,
     "pulse_laser": 0.7183,
     "ricochet": 0.7703,
-    "rocket_pod": 0.7713
+    "rocket_pod": 0.7713,
+    "gatling": 0.7582,
+    "tesla_coil": 0.858,
+    "plasma_orb": 0.7796,
+    "frost_shard": 0.7498,
+    "scatter_gun": 0.6925,
+    "burst_rifle": 0.7858,
+    "wave_gun": 0.7404,
+    "flame_jet": 0.7789,
+    "boomerang": 0.6641,
+    "star_thrower": 0.7208,
+    "acid_spitter": 0.681,
+    "bubble_mortar": 0.817,
+    "spiral_blaster": 0.7552,
+    "star_sniper": 0.8891,
+    "rail_gun": 0.8185,
+    "swarm_launcher": 0.661,
+    "prism_beam": 0.7453,
+    "thunder_cannon": 0.7882,
+    "shrapnel_cannon": 0.7472,
+    "cryo_storm": 0.6958,
+    "inferno": 0.7401,
+    "void_launcher": 0.7572,
+    "sun_lance": 0.8487,
+    "meteor_gun": 0.7464,
+    "rainbow_ray": 0.572
    },
    "ground_y": 1.0547
   },
@@ -1522,6 +3567,471 @@
    ],
    "ppu": 138.406,
    "spin": true
+  },
+  "rovers/taxi_cab_body": {
+   "path": "rovers/taxi_cab_body.png",
+   "size": [
+    420,
+    194
+   ],
+   "pivot": [
+    0.5,
+    1.3297
+   ],
+   "ppu": 93.8945,
+   "wheels": [
+    [
+     0.2451,
+     1.0489
+    ],
+    [
+     0.8264,
+     1.0489
+    ]
+   ],
+   "wheel_sprite": "rovers/taxi_cab_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.2959,
+   "wheel_texture_scale": 0.8285,
+   "wheel_diameter": 0.2593,
+   "cannon_mount": [
+    0.643,
+    0.1826
+   ],
+   "cannon_scale": {
+    "blaster": 0.9277,
+    "twin_spread": 0.8994,
+    "pulse_laser": 0.8272,
+    "ricochet": 0.8871,
+    "rocket_pod": 0.8883,
+    "gatling": 0.8733,
+    "tesla_coil": 0.9882,
+    "plasma_orb": 0.8978,
+    "frost_shard": 0.8636,
+    "scatter_gun": 0.7975,
+    "burst_rifle": 0.905,
+    "wave_gun": 0.8527,
+    "flame_jet": 0.8971,
+    "boomerang": 0.7649,
+    "star_thrower": 0.8302,
+    "acid_spitter": 0.7843,
+    "bubble_mortar": 0.941,
+    "spiral_blaster": 0.8698,
+    "star_sniper": 1.024,
+    "rail_gun": 0.9427,
+    "swarm_launcher": 0.7613,
+    "prism_beam": 0.8583,
+    "thunder_cannon": 0.9078,
+    "shrapnel_cannon": 0.8605,
+    "cryo_storm": 0.8013,
+    "inferno": 0.8524,
+    "void_launcher": 0.8721,
+    "sun_lance": 0.9775,
+    "meteor_gun": 0.8597,
+    "rainbow_ray": 0.6588
+   },
+   "ground_y": 1.3297
+  },
+  "rovers/taxi_cab_wheel": {
+   "path": "rovers/taxi_cab_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 113.3333,
+   "spin": true
+  },
+  "rovers/tractor_body": {
+   "path": "rovers/tractor_body.png",
+   "size": [
+    420,
+    276
+   ],
+   "pivot": [
+    0.5,
+    1.2864
+   ],
+   "ppu": 101.8054,
+   "wheels": [
+    [
+     0.2309,
+     1.0835
+    ],
+    [
+     0.8369,
+     0.936
+    ]
+   ],
+   "wheel_sprite": "rovers/tractor_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.5379,
+   "wheel_texture_scale": 1.5062,
+   "wheel_diameter": 0.3636,
+   "cannon_mount": [
+    0.3351,
+    0.5339
+   ],
+   "cannon_scale": {
+    "blaster": 1.0058,
+    "twin_spread": 0.9752,
+    "pulse_laser": 0.8969,
+    "ricochet": 0.9618,
+    "rocket_pod": 0.9631,
+    "gatling": 0.9469,
+    "tesla_coil": 1.0714,
+    "plasma_orb": 0.9735,
+    "frost_shard": 0.9364,
+    "scatter_gun": 0.8647,
+    "burst_rifle": 0.9813,
+    "wave_gun": 0.9246,
+    "flame_jet": 0.9727,
+    "boomerang": 0.8293,
+    "star_thrower": 0.9001,
+    "acid_spitter": 0.8504,
+    "bubble_mortar": 1.0202,
+    "spiral_blaster": 0.9431,
+    "star_sniper": 1.1103,
+    "rail_gun": 1.0221,
+    "swarm_launcher": 0.8254,
+    "prism_beam": 0.9306,
+    "thunder_cannon": 0.9842,
+    "shrapnel_cannon": 0.933,
+    "cryo_storm": 0.8688,
+    "inferno": 0.9242,
+    "void_launcher": 0.9455,
+    "sun_lance": 1.0598,
+    "meteor_gun": 0.9321,
+    "rainbow_ray": 0.7143
+   },
+   "ground_y": 1.2864,
+   "wheel_sizes": [
+    0.579,
+    1.0
+   ]
+  },
+  "rovers/tractor_wheel": {
+   "path": "rovers/tractor_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 67.5904,
+   "spin": true
+  },
+  "rovers/tread_tank_body": {
+   "path": "rovers/tread_tank_body.png",
+   "size": [
+    420,
+    285
+   ],
+   "pivot": [
+    0.5,
+    0.965
+   ],
+   "ppu": 86.9007,
+   "wheels": [
+    [
+     0.294,
+     0.8126
+    ],
+    [
+     0.4678,
+     0.8126
+    ],
+    [
+     0.6416,
+     0.8126
+    ],
+    [
+     0.8154,
+     0.8126
+    ]
+   ],
+   "wheel_sprite": "rovers/tread_tank_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.1653,
+   "wheel_texture_scale": 0.4628,
+   "wheel_diameter": 0.149,
+   "cannon_mount": [
+    0.5931,
+    0.1672
+   ],
+   "cannon_scale": {
+    "blaster": 0.8586,
+    "twin_spread": 0.8324,
+    "pulse_laser": 0.7656,
+    "ricochet": 0.821,
+    "rocket_pod": 0.8221,
+    "gatling": 0.8082,
+    "tesla_coil": 0.9146,
+    "plasma_orb": 0.8309,
+    "frost_shard": 0.7993,
+    "scatter_gun": 0.7381,
+    "burst_rifle": 0.8376,
+    "wave_gun": 0.7892,
+    "flame_jet": 0.8303,
+    "boomerang": 0.7079,
+    "star_thrower": 0.7684,
+    "acid_spitter": 0.7259,
+    "bubble_mortar": 0.8709,
+    "spiral_blaster": 0.805,
+    "star_sniper": 0.9477,
+    "rail_gun": 0.8725,
+    "swarm_launcher": 0.7045,
+    "prism_beam": 0.7944,
+    "thunder_cannon": 0.8401,
+    "shrapnel_cannon": 0.7964,
+    "cryo_storm": 0.7416,
+    "inferno": 0.7889,
+    "void_launcher": 0.8071,
+    "sun_lance": 0.9047,
+    "meteor_gun": 0.7956,
+    "rainbow_ray": 0.6097
+   },
+   "ground_y": 0.965
+  },
+  "rovers/tread_tank_wheel": {
+   "path": "rovers/tread_tank_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 187.7824,
+   "spin": true
+  },
+  "rovers/tuk_tuk_body": {
+   "path": "rovers/tuk_tuk_body.png",
+   "size": [
+    420,
+    279
+   ],
+   "pivot": [
+    0.5,
+    1.1911
+   ],
+   "ppu": 121.5569,
+   "wheels": [
+    [
+     0.1422,
+     0.9819
+    ],
+    [
+     0.8512,
+     0.9819
+    ]
+   ],
+   "wheel_sprite": "rovers/tuk_tuk_wheel.png",
+   "wheel_kind": "wheel",
+   "wheel_scale": 0.3192,
+   "wheel_texture_scale": 0.8938,
+   "wheel_diameter": 0.2778,
+   "cannon_mount": [
+    0.6941,
+    0.4273
+   ],
+   "cannon_scale": {
+    "blaster": 1.201,
+    "twin_spread": 1.1644,
+    "pulse_laser": 1.0709,
+    "ricochet": 1.1485,
+    "rocket_pod": 1.15,
+    "gatling": 1.1306,
+    "tesla_coil": 1.2793,
+    "plasma_orb": 1.1623,
+    "frost_shard": 1.118,
+    "scatter_gun": 1.0325,
+    "burst_rifle": 1.1717,
+    "wave_gun": 1.1039,
+    "flame_jet": 1.1614,
+    "boomerang": 0.9902,
+    "star_thrower": 1.0748,
+    "acid_spitter": 1.0154,
+    "bubble_mortar": 1.2182,
+    "spiral_blaster": 1.126,
+    "star_sniper": 1.3257,
+    "rail_gun": 1.2204,
+    "swarm_launcher": 0.9855,
+    "prism_beam": 1.1112,
+    "thunder_cannon": 1.1752,
+    "shrapnel_cannon": 1.1141,
+    "cryo_storm": 1.0374,
+    "inferno": 1.1035,
+    "void_launcher": 1.129,
+    "sun_lance": 1.2655,
+    "meteor_gun": 1.1129,
+    "rainbow_ray": 0.8529
+   },
+   "ground_y": 1.1911
+  },
+  "rovers/tuk_tuk_wheel": {
+   "path": "rovers/tuk_tuk_wheel.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 136.0,
+   "spin": true
+  },
+  "rovers/ufo_saucer_body": {
+   "path": "rovers/ufo_saucer_body.png",
+   "size": [
+    420,
+    199
+   ],
+   "pivot": [
+    0.5,
+    1.2034
+   ],
+   "ppu": 92.4408,
+   "wheels": [
+    [
+     0.2817,
+     0.9711
+    ],
+    [
+     0.5238,
+     0.9711
+    ],
+    [
+     0.7659,
+     0.9711
+    ]
+   ],
+   "wheel_sprite": "rovers/ufo_saucer_thruster.png",
+   "wheel_kind": "thruster",
+   "wheel_scale": 0.2511,
+   "wheel_texture_scale": 0.7031,
+   "wheel_diameter": 0.1321,
+   "cannon_mount": [
+    0.6871,
+    0.4193
+   ],
+   "cannon_scale": {
+    "blaster": 0.9133,
+    "twin_spread": 0.8855,
+    "pulse_laser": 0.8144,
+    "ricochet": 0.8734,
+    "rocket_pod": 0.8745,
+    "gatling": 0.8598,
+    "tesla_coil": 0.9729,
+    "plasma_orb": 0.8839,
+    "frost_shard": 0.8502,
+    "scatter_gun": 0.7852,
+    "burst_rifle": 0.891,
+    "wave_gun": 0.8395,
+    "flame_jet": 0.8832,
+    "boomerang": 0.7531,
+    "star_thrower": 0.8173,
+    "acid_spitter": 0.7722,
+    "bubble_mortar": 0.9264,
+    "spiral_blaster": 0.8563,
+    "star_sniper": 1.0081,
+    "rail_gun": 0.9281,
+    "swarm_launcher": 0.7495,
+    "prism_beam": 0.845,
+    "thunder_cannon": 0.8937,
+    "shrapnel_cannon": 0.8472,
+    "cryo_storm": 0.7889,
+    "inferno": 0.8392,
+    "void_launcher": 0.8586,
+    "sun_lance": 0.9624,
+    "meteor_gun": 0.8464,
+    "rainbow_ray": 0.6486
+   },
+   "ground_y": 1.2034
+  },
+  "rovers/ufo_saucer_thruster": {
+   "path": "rovers/ufo_saucer_thruster.png",
+   "size": [
+    150,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 131.4753,
+   "spin": false
+  },
+  "sides/arc_drone": {
+   "path": "sides/arc_drone.png",
+   "size": [
+    146,
+    150
+   ],
+   "pivot": [
+    0.5,
+    1.0313
+   ],
+   "muzzle": [
+    0.5,
+    0.8789
+   ],
+   "ppu": 117.6358
+  },
+  "sides/seeker_missiles": {
+   "path": "sides/seeker_missiles.png",
+   "size": [
+    96,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.9975
+   ],
+   "muzzle": [
+    0.5,
+    0.0657
+   ],
+   "ppu": 95.2637
+  },
+  "sides/side_lasers": {
+   "path": "sides/side_lasers.png",
+   "size": [
+    93,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.9086
+   ],
+   "muzzle": [
+    0.5,
+    -0.0098
+   ],
+   "ppu": 93.8919
+  },
+  "sides/wing_blasters": {
+   "path": "sides/wing_blasters.png",
+   "size": [
+    167,
+    150
+   ],
+   "pivot": [
+    0.5,
+    0.9805
+   ],
+   "muzzle": [
+    0.5,
+    0.0573
+   ],
+   "ppu": 94.3757
   },
   "zippy/zippy_cheer": {
    "path": "zippy/zippy_cheer.png",

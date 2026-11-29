@@ -18,6 +18,14 @@ data class Loadout(
     val rover: String,
     val dashCd: Double,
     val superMul: Double,
+    /** Side weapon id ("" = none). */
+    val side: String = "",
+    /** Tread Tank, Bulldozer: every level starts with a shield. */
+    val startShield: Boolean = false,
+    /** Lunar Lander: a fresh shield every N seconds (0 = never). */
+    val shieldEvery: Double = 0.0,
+    /** Ambulance, Pumpkin Coach: free revives per level. */
+    val revive: Int = 0,
 ) {
     /** Damage per second the garage shows: dmg * rate * streams. */
     val firepower: Double get() = dmg * rate * streams
@@ -56,21 +64,26 @@ class Player internal constructor(private val g: GameData) {
         val cannon = Gd.str(eq["cannon"] ?: "blaster")
         val stars = Gd.toInt(Gd.dictAt(Gd.dictAt(g.save.data, "owned"), "cannons")[cannon] ?: 1L)
         val rover = Gd.str(eq["rover"] ?: "classic_zip")
-        val hearts = 2 + Gd.toInt(u["armor"] ?: 0L) + (if (rover == "monster_wheels") 1 else 0)
-        val mag = Econ.magnetRadius(Gd.toInt(u["magnet"] ?: 0L)) * (if (rover == "star_shuttle") 1.35 else 1.0)
+        val pk = Catalog.PERKS[rover] ?: Perks()
+        val hearts = 2 + Gd.toInt(u["armor"] ?: 0L) + pk.hearts
+        val mag = Econ.magnetRadius(Gd.toInt(u["magnet"] ?: 0L)) * pk.magnet
         return Loadout(
-            dmg = Econ.dmgAt(n) * (1.0 + 0.06 * (stars - 1)),
-            rate = Econ.rateAt(m),
+            dmg = Econ.dmgAt(n) * (1.0 + 0.06 * (stars - 1)) * (1.0 + pk.dmg),
+            rate = Econ.rateAt(m) * (1.0 + pk.rate),
             streams = min(5, Econ.streamsAt(m) + (if (stars >= 5) 1 else 0)),
-            crit = Econ.critChance(Gd.toInt(u["crit"] ?: 0L)),
+            crit = Econ.critChance(Gd.toInt(u["crit"] ?: 0L)) + pk.crit,
             hearts = hearts,
             weapon = cannon,
             magnet = mag,
             superId = Gd.str(eq["super"] ?: "mega_beam"),
             pet = Gd.str(eq["pet"] ?: ""),
             rover = rover,
-            dashCd = if (rover == "hover_tank") 1.6 else 2.5,
-            superMul = if (rover == "steam_crawler") 1.15 else 1.0,
+            dashCd = pk.dashCd,
+            superMul = 1.0 + pk.superAdd,
+            side = Gd.str(eq["side"] ?: ""),
+            startShield = pk.shield,
+            shieldEvery = pk.shieldEvery,
+            revive = pk.revive,
         )
     }
 
@@ -101,7 +114,7 @@ class Player internal constructor(private val g: GameData) {
     /** Progress.coin_multiplier(): Coin Bonus upgrade plus the Candy Cart's +10%. */
     fun coinMultiplier(): Double {
         var m = 1.0 + Econ.coinBonus(g.save.upgrade("coin"))
-        if (Gd.dictAt(g.save.data, "equipped")["rover"] == "candy_cart") m += 0.1
+        m += (Catalog.PERKS[Gd.str(Gd.dictAt(g.save.data, "equipped")["rover"] ?: "")]?.coins ?: 0.0)
         return m
     }
 }

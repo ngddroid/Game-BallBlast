@@ -1,4 +1,5 @@
-## Super ability button: charge ring, glows and bounces when ready.
+## Super ability button: charge ring, glows and bounces when ready. It takes no input itself: the battle screen
+## calls try_press() on every touch-down, so the finger that presses it keeps steering (nothing is swallowed).
 class_name SuperButton
 extends Control
 
@@ -10,7 +11,7 @@ var _t := 0.0
 var _ready_seen := false
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pivot_offset = size * 0.5
 
 func _process(delta: float) -> void:
@@ -22,12 +23,16 @@ func _process(delta: float) -> void:
 		_ready_seen = false
 	queue_redraw()
 
-func _gui_input(event: InputEvent) -> void:
-	if (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
-		if charge >= 1.0:
-			pressed.emit()
-			UIKit.bounce(self, 0.2)
-		accept_event()
+## Fires when `p` (screen position) is inside a generous hit circle and the Super is charged.
+func try_press(p: Vector2) -> bool:
+	if not visible or charge < 1.0 or active:
+		return false
+	var c := global_position + size * 0.5
+	if p.distance_to(c) > size.x * 0.75:
+		return false
+	pressed.emit()
+	UIKit.bounce(self, 0.2)
+	return true
 
 func _draw() -> void:
 	var c := size * 0.5
@@ -44,5 +49,5 @@ func _draw() -> void:
 	if ready:
 		var f := UIKit.font("display")
 		var tw := f.get_string_size("SUPER", HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-		draw_string_outline(f, Vector2(c.x - tw * 0.5, size.y + 6), "SUPER", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 8, Color("#2B2340"))
-		draw_string(f, Vector2(c.x - tw * 0.5, size.y + 6), "SUPER", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color.WHITE)
+		draw_string_outline(f, Vector2(c.x - tw * 0.5, -10), "SUPER", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 8, Color("#2B2340"))
+		draw_string(f, Vector2(c.x - tw * 0.5, -10), "SUPER", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color.WHITE)

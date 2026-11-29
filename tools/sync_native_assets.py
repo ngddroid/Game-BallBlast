@@ -8,6 +8,7 @@ into Android resources. Run after changing art or sounds:
                        sprites for Home and Garage (pr_*, pc_*, pp_*), paper textures (pu_*)
 - res/font/            fredoka.ttf, nunito.ttf
 - res/raw/             menu sounds (WAV) and the menu music (AAC via macOS afconvert)
+- res/drawable-nodpi/pb_planet_N.webp  small day-time previews of the 8 planet backdrops (Shop planet themes)
 - assets/sprites_manifest.json  anchors for assembling rover + cannon + wheels
 """
 import os
@@ -45,7 +46,7 @@ def main():
         os.makedirs(d, exist_ok=True)
     # clear our previous copies (prefixed) so removed art does not linger
     for f in os.listdir(NODPI):
-        if f.split("_")[0] in ("pi", "pa", "pz", "pr", "pc", "pp", "pk", "pu") or f.startswith("p_logo"):
+        if f.split("_")[0] in ("pi", "pa", "pz", "pr", "pc", "pp", "pk", "pu", "pb", "ps") or f.startswith("p_logo"):
             os.remove(os.path.join(NODPI, f))
     counts = {
         "icons": copy_dir("icons", "pi_"),
@@ -53,6 +54,7 @@ def main():
         "zippy": copy_dir("zippy", "pz_"),
         "rovers": copy_dir("rovers", "pr_"),
         "cannons": copy_dir("cannons", "pc_"),
+        "sides": copy_dir("sides", "ps_"),
         "pets": copy_dir("pets", "pp_"),
         "pickups": copy_dir("pickups", "pk_"),
     }
@@ -62,6 +64,13 @@ def main():
     for f in sorted(os.listdir(ui)):
         if f.endswith(".png") and (f.startswith("hills_") or f == "paper_grain.png"):
             shutil.copyfile(os.path.join(ui, f), os.path.join(NODPI, "pu_" + res_name(f[:-4]) + ".png"))
+    # planet previews: the arena's horizon and ground from each day backdrop (image y 2070 = ground line)
+    from PIL import Image
+    for i in range(8):
+        src = os.path.join(G, "backdrops", "p%d_0.webp" % i)
+        if os.path.exists(src):
+            im = Image.open(src).convert("RGB").crop((250, 1250, 1150, 2250)).resize((240, 266), Image.LANCZOS)
+            im.save(os.path.join(NODPI, "pb_planet_%d.webp" % i), "WEBP", quality=82, method=6)
     shutil.copyfile(os.path.join(G, "sprites", "manifest.json"), os.path.join(ASSETS, "sprites_manifest.json"))
     shutil.copyfile(os.path.join(G, "fonts", "Fredoka.ttf"), os.path.join(FONT, "fredoka.ttf"))
     shutil.copyfile(os.path.join(G, "fonts", "Nunito.ttf"), os.path.join(FONT, "nunito.ttf"))

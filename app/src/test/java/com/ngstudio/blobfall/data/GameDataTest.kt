@@ -68,10 +68,10 @@ class GameDataTest {
         val (g, _) = gameAt(Fixtures.now.toDouble())
         val r = g.buy(Group.CANNONS, "twin_spread")
         assertEquals(ActionResult.Locked(20, "Reach Level 20 to unlock Twin Spread"), r)
-        assertEquals(ItemState.LOCKED, g.items(Group.CANNONS)[1].state)
-        assertEquals("LV 20", g.items(Group.CANNONS)[1].buttonText)
+        assertEquals(ItemState.LOCKED, g.items(Group.CANNONS).first { it.item.id == "twin_spread" }.state)
+        assertEquals("LV 20", g.items(Group.CANNONS).first { it.item.id == "twin_spread" }.buttonText)
         win(g, 19)
-        assertEquals(ItemState.BUYABLE, g.items(Group.CANNONS)[1].state)
+        assertEquals(ItemState.BUYABLE, g.items(Group.CANNONS).first { it.item.id == "twin_spread" }.state)
         assertEquals(ActionResult.NotEnough("coins"), g.buy(Group.CANNONS, "twin_spread"))
         g.debugAddCoins(50000)
         g.debugAddGems(100)
@@ -80,7 +80,7 @@ class GameDataTest {
         assertEquals("Twin Spread is yours and equipped.", ok.message)
         assertEquals("twin_spread", g.equipped(Group.CANNONS))
         assertEquals(50000L - 2500, g.coins())
-        val card = g.items(Group.CANNONS)[1]
+        val card = g.items(Group.CANNONS).first { it.item.id == "twin_spread" }
         assertEquals(ItemState.EQUIPPED, card.state)
         assertEquals("Twin Spread  ★", card.title)
         assertEquals(3000L to 3L, card.starCost)

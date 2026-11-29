@@ -274,14 +274,18 @@ class GameData(
      * (trails, planet themes, menu colours), in Godot's order with Godot's states.
      */
     fun items(group: Group): List<ItemCard> {
-        val list = if (group == Group.PETS) listOf(Catalog.NO_PET) + Catalog.PETS else Catalog.items(group)
+        val list = when (group) {
+            Group.PETS -> listOf(Catalog.NO_PET) + Catalog.PETS
+            Group.SIDES -> listOf(Catalog.NO_SIDE) + Catalog.SIDES
+            else -> Catalog.items(group)
+        }
         return list.map { itemCard(group, it) }
     }
 
     fun itemCard(group: Group, item: CatalogItem): ItemCard {
         val eqMap = Gd.dictAt(save.data, "equipped")
         val owned = when (group) {
-            Group.PETS, Group.THEMES -> item.id == "" || catalog.owned(group, item.id)
+            Group.PETS, Group.THEMES, Group.SIDES -> item.id == "" || catalog.owned(group, item.id)
             else -> catalog.owned(group, item.id)
         }
         val equipped = when (group) {
@@ -378,7 +382,7 @@ class GameData(
                 } else {
                     setEquipped(group, id)
                     when (group) {
-                        Group.CANNONS, Group.ROVERS, Group.PETS, Group.SUPERS ->
+                        Group.CANNONS, Group.ROVERS, Group.PETS, Group.SUPERS, Group.SIDES ->
                             ActionResult.Ok(Texts.unlockedEquipped(item.name), title = Texts.UNLOCKED_TITLE)
                         else -> ActionResult.Ok()
                     }

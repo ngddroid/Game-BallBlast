@@ -66,12 +66,16 @@ class SaveFormatTest {
         copyGodotSave(dir)
         val f = File(dir, SaveStore.FILE_NAME)
         val original = f.readText()
-        val broken = original.replace("\"coins\\\":15398", "\"coins\\\":99999")
+        // coin totals come from the Godot scenario (fixtures/godot_save*.*), so read them instead of hard-coding
+        fun coinsOf(name: String) = Json.parseToJsonElement(Fixtures.json(name)["body"]!!.s).jsonObject["coins"]!!.l
+        val mainCoins = coinsOf("godot_save.json")
+        val backupCoins = coinsOf("godot_save.bak")
+        val broken = original.replace("\"coins\\\":$mainCoins", "\"coins\\\":99999")
         assertNotEquals(original, broken)
         f.writeText(broken)
         val g = GameData(dir)
         assertEquals("backup", g.save.loadedFrom)
-        assertEquals(15393L, g.coins())
+        assertEquals(backupCoins, g.coins())
         // both broken -> defaults
         File(dir, SaveStore.BACKUP_NAME).writeText("{nope")
         val g2 = GameData(dir)

@@ -86,6 +86,7 @@ interface HomeData {
     val currentLevel: Int
     val rover: String
     val cannon: String
+    val side: String get() = ""
     fun isDone(level: Int): Boolean
     fun isOpen(level: Int): Boolean
     fun stars(level: Int): Int
@@ -308,7 +309,7 @@ private fun Hero(d: HomeData) {
                     look = Offset(if (fx < 0.5f) 1f else -1f, 0.5f), blink = ((s + i * 0.7f) % 3.2f) < 0.12f)
             }
         }
-        RoverSprite(d.rover, d.cannon, Modifier.align(Alignment.BottomCenter).fillMaxWidth(0.62f).height(170.dp), 0.6f)
+        RoverSprite(d.rover, d.cannon, Modifier.align(Alignment.BottomCenter).fillMaxWidth(0.72f).height(170.dp), 0.52f, side = d.side)
     }
 }
 

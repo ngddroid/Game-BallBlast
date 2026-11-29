@@ -64,9 +64,11 @@ func _plan(sim: BattleSim) -> Array:
 		var vx := b.vx
 		var vy := b.vy
 		var t := 0.0
+		var chill := b.chill_t
 		for k in nt:
 			while t < TAUS[k] - 0.0001:
-				var dt := SUB * fscale
+				var dt := SUB * fscale * (BattleSim.CHILL_SPEED if chill > 0.0 else 1.0)
+				chill -= SUB
 				t += SUB
 				if b.is_boss and sim.boss_kind in [1, 3, 5, 6]:
 					x += vx * dt

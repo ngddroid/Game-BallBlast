@@ -42,11 +42,11 @@ func defaults() -> Dictionary:
 		"current_level": 1,
 		"upgrades": {"power": 0, "rate": 0, "armor": 0, "magnet": 0, "crit": 0, "coin": 0},
 		"owned": {
-			"cannons": {"blaster": 1}, "rovers": ["classic_zip"], "pets": [], "supers": ["mega_beam"],
+			"cannons": {"blaster": 1}, "rovers": ["classic_zip"], "pets": [], "supers": ["mega_beam"], "sides": [],
 			"themes": [], "ui_themes": ["sky"], "trails": ["classic"], "avatars": [1],
 		},
 		"equipped": {
-			"cannon": "blaster", "rover": "classic_zip", "pet": "", "super": "mega_beam",
+			"cannon": "blaster", "rover": "classic_zip", "pet": "", "super": "mega_beam", "side": "",
 			"theme": "", "ui_theme": "sky", "trail": "classic", "avatar": 1,
 		},
 		"settings": {

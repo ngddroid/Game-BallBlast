@@ -19,7 +19,27 @@ const VX := [250.0, 230.0, 210.0, 190.0, 170.0]
 const LEAVES := [1, 2, 4, 8, 16]
 const BULLET_SPEED := 2700.0
 const BULLET_R := 12.0
+const PLASMA_R := 34.0
 const ROVER_SPEED := 2600.0
+## Fire-rate multiplier per cannon (volleys per second = rate * this).
+const WEAPON_RATE := {"gatling": 2.4, "tesla_coil": 0.6, "plasma_orb": 0.45}
+const CHILL_SPEED := 0.55
+const CHILL_TIME := 1.0
+const ZAP_CHAIN := [0.55, 0.3]
+const ZAP_REACH := 380.0
+## A ball left outside the arena this long is brought back through the opposite edge.
+const OUT_LIMIT := 1.5
+## Side weapons: share of the main weapon's damage per second, and seconds between shots.
+const SIDE_SHARE := {"wing_blasters": 0.2, "seeker_missiles": 0.2, "arc_drone": 0.18, "side_lasers": 0.26}
+const SIDE_PERIOD := {"wing_blasters": 0.25, "seeker_missiles": 0.9, "arc_drone": 0.6}
+const POD_DX := 150.0
+const POD_Y := GROUND - 150.0
+const DRONE_Y := GROUND - 330.0
+const SIDE_LASER_TILT := 0.21   # radians outward from vertical
+## Data-driven cannons (Weapons.SPECS): gravity of lobbed shells, burn duration, chain reach.
+const LOB_G := 2600.0
+const BURN_TIME := 2.0
+const SPEC_KIND := 9
 
 # ---------------------------------------------------------------- entities
 
@@ -51,6 +71,10 @@ class Blob:
 	var is_boss := false
 	var is_minion := false
 	var comet := false
+	var out_t := 0.0         # seconds spent fully outside the arena (safety net)
+	var chill_t := 0.0       # Frost Shard: moves at CHILL_SPEED while > 0
+	var burn_t := 0.0        # burning (flame / acid / inferno): takes burn_dps until it runs out
+	var burn_dps := 0.0
 
 class Bullet:
 	var x := 0.0
@@ -60,7 +84,26 @@ class Bullet:
 	var vx := 0.0
 	var vy := 0.0
 	var dmg := 1.0
-	var kind := 0          # 0 bolt, 1 disc, 2 rocket, 3 meteor
+	var kind := 0          # 0 bolt, 1 disc, 2 rocket, 3 meteor, 4 tracer, 5 plasma, 6 frost, 7 seeker, 8 wing bolt, 9 spec
+	# data-driven cannons (kind 9): see Weapons.SPECS
+	var look := ""
+	var r := 12.0
+	var age := 0.0
+	var life := 0.0
+	var homing := 0.0
+	var splash := 0.0
+	var splash_frac := 0.5
+	var chill := false
+	var burn := 0.0
+	var split := 0
+	var chain := 0
+	var lob := false
+	var sky := false
+	var wave := 0.0
+	var wave_f := 8.0
+	var base_x := 0.0
+	var boom := 0.0
+	var returning := false
 	var alive := true
 	var bounces := 0
 	var pierce := 0
@@ -71,6 +114,8 @@ class Bullet:
 class Pickup:
 	var x := 0.0
 	var y := 0.0
+	var px := 0.0          # position one step ago (drawing interpolates)
+	var py := 0.0
 	var vx := 0.0
 	var vy := 0.0
 	var kind := "coin"
@@ -109,6 +154,7 @@ var _next_id := 1
 
 # rover
 var rx := W * 0.5
+var prev_rx := W * 0.5    # rover x one step ago (drawing interpolates)
 var rv := 0.0
 var target_x := W * 0.5
 var hearts := 2
@@ -121,6 +167,8 @@ var dash_cd_max := 2.5
 var super_mul := 1.0
 var shield := false
 var guardian := false
+var shield_every := 0.0     # Lunar Lander: a fresh shield every N seconds
+var shield_regen_t := 0.0
 var revives := 0
 var alive := true
 var won := false
@@ -137,6 +185,16 @@ var shot_timer := 0.0
 var laser_on := false
 var laser_target_id := -1
 var magnet_r := 170.0
+# data-driven cannon (Weapons.SPECS), empty for the first nine cannons
+var wspec := {}
+var burst_left := 0
+var burst_t := 0.0
+var beam_on := false
+# side weapon
+var side := ""
+var side_t := 0.0
+var side_flip := false
+var side_laser_on := false
 
 # timers / meters
 var rapid_t := 0.0
@@ -197,15 +255,20 @@ func setup(lvl: Dictionary, loadout: Dictionary, seed_value: int = 0) -> void:
 	streams = int(loadout.get("streams", 1))
 	crit_chance = float(loadout.get("crit", 0.0))
 	weapon = str(loadout.get("weapon", "blaster"))
+	wspec = Weapons.spec(weapon) if Weapons.has(weapon) else {}
 	max_hearts = int(loadout.get("hearts", 2)) + int(lvl.get("hearts_bonus", 0))
 	hearts = max_hearts
 	magnet_r = float(loadout.get("magnet", 170.0))
 	super_kind = str(loadout.get("super", "mega_beam"))
 	pet = str(loadout.get("pet", ""))
 	dash_cd_max = float(loadout.get("dash_cd", 2.5))
+	side = str(loadout.get("side", ""))
+	shield = bool(loadout.get("start_shield", false))
+	shield_every = float(loadout.get("shield_every", 0.0))
+	shield_regen_t = shield_every
 	super_mul = float(loadout.get("super_mul", 1.0))
 	guardian = bool(lvl.get("guardian", false))
-	revives = int(lvl.get("revives", 0))
+	revives = int(lvl.get("revives", 0)) + int(loadout.get("revive", 0))
 	var mods: Dictionary = lvl.get("mods", {})
 	gravity_mul = float(mods.get("gravity", 1.0))
 	ice_floor = bool(mods.get("ice", false))
@@ -236,7 +299,15 @@ func step(input: Dictionary) -> void:
 		return
 	time += DT
 	var dt := DT
+	prev_rx = rx
 	invuln = max(0.0, invuln - dt)
+	if shield_every > 0.0:
+		shield_regen_t -= dt
+		if shield_regen_t <= 0.0:
+			shield_regen_t = shield_every
+			if not shield:
+				shield = true
+				_ev(["shield_up"])
 	dash_cd = max(0.0, dash_cd - dt)
 	rapid_t = max(0.0, rapid_t - dt)
 	spread_t = max(0.0, spread_t - dt)
@@ -421,22 +492,43 @@ func current_streams() -> int:
 	return streams + (2 if spread_t > 0.0 else 0)
 
 func _fire(firing: bool, dt: float) -> void:
+	_side_fire(firing, dt)
 	if weapon == "pulse_laser":
 		laser_on = firing
 		if firing:
 			_laser_tick(dt)
 		return
+	if not wspec.is_empty() and not (wspec["beam"] as Array).is_empty():
+		beam_on = firing
+		if firing:
+			_beam_tick(dt)
+		return
 	if not firing:
 		shot_timer = min(shot_timer, 0.0)
+		burst_left = 0
 		return
+	if burst_left > 0:
+		burst_t -= dt
+		while burst_left > 0 and burst_t <= 0.0:
+			burst_left -= 1
+			burst_t += float(wspec["burst_gap"])
+			_spec_shot()
 	shot_timer -= dt
 	var guard := 0
+	var vps := current_rate() * float(WEAPON_RATE.get(weapon, 1.0))
+	if not wspec.is_empty():
+		vps = current_rate() * float(wspec["rate"])
 	while shot_timer <= 0.0 and guard < 6:
 		guard += 1
-		shot_timer += 1.0 / current_rate()
+		shot_timer += 1.0 / vps
 		_volley()
 
 func _volley() -> void:
+	if not wspec.is_empty():
+		shots += 1
+		_spec_volley()
+		_ev(["shot", weapon])
+		return
 	var n := current_streams()
 	var d := current_dmg()
 	shots += 1
@@ -458,6 +550,22 @@ func _volley() -> void:
 			for i in n:
 				var off := (float(i) - (n - 1) * 0.5)
 				_bullet(rx + off * 30.0, MUZZLE_Y, off * 120.0, -1500.0, d * 2.3, 2)
+		"gatling":
+			# fast hot tracers with a little scatter
+			for i in n:
+				var off := (float(i) - (n - 1) * 0.5)
+				var ang := deg_to_rad(off * 2.0 + rng.randf_range(-2.5, 2.5))
+				_bullet(rx + off * 16.0 + rng.randf_range(-5.0, 5.0), MUZZLE_Y, sin(ang) * 3000.0, -cos(ang) * 3000.0, d * 0.45, 4)
+		"plasma_orb":
+			# one big slow orb; more streams make it heavier instead of adding orbs
+			var orb := _bullet(rx, MUZZLE_Y, 0.0, -1350.0, d * float(n) * 2.4, 5)
+			orb.pierce = 2
+		"frost_shard":
+			for i in n:
+				var off := (float(i) - (n - 1) * 0.5)
+				_bullet(rx + off * 22.0, MUZZLE_Y, 0.0, -BULLET_SPEED * 0.92, d * 0.95, 6)
+		"tesla_coil":
+			_zap(d * float(n) * 1.45)
 		_:
 			for i in n:
 				var off := (float(i) - (n - 1) * 0.5)
@@ -478,6 +586,256 @@ func _bullet(x: float, y: float, vx: float, vy: float, d: float, kind: int) -> B
 	bullets.append(b)
 	return b
 
+# ---------------------------------------------------------------- data-driven cannons
+
+func _spec_volley() -> void:
+	if bool(wspec["rail"]):
+		_rail()
+		return
+	if bool(wspec["sky"]):
+		_sky_strike()
+		return
+	_spec_shot()
+	var b: int = int(wspec["burst"])
+	if b > 1:
+		burst_left = b - 1
+		burst_t = float(wspec["burst_gap"])
+
+## One salvo: a fan of `count` projectiles (streams add more), or parallel shots, or one heavier shot.
+func _spec_shot() -> void:
+	var sp := wspec
+	var n := current_streams()
+	var d := current_dmg() * float(sp["dmg"])
+	var count: int = int(sp["count"])
+	var spread: float = float(sp["spread"])
+	var parallel := 1
+	if sp["per_stream"] == "dmg":
+		d *= float(n)
+	elif count > 1:
+		count += n - 1
+		spread *= 1.0 + 0.12 * float(n - 1)
+	else:
+		parallel = n
+	var sweep := float(sp["sweep"]) * sin(time * float(sp["sweep_f"]) * PI)
+	var jit := float(sp["jitter"])
+	var spd := float(sp["speed"])
+	for p in parallel:
+		var off := float(p) - float(parallel - 1) * 0.5
+		for k in count:
+			var f := 0.0 if count == 1 else float(k) / float(count - 1) - 0.5
+			var ang := sweep + f * spread
+			if jit > 0.0:
+				ang += rng.randf_range(-jit, jit)
+			var a := deg_to_rad(ang)
+			var bl := _bullet(rx + off * float(sp["gap"]), MUZZLE_Y, sin(a) * spd, -cos(a) * spd, d, SPEC_KIND)
+			_dress(bl, sp)
+
+## Copies the spec's behaviour onto a projectile (and aims lobbed shells).
+func _dress(bl: Bullet, sp: Dictionary) -> void:
+	bl.look = str(sp["look"])
+	bl.r = float(sp["r"])
+	bl.life = float(sp["life"])
+	bl.pierce = int(sp["pierce"])
+	bl.bounces = int(sp["bounces"])
+	bl.homing = float(sp["homing"])
+	bl.splash = float(sp["splash"])
+	bl.splash_frac = float(sp["splash_frac"])
+	bl.chill = bool(sp["chill"])
+	bl.burn = float(sp["burn"])
+	bl.split = int(sp["split"])
+	bl.chain = int(sp["chain"])
+	bl.wave = float(sp["wave"])
+	bl.wave_f = float(sp["wave_f"])
+	bl.base_x = bl.x
+	bl.boom = float(sp["boomerang"])
+	var extra := float(sp["crit"])
+	if extra > 0.0 and not bl.crit and rng.randf() < extra:
+		bl.crit = true
+		bl.dmg *= 2.0
+	if bool(sp["lob"]):
+		# the shell peaks at the height of the lowest Gloob near the rover's column, then bursts
+		bl.lob = true
+		var best := -1e9
+		for b in blobs:
+			if b.alive and not b.phased and absf(b.x - rx) < 320.0 and b.y < MUZZLE_Y - 120.0 and b.y > best:
+				best = b.y
+		var ty := best if best > -1e8 else 700.0
+		bl.vx *= 0.25
+		bl.vy = -sqrt(2.0 * LOB_G * maxf(MUZZLE_Y - ty, 220.0))
+
+## Rail Gun: an instant line straight up that hits every Gloob in the column.
+func _rail() -> void:
+	var d := current_dmg() * float(wspec["dmg"]) * float(current_streams())
+	var w := float(wspec["r"])
+	var targets: Array[Blob] = []
+	for b in blobs:
+		if _zappable(b) and absf(b.x - rx) < b.r + w and b.y < MUZZLE_Y:
+			targets.append(b)
+	for b in targets:
+		var crit := crit_chance > 0.0 and rng.randf() < crit_chance
+		hits += 1
+		_damage(b, d * (2.0 if crit else 1.0), crit, rx, b.y + b.r * 0.5)
+	_ev(["rail", rx, targets.size()])
+
+## Meteor Gun: each shot falls from the sky onto the Gloob closest to the rover's column.
+func _sky_strike() -> void:
+	var d := current_dmg() * float(wspec["dmg"]) * float(current_streams())
+	var tgt: Blob = null
+	var best := 1e12
+	for b in blobs:
+		if _zappable(b) and not b.chute:
+			var score := absf(b.x - rx) + (MUZZLE_Y - b.y) * 0.25
+			if score < best:
+				best = score
+				tgt = b
+	var x := clampf(tgt.x if tgt else rx + rng.randf_range(-140.0, 140.0), 40.0, W - 40.0)
+	var bl := _bullet(x, -100.0, 0.0, float(wspec["speed"]), d, SPEC_KIND)
+	_dress(bl, wspec)
+	bl.sky = true
+	bl.py = bl.y - 30.0
+	_ev(["sky", x])
+
+## Continuous beams (Prism Beam, Sun Lance, Rainbow Ray): every Gloob a beam crosses burns.
+func beam_dir(deg: float) -> Vector2:
+	var a := deg_to_rad(deg)
+	return Vector2(sin(a), -cos(a))
+
+func _beam_tick(dt: float) -> void:
+	var angles: Array = wspec["beam"]
+	var w := float(wspec["beam_w"])
+	var per := dps() * float(wspec["dmg"]) * dt / float(angles.size())
+	var hit: Array = []
+	for a in angles:
+		var dir := beam_dir(float(a))
+		for b in blobs:
+			if not _zappable(b):
+				continue
+			var relx := b.x - rx
+			var rely := b.y - MUZZLE_Y
+			if relx * dir.x + rely * dir.y < 0.0:
+				continue
+			if absf(relx * dir.y - rely * dir.x) < b.r + w:
+				hit.append(b)
+	for b in hit:
+		_damage(b, per, false, b.x, b.y + b.r * 0.5)
+
+## Moves a data-driven projectile; returns true when it is used up (range, lob burst, boomerang caught).
+func _spec_move(bl: Bullet, dt: float) -> bool:
+	bl.age += dt
+	if bl.homing > 0.0:
+		var tgt: Blob = null
+		var best := 1e12
+		for b in blobs:
+			if b.alive and not b.phased and b.y < bl.y + 40.0:
+				var d2 := (b.x - bl.x) * (b.x - bl.x) + (b.y - bl.y) * (b.y - bl.y)
+				if d2 < best:
+					best = d2
+					tgt = b
+		if tgt:
+			var spd := Vector2(bl.vx, bl.vy).length()
+			var want := Vector2(tgt.x - bl.x, tgt.y - bl.y).normalized() * spd
+			var v := Vector2(bl.vx, bl.vy).lerp(want, clampf(dt * bl.homing, 0.0, 1.0)).normalized() * spd
+			bl.vx = v.x
+			bl.vy = v.y
+	if bl.lob:
+		bl.vy += LOB_G * dt
+		if bl.vy >= 0.0:
+			_explode(bl, bl.x, bl.y, 1.0)
+			return true
+	if bl.boom > 0.0 and not bl.returning and bl.age >= bl.boom:
+		bl.returning = true
+		bl.last_hit_id = -1
+	if bl.returning:
+		var to := Vector2(rx - bl.x, MUZZLE_Y - bl.y)
+		if to.length() < 80.0:
+			return true
+		var v2 := to.normalized() * 2400.0
+		bl.vx = lerpf(bl.vx, v2.x, clampf(dt * 7.0, 0.0, 1.0))
+		bl.vy = lerpf(bl.vy, v2.y, clampf(dt * 7.0, 0.0, 1.0))
+	if wind != 0.0:
+		bl.vx += wind * dt * 0.6
+	if bl.wave > 0.0:
+		bl.base_x += bl.vx * dt
+		bl.x = bl.base_x + sin(bl.age * bl.wave_f) * bl.wave
+	else:
+		bl.x += bl.vx * dt
+	bl.y += bl.vy * dt
+	if bl.bounces > 0 and (bl.x < 10.0 or bl.x > W - 10.0):
+		bl.vx = -bl.vx
+		bl.x = clampf(bl.x, 10.0, W - 10.0)
+		bl.bounces -= 1
+	if bl.sky and bl.vy > 0.0 and bl.y >= GROUND - 12.0:
+		if bl.splash > 0.0:
+			_explode(bl, bl.x, GROUND - 20.0, bl.splash_frac)
+		return true
+	return bl.life > 0.0 and bl.age >= bl.life
+
+## Area burst of a data-driven projectile at (x, y).
+func _explode(bl: Bullet, x: float, y: float, frac: float) -> void:
+	var rad := maxf(bl.splash, 60.0)
+	var targets: Array[Blob] = []
+	for b in blobs:
+		if b.alive and not b.phased and (b.x - x) * (b.x - x) + (b.y - y) * (b.y - y) < (b.r + rad) * (b.r + rad):
+			targets.append(b)
+	for b in targets:
+		_damage(b, bl.dmg * frac, false, b.x, b.y)
+		_apply_status(bl, b)
+	_ev(["boom", x, y, rad, bl.look])
+
+func _apply_status(bl: Bullet, b: Blob) -> void:
+	if bl.chill and not b.is_boss:
+		if b.chill_t <= 0.0:
+			_ev(["chill", b.id, b.x, b.y])
+		b.chill_t = CHILL_TIME
+	if bl.burn > 0.0:
+		b.burn_dps = maxf(b.burn_dps if b.burn_t > 0.0 else 0.0, bl.dmg * bl.burn / BURN_TIME)
+		b.burn_t = BURN_TIME
+
+## On-hit effects of a data-driven projectile (after its direct damage).
+func _spec_hit(bl: Bullet, b: Blob, x: float, y: float) -> void:
+	_apply_status(bl, b)
+	if bl.splash > 0.0 and not bl.lob:
+		var targets: Array[Blob] = []
+		for o in blobs:
+			if o != b and o.alive and not o.phased and (o.x - x) * (o.x - x) + (o.y - y) * (o.y - y) < (o.r + bl.splash) * (o.r + bl.splash):
+				targets.append(o)
+		for o in targets:
+			_damage(o, bl.dmg * bl.splash_frac, false, o.x, o.y)
+			_apply_status(bl, o)
+		_ev(["boom", x, y, bl.splash, bl.look])
+	if bl.split > 0:
+		for k in bl.split:
+			var a := TAU * float(k) / float(bl.split) + rng.randf_range(-0.3, 0.3)
+			var sh := _bullet(x, y, cos(a) * 1500.0, sin(a) * 1500.0, bl.dmg * 0.32, SPEC_KIND)
+			sh.look = "shard"
+			sh.r = 9.0
+			sh.life = 0.4
+			sh.last_hit_id = b.id
+		_ev(["boom", x, y, 70.0, "shard"])
+	if bl.chain > 0:
+		var pts := [x, y]
+		var chainl: Array[Blob] = []
+		var cur := b
+		for k in bl.chain:
+			var nxt: Blob = null
+			var bd := ZAP_REACH * ZAP_REACH
+			for o in blobs:
+				if not _zappable(o) or o == b or chainl.has(o):
+					continue
+				var d2 := (o.x - cur.x) * (o.x - cur.x) + (o.y - cur.y) * (o.y - cur.y)
+				if d2 < bd:
+					bd = d2
+					nxt = o
+			if nxt == null:
+				break
+			chainl.append(nxt)
+			cur = nxt
+		for o in chainl:
+			pts.append_array([o.x, o.y])
+			_damage(o, bl.dmg * 0.5, false, o.x, o.y)
+		if not chainl.is_empty():
+			_ev(["zap", pts, chainl.size(), "thunder"])
+
 func _laser_tick(dt: float) -> void:
 	# Continuous beam: hits the lowest blob crossing the beam column.
 	var half := 18.0 + 14.0 * float(current_streams() - 1)
@@ -494,6 +852,143 @@ func _laser_tick(dt: float) -> void:
 		var d := current_dmg() * current_rate() * float(current_streams()) * 1.02 * dt
 		_damage(best, d, false, best.x, best.y + best.r * 0.8)
 
+func _zappable(b: Blob) -> bool:
+	if not b.alive or b.phased:
+		return false
+	return not (b.entering and (b.x + b.r < 0.0 or b.x - b.r > W))
+
+## Tesla Coil: hit-scan lightning. Strikes the lowest Gloob above the rover, then arcs to the two nearest
+## other Gloobs for ZAP_CHAIN of the damage. The `zap` event carries the bolt path as flat [x, y, ...].
+func _zap(d: float) -> void:
+	var half := 150.0 + 25.0 * float(current_streams() - 1)
+	var first: Blob = null
+	var best_y := -1e9
+	for b in blobs:
+		if _zappable(b) and absf(b.x - rx) < b.r + half and b.y < MUZZLE_Y and b.y > best_y:
+			first = b
+			best_y = b.y
+	var pts := [rx, MUZZLE_Y]
+	if first == null:
+		# nothing in reach: a short fizzle above the coil
+		pts.append_array([rx + rng.randf_range(-70.0, 70.0), MUZZLE_Y - 240.0])
+		_ev(["zap", pts, 0])
+		return
+	var new_from := _next_id
+	var chain: Array[Blob] = [first]
+	var cur := first
+	for k in ZAP_CHAIN.size():
+		var nxt: Blob = null
+		var bd := ZAP_REACH * ZAP_REACH
+		for b in blobs:
+			if not _zappable(b) or b.id >= new_from or chain.has(b):
+				continue
+			var d2 := (b.x - cur.x) * (b.x - cur.x) + (b.y - cur.y) * (b.y - cur.y)
+			if d2 < bd:
+				bd = d2
+				nxt = b
+		if nxt == null:
+			break
+		chain.append(nxt)
+		cur = nxt
+	# damage after the chain is chosen (hits can split Gloobs and add new ones)
+	for k in chain.size():
+		var b := chain[k]
+		var hx := b.x
+		var hy := b.y + b.r * 0.35
+		pts.append_array([hx, hy])
+		var crit := crit_chance > 0.0 and rng.randf() < crit_chance
+		var mul: float = 1.0 if k == 0 else float(ZAP_CHAIN[k - 1])
+		hits += 1
+		_damage(b, d * mul * (2.0 if crit else 1.0), crit, hx, hy)
+	_ev(["zap", pts, chain.size()])
+
+# ---------------------------------------------------------------- side weapons
+
+## Muzzle of the left (sx = -1) or right (sx = 1) side pod for a rover at `rover_x`. At an arena wall the outer
+## pod cannot go further out, so it rises above the rover body instead of overlapping it.
+static func pod_point(rover_x: float, sx: float) -> Vector2:
+	var x := clampf(rover_x + sx * POD_DX, 40.0, W - 40.0)
+	var squeeze := clampf(1.0 - absf(x - rover_x) / POD_DX, 0.0, 1.0)
+	return Vector2(x, POD_Y - 60.0 - squeeze * 120.0)
+
+func pod_x(sx: float) -> float:
+	return pod_point(rx, sx).x
+
+## The Arc Drone hovers on the side away from the pet.
+func drone_pos() -> Vector2:
+	return Vector2(clampf(rx + (POD_DX if rx > 300.0 else -POD_DX), 40.0, W - 40.0), DRONE_Y)
+
+func side_laser_dir(sx: float) -> Vector2:
+	return Vector2(sx * sin(SIDE_LASER_TILT), -cos(SIDE_LASER_TILT))
+
+func _side_fire(firing: bool, dt: float) -> void:
+	side_laser_on = false
+	if side == "" or not firing or not SIDE_SHARE.has(side):
+		return
+	var share := dps() * float(SIDE_SHARE[side])
+	if side == "side_lasers":
+		side_laser_on = true
+		_side_laser_tick(share * dt)
+		return
+	side_t -= dt
+	if side_t > 0.0:
+		return
+	var period: float = SIDE_PERIOD[side]
+	side_t = maxf(side_t + period, 0.0)
+	var hit := share * period
+	match side:
+		"wing_blasters":
+			for sx in [-1.0, 1.0]:
+				var pp := pod_point(rx, sx)
+				_bullet(pp.x, pp.y, 0.0, -2600.0, hit * 0.5, 8)
+			_ev(["side_shot", side, 0.0])
+		"seeker_missiles":
+			side_flip = not side_flip
+			var sx := 1.0 if side_flip else -1.0
+			var sp := pod_point(rx, sx)
+			_bullet(sp.x, sp.y, sx * 260.0, -1100.0, hit, 7)
+			_ev(["side_shot", side, sx])
+		"arc_drone":
+			_drone_zap(hit)
+
+func _drone_zap(d: float) -> void:
+	var p := drone_pos()
+	var best: Blob = null
+	var bd := 1100.0 * 1100.0
+	for b in blobs:
+		if not _zappable(b):
+			continue
+		var d2 := (b.x - p.x) * (b.x - p.x) + (b.y - p.y) * (b.y - p.y)
+		if d2 < bd:
+			bd = d2
+			best = b
+	if best == null:
+		return
+	var hx := best.x
+	var hy := best.y + best.r * 0.3
+	var crit := crit_chance > 0.0 and rng.randf() < crit_chance
+	hits += 1
+	_damage(best, d * (2.0 if crit else 1.0), crit, hx, hy)
+	_ev(["zap", [p.x, p.y, hx, hy], 1, "drone"])
+
+## Side Lasers: two beams tilted outward from the pods; every Gloob a beam crosses burns.
+func _side_laser_tick(d: float) -> void:
+	for k in 2:
+		var sx := -1.0 if k == 0 else 1.0
+		var o := pod_point(rx, sx)
+		var ox := o.x
+		var oy := o.y
+		var dir := side_laser_dir(sx)
+		for b in blobs:
+			if not _zappable(b):
+				continue
+			var relx := b.x - ox
+			var rely := b.y - oy
+			if relx * dir.x + rely * dir.y < 0.0:
+				continue
+			if absf(relx * dir.y - rely * dir.x) < b.r + 16.0:
+				_damage(b, d * 0.5, false, b.x, b.y + b.r * 0.5)
+
 # ---------------------------------------------------------------- bullets
 
 func _update_bullets(dt: float) -> void:
@@ -507,19 +1002,23 @@ func _update_bullets(dt: float) -> void:
 		var bl := bullets[i]
 		bl.px = bl.x
 		bl.py = bl.y
-		if bl.kind == 2:
-			_home(bl, dt)
-		if magno and bl.kind == 0 and absf(bl.x - magno.x) < 240.0 and bl.y > magno.y:
-			bl.vx += signf(magno.x - bl.x) * 2200.0 * dt
-		if wind != 0.0:
-			bl.vx += wind * dt * 0.6
-		bl.x += bl.vx * dt
-		bl.y += bl.vy * dt
-		if bl.kind == 1 and bl.bounces > 0 and (bl.x < 10.0 or bl.x > W - 10.0):
-			bl.vx = -bl.vx
-			bl.x = clampf(bl.x, 10.0, W - 10.0)
-			bl.bounces -= 1
-		var dead := bl.y < -120.0 or bl.y > GROUND + 40.0 or bl.x < -60.0 or bl.x > W + 60.0
+		var used := false
+		if bl.kind == SPEC_KIND:
+			used = _spec_move(bl, dt)
+		else:
+			if bl.kind == 2 or bl.kind == 7:
+				_home(bl, dt)
+			if magno and bl.kind == 0 and absf(bl.x - magno.x) < 240.0 and bl.y > magno.y:
+				bl.vx += signf(magno.x - bl.x) * 2200.0 * dt
+			if wind != 0.0:
+				bl.vx += wind * dt * 0.6
+			bl.x += bl.vx * dt
+			bl.y += bl.vy * dt
+			if bl.kind == 1 and bl.bounces > 0 and (bl.x < 10.0 or bl.x > W - 10.0):
+				bl.vx = -bl.vx
+				bl.x = clampf(bl.x, 10.0, W - 10.0)
+				bl.bounces -= 1
+		var dead := used or bl.y < -160.0 or bl.y > GROUND + 40.0 or bl.x < -60.0 or bl.x > W + 60.0
 		if not dead:
 			dead = _bullet_hits(bl)
 		if not dead:
@@ -551,10 +1050,11 @@ func _bullet_hits(bl: Bullet) -> bool:
 	var sx := bl.x - bl.px
 	var sy := bl.y - bl.py
 	var seg2 := sx * sx + sy * sy
+	var br := PLASMA_R if bl.kind == 5 else (bl.r if bl.kind == SPEC_KIND else BULLET_R)
 	for b in blobs:
 		if not b.alive or b.phased or b.id == bl.last_hit_id:
 			continue
-		var rr := b.r + BULLET_R
+		var rr := b.r + br
 		if absf(b.x - bl.x) > rr + absf(sx) or absf(b.y - bl.y) > rr + absf(sy):
 			if not (b.chute and absf(b.x - bl.x) < 60.0 and absf(b.y - b.r - 80.0 - bl.y) < 70.0):
 				continue
@@ -581,9 +1081,15 @@ func _bullet_hits(bl: Bullet) -> bool:
 				_ev(["reflect", b.id, cx, cy2])
 				return true
 			hits += 1
+			if bl.kind == 6 and not b.is_boss:
+				if b.chill_t <= 0.0:
+					_ev(["chill", b.id, cx, cy2])
+				b.chill_t = CHILL_TIME
 			_damage(b, bl.dmg, bl.crit, cx, cy2)
-			if bl.kind == 2:
+			if bl.kind == 2 or bl.kind == 7:
 				_splash(b, cx, cy2, bl.dmg * 0.5)
+			if bl.kind == SPEC_KIND:
+				_spec_hit(bl, b, cx, cy2)
 			if bl.pierce > 0:
 				bl.pierce -= 1
 				bl.last_hit_id = b.id
@@ -611,7 +1117,8 @@ func _bullet_hazards(bl: Bullet) -> bool:
 	for h in hazards:
 		if not h.alive or h.hp <= 0.0 or h.tel > 0.0:
 			continue
-		if (h.x - bl.x) * (h.x - bl.x) + (h.y - bl.y) * (h.y - bl.y) < (h.r + BULLET_R) * (h.r + BULLET_R):
+		var hr := h.r + (PLASMA_R if bl.kind == 5 else (bl.r if bl.kind == SPEC_KIND else BULLET_R))
+		if (h.x - bl.x) * (h.x - bl.x) + (h.y - bl.y) * (h.y - bl.y) < hr * hr:
 			h.hp -= bl.dmg
 			if h.hp <= 0.0:
 				h.alive = false
@@ -621,7 +1128,7 @@ func _bullet_hazards(bl: Bullet) -> bool:
 
 # ---------------------------------------------------------------- damage / split / pop
 
-func _damage(b: Blob, d: float, crit: bool, x: float, y: float) -> void:
+func _damage(b: Blob, d: float, crit: bool, x: float, y: float, quiet := false) -> void:
 	if not b.alive:
 		return
 	if b.is_boss and boss_shield:
@@ -641,7 +1148,7 @@ func _damage(b: Blob, d: float, crit: bool, x: float, y: float) -> void:
 	if not b.is_minion:
 		dealt += real
 	_add_super(real)
-	if applied > 0.0:
+	if applied > 0.0 and not quiet:
 		_ev(["hit", b.id, x, y, d, crit])
 	if b.link and b.link.alive and applied > 0.0:
 		var other := b.link
@@ -768,6 +1275,15 @@ func _update_blobs(dt: float) -> void:
 		i += 1
 		if b.is_boss:
 			continue
+		var bdt := fdt
+		if b.chill_t > 0.0:
+			b.chill_t -= dt
+			bdt *= CHILL_SPEED
+		if b.burn_t > 0.0:
+			b.burn_t -= dt
+			_damage(b, b.burn_dps * dt, false, b.x, b.y, true)
+			if not b.alive:
+				continue
 		# type behaviours
 		match b.type:
 			"mendy":
@@ -801,24 +1317,24 @@ func _update_blobs(dt: float) -> void:
 				_ev(["stack_release", b.id])
 			continue
 		if b.comet:
-			b.x += b.vx * fdt
-			b.y += b.vy * fdt
-			if b.y + b.r >= GROUND:
+			b.x += b.vx * bdt
+			b.y += b.vy * bdt
+			if b.y + b.r >= GROUND or b.y < -900.0 or b.x < -400.0 or b.x > W + 400.0:
 				b.alive = false
 				_ev(["comet_land", b.id, b.x])
 			continue
 		if b.chute:
-			b.y += b.vy * fdt
-			b.x += sin(time * 1.3 + b.id) * 30.0 * fdt
+			b.y += b.vy * bdt
+			b.x += sin(time * 1.3 + b.id) * 30.0 * bdt
 			if b.y > 760.0:
 				b.chute = false
 				_ev(["chute_off", b.id])
 			continue
-		b.vy += g * fdt
-		b.x += b.vx * fdt
-		b.y += b.vy * fdt
+		b.vy += g * bdt
+		b.x += b.vx * bdt
+		b.y += b.vy * bdt
 		if wind != 0.0:
-			b.x += wind * 0.12 * fdt
+			b.x += wind * 0.12 * bdt
 		if b.y + b.r >= GROUND:
 			b.y = GROUND - b.r
 			b.vy = -sqrt(2.0 * g * APEX[b.size] * b.apex_mul * (1.15 if gravity_mul < 0.9 else 1.0))
@@ -830,9 +1346,9 @@ func _update_blobs(dt: float) -> void:
 				b.entering = false
 		elif wrap:
 			if b.x < -b.r:
-				b.x = W + b.r
+				_warp(b, W + b.r)
 			elif b.x > W + b.r:
-				b.x = -b.r
+				_warp(b, -b.r)
 		else:
 			if b.x - b.r < 0.0:
 				b.x = b.r
@@ -840,16 +1356,43 @@ func _update_blobs(dt: float) -> void:
 			elif b.x + b.r > W:
 				b.x = W - b.r
 				b.vx = -absf(b.vx)
+		_portal_edges(b, dt)
 		if b.link and b.link.alive:
 			var o := b.link
 			var dx := o.x - b.x
 			var dist := absf(dx)
 			if dist > 300.0:
-				b.vx += signf(dx) * 400.0 * fdt
+				b.vx += signf(dx) * 400.0 * bdt
 	# tower stacks slide down
 	for sid in stacks:
 		var st: Dictionary = stacks[sid]
 		st["y"] = float(st["y"]) + float(st["speed"]) * fdt * speed_mul
+
+## Portal edges: a ball that ends up fully past one side comes back in through the other side, still moving the
+## same way ("out on the left, in on the right"). Inside the arena the walls bounce as always, so this only
+## catches balls that would otherwise be lost (e.g. a ball rolling in from the side that the rover knocked
+## back out, or one pulled out by a twin link).
+func _portal_edges(b: Blob, dt: float) -> void:
+	if b.x + b.r >= 0.0 and b.x - b.r <= W:
+		b.out_t = 0.0
+		return
+	b.out_t += dt
+	if b.x < -b.r and b.vx < 0.0:
+		_warp(b, W + b.r)
+	elif b.x > W + b.r and b.vx > 0.0:
+		_warp(b, -b.r)
+	elif b.out_t > OUT_LIMIT:
+		# stuck outside without heading in: bring it back through the opposite edge
+		var from_left := b.x < 0.0
+		_warp(b, W + b.r if from_left else -b.r)
+		b.vx = VX[b.size] * speed_mul * b.vx_mul * (-1.0 if from_left else 1.0)
+
+func _warp(b: Blob, nx: float) -> void:
+	var ox := b.x
+	b.x = nx
+	b.out_t = 0.0
+	b.entering = true
+	_ev(["warp", b.id, ox, nx, b.y])
 
 # ---------------------------------------------------------------- boss
 
@@ -901,6 +1444,11 @@ func _update_boss(dt: float) -> void:
 	for bb in bosses:
 		if not bb.alive:
 			continue
+		if bb.burn_t > 0.0:
+			bb.burn_t -= dt
+			_damage(bb, bb.burn_dps * dt, false, bb.x, bb.y, true)
+			if not bb.alive:
+				continue
 		any = true
 		_boss_move(bb, fdt)
 	if not any:
@@ -1197,9 +1745,18 @@ func _rover_collisions() -> void:
 		var rr := b.r + ROVER_R
 		if dx * dx + dy * dy < rr * rr:
 			_hurt(b.x)
-			if not b.is_boss:
+			if b.comet:
+				# comets have no gravity: a bounce would send them up and off the screen for good,
+				# so they burst on the rover like they do on the ground
+				b.alive = false
+				_ev(["comet_land", b.id, b.x])
+			elif not b.is_boss:
 				b.vy = -sqrt(2.0 * G * APEX[b.size])
-				b.vx = absf(b.vx) * (1.0 if dx >= 0.0 else -1.0)
+				var away := 1.0 if dx >= 0.0 else -1.0
+				if b.entering:
+					# still rolling in from the side: never knock it back out of the arena
+					away = 1.0 if b.x < W * 0.5 else -1.0
+				b.vx = absf(b.vx) * away
 			return
 	for h in hazards:
 		if not h.alive or h.tel > 0.0:
@@ -1248,6 +1805,8 @@ func _coin(x: float, y: float, value: int) -> void:
 	var p := Pickup.new()
 	p.x = x
 	p.y = y
+	p.px = p.x
+	p.py = p.y
 	p.vx = rng.randf_range(-160.0, 160.0)
 	p.vy = rng.randf_range(-700.0, -450.0)
 	p.kind = "coin"
@@ -1264,6 +1823,8 @@ func _gem(x: float, y: float) -> void:
 	var p := Pickup.new()
 	p.x = x
 	p.y = y
+	p.px = p.x
+	p.py = p.y
 	p.vy = -600.0
 	p.kind = "gem"
 	pickups.append(p)
@@ -1272,6 +1833,8 @@ func _drop_powerup(x: float, y: float) -> void:
 	var p := Pickup.new()
 	p.x = clampf(x, 60.0, W - 60.0)
 	p.y = y
+	p.px = p.x
+	p.py = p.y
 	p.vy = -200.0
 	p.kind = str(drops[rng.randi() % drops.size()])
 	pickups.append(p)
@@ -1282,6 +1845,8 @@ func _update_pickups() -> void:
 	var i := 0
 	while i < pickups.size():
 		var p := pickups[i]
+		p.px = p.x
+		p.py = p.y
 		p.t += dt
 		var is_pu := p.kind != "coin" and p.kind != "gem"
 		var dx := rx - p.x

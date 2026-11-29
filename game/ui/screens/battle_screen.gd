@@ -37,6 +37,8 @@ var _started_at := 0.0
 var _native := false
 var _state_t := 0.0
 var _touched := false
+## The next touch landed on the native power button: it steers, but never counts towards a double-tap dash.
+var _skip_dash_tap := false
 
 func setup(params: Dictionary) -> void:
 	_native = Game.embedded()
@@ -56,7 +58,14 @@ func setup(params: Dictionary) -> void:
 		_:
 			lvl = LevelForge.build(level_no)
 			Progress.apply_starter_help(lvl)
-	loadout = Player.loadout()
+	loadout = Player.loadout(Game.trial)
+	# QA: try any cannon without owning it (desktop / debug launch args: --cannon tesla_coil)
+	if Game.args.has("cannon") and OS.is_debug_build():
+		loadout["weapon"] = Game.arg("cannon")
+	if Game.args.has("side") and OS.is_debug_build():
+		loadout["side"] = Game.arg("side")
+	if Game.args.has("rover") and OS.is_debug_build():
+		loadout["rover"] = Game.arg("rover")
 	_build()
 	_start_view()
 
@@ -89,6 +98,11 @@ func _start_view() -> void:
 		"bossrush":
 			title = "BOSS RUSH"
 	_intro_banner(title, Difficulty.PLANETS[int(lvl.get("planet", 0))] if mode == "level" else "")
+	if not Game.trial.is_empty():
+		var tname := _gear_name(str(Game.trial.values()[0]))
+		get_tree().create_timer(1.9).timeout.connect(func():
+			if view and not _result_shown:
+				_show_banner("TRYING: " + tname.to_upper(), Color("#7CC8FF")))
 
 func _build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -138,8 +152,8 @@ func _build() -> void:
 	_top.add_child(_boss_bar)
 	# super button
 	_super_btn = SuperButton.new()
-	_super_btn.size = Vector2(170, 170)
-	_super_btn.position = Vector2(vs.x - 200, vs.y - 470 - Game.safe_bottom())
+	_super_btn.size = Vector2(124, 124)
+	_super_btn.position = Vector2(vs.x - 124 - 64, vs.y - 124 - 64 - Game.safe_bottom())
 	_super_btn.pressed.connect(func(): if view: view.input["super"] = true)
 	_super_btn.visible = mode != "level" or level_no >= 8
 	add_child(_super_btn)
@@ -156,6 +170,14 @@ func _build() -> void:
 	_hold_hint.pivot_offset = _hold_hint.size * 0.5
 	add_child(_hold_hint)
 	UIKit.pulse(_hold_hint, 0.06, 1.0)
+
+## Display name of a cannon, vehicle or side weapon id.
+func _gear_name(id: String) -> String:
+	for list in [Catalog.CANNONS, Catalog.ROVERS, Catalog.SIDES]:
+		for it in list:
+			if it["id"] == id:
+				return str(it["name"])
+	return id
 
 func _intro_banner(title: String, sub: String) -> void:
 	if _native:
@@ -229,6 +251,9 @@ func _send_state() -> void:
 func _process(delta: float) -> void:
 	if view == null or view.sim == null:
 		return
+	# QA (debug builds): --super-refill keeps the Super charged so the power button can be tested repeatedly
+	if Game.args.has("super-refill") and OS.is_debug_build() and view.sim.super_t <= 0.0 and view.sim.super_charge < 1.0:
+		view.sim.super_charge = 1.0
 	if _native:
 		_state_t -= delta
 		if _state_t <= 0.0:
@@ -259,16 +284,24 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
 		var idx: int = event.index if event is InputEventScreenTouch else 0
 		if event.pressed:
+			# the Super button never swallows a touch: it fires and the same finger keeps steering
+			if _super_btn and _super_btn.visible and event.position.distance_to(_super_btn.global_position + _super_btn.size * 0.5) < _super_btn.size.x * 0.75:
+				_skip_dash_tap = true
+				_super_btn.try_press(event.position)
 			if _touch_id == -1:
 				_touch_id = idx
 				_drag_from = event.position.x
 				_rover_from = view.sim.rx
 				view.set_finger(true)
 				var now := Time.get_ticks_msec() / 1000.0
-				if now - _last_tap < 0.28 and absf(event.position.x - _last_tap_x) < 260.0 and Progress.dash_unlocked():
-					view.input["dash"] = -1 if event.position.x < view.rover.position.x else 1
-				_last_tap = now
-				_last_tap_x = event.position.x
+				if _skip_dash_tap:
+					_skip_dash_tap = false
+					_last_tap = -1.0
+				else:
+					if now - _last_tap < 0.28 and absf(event.position.x - _last_tap_x) < 260.0 and Progress.dash_unlocked():
+						view.input["dash"] = -1 if event.position.x < view.rover.position.x else 1
+					_last_tap = now
+					_last_tap_x = event.position.x
 				if _tutorial and _tutorial.kind == "move":
 					_tutorial.dismiss_soon()
 				if _native and not _touched:
@@ -468,6 +501,8 @@ func on_command(name: String, p: Dictionary) -> void:
 		"super":
 			if view and not _paused:
 				view.input["super"] = true
+		"button_touch":
+			_skip_dash_tap = true
 		"settings":
 			for k in p:
 				Save.set_setting(k, p[k])

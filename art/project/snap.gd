@@ -1,6 +1,6 @@
 ## Blobfall photo session (run non-headless, it needs a GPU window; see art/README.md):
 ##   Godot --path art/project --resolution 256x256 --disable-vsync --script res://snap.gd -- <out_dir> [job[:filter]]...
-## Jobs: rovers cannons zippy pets avatars pickups gear boss icons brand backdrops (default: all), test (material check).
+## Jobs: rovers cannons sides zippy pets avatars pickups gear boss icons brand backdrops (default: all), test (material check).
 extends SceneTree
 
 const Lens = preload("res://lens.gd")
@@ -8,6 +8,7 @@ const K = preload("res://kit.gd")
 const T = preload("res://test.gd")
 const R = preload("res://rovers.gd")
 const C = preload("res://cannons.gd")
+const SD = preload("res://sides.gd")
 const CH = preload("res://chars.gd")
 const IT = preload("res://items.gd")
 const IC = preload("res://icons.gd")
@@ -35,6 +36,8 @@ func _go() -> void:
 				await R.run(lens, filt)
 			"cannons":
 				await C.run(lens, filt)
+			"sides":
+				await SD.run(lens, filt)
 			"zippy":
 				await CH.run_zippy(lens, filt)
 			"pets":

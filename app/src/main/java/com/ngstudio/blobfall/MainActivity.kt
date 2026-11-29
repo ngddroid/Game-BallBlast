@@ -2,6 +2,7 @@ package com.ngstudio.blobfall
 
 import android.app.Activity
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.addCallback
@@ -58,6 +59,7 @@ class MainActivity : FragmentActivity(), GodotHost {
             haptics.level = it.vibration
         }
         enterImmersiveMode()
+        com.ngstudio.blobfall.platform.FrameRate.attach(this)
 
         val container = FrameLayout(this).apply {
             id = CONTAINER_ID
@@ -119,6 +121,12 @@ class MainActivity : FragmentActivity(), GodotHost {
         }
     }
 
+    /** The Super button reacts on touch-down without taking the touch (see [com.ngstudio.blobfall.ui.battle.SuperTouch]). */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        com.ngstudio.blobfall.ui.battle.SuperTouch.onTouch(ev)
+        return super.dispatchTouchEvent(ev)
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) enterImmersiveMode()
@@ -150,6 +158,8 @@ class MainActivity : FragmentActivity(), GodotHost {
     override fun onResume() {
         super.onResume()
         if (::audio.isInitialized) audio.onResume()
+        // evenly paced frames: the display runs at the game's chosen rate (60 or 90 Hz)
+        if (::game.isInitialized) com.ngstudio.blobfall.platform.FrameRate.request(game.settings().fps)
         // a new UTC day may have started while the app was away (daily missions, deals, gifts)
         if (::game.isInitialized && !game.battleRunning) game.ensureToday()
     }

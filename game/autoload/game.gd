@@ -21,6 +21,8 @@ var dialogs: Array[Control] = []
 var args: Dictionary = {}
 var _busy := false
 var _last_back_ms := -1000
+## Gear tried for the current battle (Garage TRY): {"cannon"|"rover"|"side": id}. Set by each "start".
+var trial: Dictionary = {}
 
 var _fps_t := 0.0
 
@@ -39,6 +41,7 @@ func _on_command(name: String, p: Dictionary) -> void:
 		"start":
 			if bool(p.get("autoplay", false)):
 				args["autoplay"] = "1"
+			trial = p.get("trial", {}) if typeof(p.get("trial", {})) == TYPE_DICTIONARY else {}
 			Save.reload()
 			Save.writer = true
 			Engine.max_fps = int(Save.setting("fps", 60))
