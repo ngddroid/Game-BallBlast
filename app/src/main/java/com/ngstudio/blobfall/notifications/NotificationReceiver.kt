@@ -20,18 +20,22 @@ class NotificationReceiver : BroadcastReceiver() {
         val channelId = intent.getStringExtra(LocalNotificationManager.EXTRA_CHANNEL_ID)
             ?: NotificationChannels.CHANNEL_GENERAL
         val routeTab = intent.getStringExtra(LocalNotificationManager.EXTRA_ROUTE_TAB)
+        val repeatWeekly = intent.getBooleanExtra(LocalNotificationManager.EXTRA_REPEAT_WEEKLY, false)
+
+        val payload = NotificationPayload(
+            id = id,
+            title = title,
+            body = body,
+            channelId = channelId,
+            routeTab = routeTab,
+            repeatWeekly = repeatWeekly,
+        )
 
         NotificationPreferences.removeScheduled(context, id)
-        LocalNotificationManager.show(
-            context,
-            NotificationPayload(
-                id = id,
-                title = title,
-                body = body,
-                channelId = channelId,
-                routeTab = routeTab,
-            ),
-        )
+        LocalNotificationManager.show(context, payload)
+        if (repeatWeekly) {
+            LocalNotificationManager.rescheduleNextWeek(context, payload)
+        }
     }
 
     companion object {

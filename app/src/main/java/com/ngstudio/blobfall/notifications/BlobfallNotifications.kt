@@ -4,7 +4,9 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
+import com.ngstudio.blobfall.BuildConfig
 import com.ngstudio.blobfall.firebase.FirebaseCrashlyticsReporter
 
 /**
@@ -12,6 +14,7 @@ import com.ngstudio.blobfall.firebase.FirebaseCrashlyticsReporter
  */
 object BlobfallNotifications {
 
+    private const val TAG = "BlobfallFCM"
     const val TOPIC_ALL_PLAYERS = "all_players"
 
     @Volatile
@@ -30,6 +33,7 @@ object BlobfallNotifications {
         }
         if (enabled) {
             fetchFcmToken(appContext)
+            LocalNotificationManager.scheduleWeeklyReminders(appContext)
         }
     }
 
@@ -58,6 +62,7 @@ object BlobfallNotifications {
             if (enabled) {
                 subscribeTopic(TOPIC_ALL_PLAYERS)
                 fetchFcmToken(appContext)
+                LocalNotificationManager.scheduleWeeklyReminders(appContext)
             } else {
                 unsubscribeTopic(TOPIC_ALL_PLAYERS)
                 LocalNotificationManager.cancelAll(appContext)
@@ -75,8 +80,14 @@ object BlobfallNotifications {
                 if (task.isSuccessful) {
                     val token = task.result
                     NotificationPreferences.setFcmToken(appContext, token)
+                    if (BuildConfig.DEBUG) {
+                        Log.d(TAG, "FCM token: $token")
+                    }
                     onResult?.invoke(token)
                 } else {
+                    if (BuildConfig.DEBUG) {
+                        Log.w(TAG, "Failed to fetch FCM token", task.exception)
+                    }
                     FirebaseCrashlyticsReporter.log("fcm_token_fetch_failed")
                     onResult?.invoke(null)
                 }
@@ -102,6 +113,9 @@ object BlobfallNotifications {
     }
 
     internal fun onTokenRefreshed(token: String) {
+        if (BuildConfig.DEBUG) {
+            Log.d(TAG, "FCM token refreshed: $token")
+        }
         tokenListener?.invoke(token)
     }
 

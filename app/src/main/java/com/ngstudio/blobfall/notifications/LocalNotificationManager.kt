@@ -5,11 +5,16 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.ngstudio.blobfall.MainActivity
 import com.ngstudio.blobfall.R
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
  * Displays immediate notifications and schedules future local notifications via [AlarmManager].
@@ -28,6 +33,7 @@ object LocalNotificationManager {
     const val EXTRA_BODY = "blobfall_notification_body"
     const val EXTRA_CHANNEL_ID = "blobfall_notification_channel_id"
     const val EXTRA_ROUTE_TAB = "blobfall_notification_route_tab"
+    const val EXTRA_REPEAT_WEEKLY = "blobfall_notification_repeat_weekly"
 
     const val ID_DAILY_REWARD = 1001
     const val ID_CHEST_READY = 1002
@@ -60,16 +66,32 @@ object LocalNotificationManager {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        val notification = NotificationCompat.Builder(appContext, channelId)
+        val bigPicture = payload.imageUrl
+            ?.takeIf { it.isNotBlank() && Looper.myLooper() != Looper.getMainLooper() }
+            ?.let(::downloadBitmap)
+
+        val builder = NotificationCompat.Builder(appContext, channelId)
             .setSmallIcon(R.drawable.ic_stat_notification)
             .setColor(ContextCompat.getColor(appContext, R.color.notification_accent))
             .setContentTitle(payload.title)
             .setContentText(payload.body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(payload.body))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .setContentIntent(contentIntent)
-            .build()
+
+        if (bigPicture != null) {
+            builder
+                .setLargeIcon(bigPicture)
+                .setStyle(
+                    NotificationCompat.BigPictureStyle()
+                        .bigPicture(bigPicture)
+                        .bigLargeIcon(null as Bitmap?),
+                )
+        } else {
+            builder.setStyle(NotificationCompat.BigTextStyle().bigText(payload.body))
+        }
+
+        val notification = builder.build()
 
         return runCatching {
             NotificationManagerCompat.from(appContext).notify(payload.id, notification)
@@ -159,6 +181,42 @@ object LocalNotificationManager {
         }
     }
 
+    /** Schedules all 14 weekly local notifications (7 at 10:00 AM and 7 at 7:00 PM). */
+    fun scheduleWeeklyReminders(context: Context) {
+        val appContext = context.applicationContext
+        if (!NotificationPreferences.isEnabled(appContext)) return
+        val now = System.currentTimeMillis()
+        WeeklyNotifications.slots.forEach { slot ->
+            val triggerAt = WeeklyNotifications.nextTriggerMillis(
+                dayOfWeek = slot.dayOfWeek,
+                hourOfDay = slot.hourOfDay,
+                minute = slot.minute,
+                nowMillis = now,
+            )
+            schedule(appContext, slot.toPayload(), triggerAt)
+        }
+    }
+
+    /** Cancels all 14 weekly local notifications. */
+    fun cancelWeeklyReminders(context: Context) {
+        WeeklyNotifications.slots.forEach { slot -> cancel(context, slot.id) }
+    }
+
+    /** Reschedules a weekly notification slot for its next occurrence (+7 days). */
+    internal fun rescheduleNextWeek(context: Context, payload: NotificationPayload) {
+        val slot = WeeklyNotifications.slots.firstOrNull { it.id == payload.id }
+        val nextTrigger = if (slot != null) {
+            WeeklyNotifications.nextTriggerMillis(
+                dayOfWeek = slot.dayOfWeek,
+                hourOfDay = slot.hourOfDay,
+                minute = slot.minute,
+            )
+        } else {
+            System.currentTimeMillis() + 7L * 24L * 60L * 60L * 1000L
+        }
+        schedule(context, payload.copy(repeatWeekly = true), nextTrigger)
+    }
+
     /** Schedules a reminder when a timed chest is ready to open. */
     fun scheduleChestReadyReminder(context: Context, readyAtEpochSeconds: Long) {
         val triggerAtMillis = readyAtEpochSeconds * 1000L
@@ -222,8 +280,28 @@ object LocalNotificationManager {
             putExtra(EXTRA_TITLE, payload.title)
             putExtra(EXTRA_BODY, payload.body)
             putExtra(EXTRA_CHANNEL_ID, payload.channelId)
+            putExtra(EXTRA_REPEAT_WEEKLY, payload.repeatWeekly)
             payload.routeTab?.let { putExtra(EXTRA_ROUTE_TAB, it) }
         }
         return PendingIntent.getBroadcast(appContext, payload.id, intent, flags)
     }
+
+    private fun downloadBitmap(imageUrl: String): Bitmap? = runCatching {
+        val connection = (URL(imageUrl).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 5_000
+            readTimeout = 5_000
+            instanceFollowRedirects = true
+            doInput = true
+        }
+        try {
+            connection.connect()
+            if (connection.responseCode in 200..299) {
+                connection.inputStream.use { BitmapFactory.decodeStream(it) }
+            } else {
+                null
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }.getOrNull()
 }

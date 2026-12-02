@@ -10,10 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -24,11 +21,6 @@ import com.ngstudio.blobfall.bridge.BattleLink
 import com.ngstudio.blobfall.data.ActionResult
 import com.ngstudio.blobfall.data.Texts
 import com.ngstudio.blobfall.legal.LegalActivity
-import com.ngstudio.blobfall.notifications.BlobfallNotifications
-import com.ngstudio.blobfall.notifications.LocalNotificationManager
-import com.ngstudio.blobfall.notifications.NotificationChannels
-import com.ngstudio.blobfall.notifications.NotificationPayload
-import com.ngstudio.blobfall.notifications.NotificationPermissionHelper
 import com.ngstudio.blobfall.ui.kit.Fmt
 import com.ngstudio.blobfall.ui.kit.PIcon
 import com.ngstudio.blobfall.ui.kit.PaperButton
@@ -253,76 +245,38 @@ fun Menus(app: AppModel, version: Long) {
                 }
             }
         }
-        Route.Settings -> {
-            var notifEnabled by remember { mutableStateOf(BlobfallNotifications.isEnabled(ctx)) }
-            SettingsScreen(
-                s = a,
-                version = BuildConfig.VERSION_NAME,
-                debug = BuildConfig.DEBUG,
-                notificationsEnabled = notifEnabled,
-                onToggleNotifications = { enabled ->
-                    if (enabled) {
-                        BlobfallNotifications.setEnabled(ctx, true)
-                        if (NotificationPermissionHelper.canPostNotifications(ctx)) {
-                            notifEnabled = true
-                        } else {
-                            ctx.requestNotificationPermission { granted ->
-                                notifEnabled = granted && NotificationPermissionHelper.canPostNotifications(ctx)
-                                if (!granted) {
-                                    NotificationPermissionHelper.openAppNotificationSettings(ctx)
-                                }
-                            }
+        Route.Settings -> SettingsScreen(
+            s = a,
+            version = BuildConfig.VERSION_NAME,
+            debug = BuildConfig.DEBUG,
+            onBack = { app.route = Route.Home() },
+            onLegal = { page -> ctx.startActivity(LegalActivity.intent(ctx, page)) },
+            onCredits = {
+                app.popup = {
+                    InfoPopup(Texts.CREDITS_TITLE, "Blobfall: Rover Blaster\nGame design, art, sound and code made for this game.\n\nPlayground built with Godot Engine (MIT license).\nFonts: Fredoka and Nunito (SIL Open Font License).", "trophy", app::closePopup)
+                }
+            },
+            onReset = {
+                app.popup = {
+                    ConfirmPopup(Texts.RESET_TITLE, Texts.RESET_TEXT, Texts.RESET_YES, onYes = {
+                        app.popup = {
+                            ConfirmPopup(Texts.RESET2_TITLE, Texts.RESET2_TEXT, Texts.RESET2_YES, onYes = {
+                                game.resetProgress()
+                                app.closePopup()
+                                app.route = Route.Splash
+                            }, onClose = app::closePopup)
                         }
-                    } else {
-                        BlobfallNotifications.setEnabled(ctx, false)
-                        notifEnabled = false
-                    }
-                },
-                onBack = { app.route = Route.Home() },
-                onLegal = { page -> ctx.startActivity(LegalActivity.intent(ctx, page)) },
-                onCredits = {
-                    app.popup = {
-                        InfoPopup(Texts.CREDITS_TITLE, "Blobfall: Rover Blaster\nGame design, art, sound and code made for this game.\n\nPlayground built with Godot Engine (MIT license).\nFonts: Fredoka and Nunito (SIL Open Font License).", "trophy", app::closePopup)
-                    }
-                },
-                onReset = {
-                    app.popup = {
-                        ConfirmPopup(Texts.RESET_TITLE, Texts.RESET_TEXT, Texts.RESET_YES, onYes = {
-                            app.popup = {
-                                ConfirmPopup(Texts.RESET2_TITLE, Texts.RESET2_TEXT, Texts.RESET2_YES, onYes = {
-                                    game.resetProgress()
-                                    app.closePopup()
-                                    app.route = Route.Splash
-                                }, onClose = app::closePopup)
-                            }
-                        }, onClose = app::closePopup)
-                    }
-                },
-                onDebugCoins = { game.debugAddCoins(); app.toast("+50,000 coins", "coin") },
-                onDebugGems = { game.debugAddGems(); app.toast("+100 gems", "gem") },
-                onDebugAutoplay = { BattleLink.autoplay = true; app.toast("Bot autoplay ON for battles", "rocket") },
-                onDebugTestNotification = {
-                    val posted = LocalNotificationManager.show(
-                        ctx,
-                        NotificationPayload(
-                            id = 9999,
-                            title = "Blobfall Test Notification",
-                            body = "Local & Firebase notifications are configured!",
-                            channelId = NotificationChannels.CHANNEL_GENERAL,
-                            routeTab = "quests",
-                        ),
-                    )
-                    app.toast(
-                        if (posted) "Test notification sent" else "Enable notification permission first",
-                        if (posted) "check" else "info",
-                    )
-                },
-                onAudio = { m, s ->
-                    app.activity.audio.musicVolume = m
-                    app.activity.audio.sfxVolume = s
-                },
-            )
-        }
+                    }, onClose = app::closePopup)
+                }
+            },
+            onDebugCoins = { game.debugAddCoins(); app.toast("+50,000 coins", "coin") },
+            onDebugGems = { game.debugAddGems(); app.toast("+100 gems", "gem") },
+            onDebugAutoplay = { BattleLink.autoplay = true; app.toast("Bot autoplay ON for battles", "rocket") },
+            onAudio = { m, s ->
+                app.activity.audio.musicVolume = m
+                app.activity.audio.sfxVolume = s
+            },
+        )
         is Route.Battle -> {}
     }
 }

@@ -64,8 +64,6 @@ fun SettingsScreen(
     s: SettingsAccess,
     version: String,
     debug: Boolean,
-    notificationsEnabled: Boolean = true,
-    onToggleNotifications: (Boolean) -> Unit = {},
     onBack: () -> Unit,
     onLegal: (String) -> Unit,
     onCredits: () -> Unit,
@@ -73,7 +71,6 @@ fun SettingsScreen(
     onDebugCoins: () -> Unit,
     onDebugGems: () -> Unit,
     onDebugAutoplay: () -> Unit,
-    onDebugTestNotification: () -> Unit = {},
     onAudio: (music: Float, sfx: Float) -> Unit,
 ) {
     BackHandler { onBack() }
@@ -130,9 +127,6 @@ fun SettingsScreen(
                 SettingRow("info", "REDUCED MOTION", "No screen shake or flashes", max) {
                     PaperToggle(reduced) { reduced = it; s.set("reduced_motion", it) }
                 }
-                SettingRow("info", "NOTIFICATIONS", "Daily rewards & game updates", max) {
-                    PaperToggle(notificationsEnabled) { onToggleNotifications(it) }
-                }
                 SettingRow("route", "LANGUAGE", "English", max) {}
                 Row(max, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     PaperButton("TERMS OF USE", Styles.Blue, Modifier.weight(1f), height = 54.dp, fontSize = 15f) { onLegal("terms") }
@@ -150,7 +144,6 @@ fun SettingsScreen(
                         PaperButton("+100 GEMS", Styles.Coral, Modifier.weight(1f), height = 50.dp, fontSize = 13f, onClick = onDebugGems)
                         PaperButton("AUTOPLAY", Styles.Blue, Modifier.weight(1f), height = 50.dp, fontSize = 13f, onClick = onDebugAutoplay)
                     }
-                    PaperButton("TEST LOCAL NOTIFICATION", Styles.Purple, max, height = 48.dp, fontSize = 13f, onClick = onDebugTestNotification)
                     BasicText("Debug: tap any locked level on the Route map to test the Watch-Ad unlock.", style = Type.Small.copy(color = th.ink, textAlign = TextAlign.Center))
                 }
                 Spacer(Modifier.height(30.dp))

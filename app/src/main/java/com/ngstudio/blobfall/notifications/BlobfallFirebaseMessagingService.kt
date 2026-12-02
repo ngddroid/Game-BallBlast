@@ -29,6 +29,10 @@ class BlobfallFirebaseMessagingService : FirebaseMessagingService() {
         val body = notif?.body ?: data["body"] ?: ""
         val channelId = NotificationChannels.resolve(notif?.channelId ?: data["channel_id"])
         val routeTab = data["route_tab"]
+        val imageUrl = notif?.imageUrl?.toString()
+            ?: data["image"]
+            ?: data["image_url"]
+            ?: data["imageUrl"]
         val id = data["notification_id"]?.toIntOrNull()
             ?: (remoteMessage.messageId?.hashCode() ?: System.currentTimeMillis().toInt())
 
@@ -38,6 +42,7 @@ class BlobfallFirebaseMessagingService : FirebaseMessagingService() {
             body = body,
             channelId = channelId,
             routeTab = routeTab,
+            imageUrl = imageUrl,
             data = data,
         )
 

@@ -218,7 +218,7 @@ class MainActivity : FragmentActivity(), GodotHost {
     override fun onStop() {
         if (::game.isInitialized && !game.battleRunning) game.flush()
         if (BlobfallNotifications.isEnabled(this)) {
-            LocalNotificationManager.scheduleDailyRewardReminder(this)
+            LocalNotificationManager.scheduleWeeklyReminders(this)
         }
         super.onStop()
     }
