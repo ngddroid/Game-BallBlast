@@ -264,7 +264,7 @@ fun Menus(app: AppModel, version: Long) {
             onLegal = { page -> ctx.startActivity(LegalActivity.intent(ctx, page)) },
             onCredits = {
                 app.popup = {
-                    InfoPopup(Texts.CREDITS_TITLE, "Blobfall: Rover Blaster\nGame design, art, sound and code made for this game.\n\nPlayground built with Godot Engine (MIT license).\nFonts: Fredoka and Nunito (SIL Open Font License).", "trophy", app::closePopup)
+                    InfoPopup(Texts.CREDITS_TITLE, "Rover Blaster: Cannon Pop\nGame design, art, sound and code made for this game.\n\nPlayground built with Godot Engine (MIT license).\nFonts: Fredoka and Nunito (SIL Open Font License).", "trophy", app::closePopup)
                 }
             },
             onReset = {

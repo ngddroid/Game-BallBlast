@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Blobfall</string>
+    <string name="app_name">Rover Blaster: Cannon Pop</string>
     <string name="default_notification_channel_id" translatable="false">blobfall_general</string>
     <string name="notification_channel_general_name">General</string>
     <string name="notification_channel_general_desc">Game news, updates, and announcements</string>

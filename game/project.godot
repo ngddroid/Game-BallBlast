@@ -3,8 +3,8 @@ config_version=5
 
 [application]
 
-config/name="Blobfall"
-config/description="Blobfall: Rover Blaster"
+config/name="Rover Blaster: Cannon Pop"
+config/description="Rover Blaster: Cannon Pop"
 run/main_scene="res://main/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/quit_on_go_back=false
