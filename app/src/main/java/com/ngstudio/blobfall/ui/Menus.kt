@@ -19,6 +19,7 @@ import com.ngstudio.blobfall.BuildConfig
 import com.ngstudio.blobfall.ads.Ads
 import com.ngstudio.blobfall.bridge.BattleLink
 import com.ngstudio.blobfall.data.ActionResult
+import com.ngstudio.blobfall.data.Group
 import com.ngstudio.blobfall.data.Texts
 import com.ngstudio.blobfall.legal.LegalActivity
 import com.ngstudio.blobfall.ui.kit.Fmt
@@ -225,11 +226,17 @@ fun Menus(app: AppModel, version: Long) {
                     "shop" -> ShopTab(a, onOpenChest = { reward("FREE CHEST", "chest_wood_open", a.openFreeChest()) }, onResult = ::handle)
                     "garage" -> {
                         val tryGear: ((String, String) -> Unit)? = if (!Ads.gateway.isAvailable) null else { group, id ->
-                            // one battle with an item you do not own yet, after a rewarded ad
+                            // one battle with an item you do not own yet, after a rewarded ad (debug unlocks permanently)
                             app.closePopup()
                             app.watchAd("try_gear") { ok ->
-                                val slot = when (group) { "cannons" -> "cannon"; "rovers" -> "rover"; else -> "side" }
-                                if (ok) app.startBattle("level", game.currentLevel(), mapOf(slot to id))
+                                val grp = Group.of(group)
+                                if (ok && BuildConfig.DEBUG && grp != null) {
+                                    game.unlockItemByAd(grp, id)
+                                    app.startBattle("level", game.currentLevel())
+                                } else if (ok) {
+                                    val slot = when (group) { "cannons" -> "cannon"; "rovers" -> "rover"; else -> "side" }
+                                    app.startBattle("level", game.currentLevel(), mapOf(slot to id))
+                                }
                             }
                         }
                         GarageTab(a, onResult = ::handle, onTry = tryGear, onDetail = { group, id ->

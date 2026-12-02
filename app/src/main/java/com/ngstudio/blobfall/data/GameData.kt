@@ -539,6 +539,16 @@ class GameData(
         ActionResult.Ok(Texts.levelUnlocked(level))
     }
 
+    /** Debug-only watch-ad unlock of a garage item: grants ownership, equips it, and flushes. */
+    fun unlockItemByAd(group: Group, id: String): ActionResult = guarded {
+        val item = Catalog.item(group, id) ?: return@guarded ActionResult.Invalid
+        if (id.isEmpty()) return@guarded ActionResult.Invalid
+        catalog.grant(group, id)
+        setEquipped(group, id)
+        save.flush()
+        ActionResult.Ok(Texts.unlockedEquipped(item.name), title = Texts.UNLOCKED_TITLE)
+    }
+
     /** Settings RESET PROGRESS (after both confirmations): Save.reset_all(). */
     fun resetProgress(): ActionResult = guarded {
         save.resetAll()

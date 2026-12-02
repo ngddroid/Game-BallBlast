@@ -252,18 +252,25 @@ class Catalog internal constructor(private val g: GameData) {
         return false
     }
 
-    /** Catalog.buy(group, item): spends the price and adds the item (no level check, no equip). */
-    fun buy(group: Group, item: CatalogItem): Boolean = g.action {
-        if (!g.save.spend(item.currency, item.price)) return@action false
+    /** Grants ownership of [id] in [group] without spending currency (no-op if already owned). */
+    fun grant(group: Group, id: String): Boolean = g.action {
+        if (id.isEmpty() || owned(group, id)) return@action false
         val owned = Gd.dictAt(g.save.data, "owned")
         val o = owned[group.key]
         if (o is MutableMap<*, *>) {
             @Suppress("UNCHECKED_CAST")
-            (o as Dict)[item.id] = 1L
+            (o as Dict)[id] = 1L
         } else {
-            Gd.listAt(owned, group.key).add(item.id)
+            Gd.listAt(owned, group.key).add(id)
         }
         g.save.markDirty("owned")
+        true
+    }
+
+    /** Catalog.buy(group, item): spends the price and adds the item (no level check, no equip). */
+    fun buy(group: Group, item: CatalogItem): Boolean = g.action {
+        if (!g.save.spend(item.currency, item.price)) return@action false
+        grant(group, item.id)
         true
     }
 

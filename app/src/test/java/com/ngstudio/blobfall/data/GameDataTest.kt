@@ -107,6 +107,30 @@ class GameDataTest {
     }
 
     @Test
+    fun unlockItemByAdPersistsAcrossReload() {
+        val (g, _) = gameAt(Fixtures.now.toDouble())
+        assertEquals(ItemState.LOCKED, g.items(Group.CANNONS).first { it.item.id == "scatter_gun" }.state)
+        assertEquals(ItemState.LOCKED, g.items(Group.CANNONS).first { it.item.id == "spiral_blaster" }.state)
+
+        val ok1 = g.unlockItemByAd(Group.CANNONS, "scatter_gun") as ActionResult.Ok
+        assertEquals("UNLOCKED!", ok1.title)
+        assertEquals("Scatter Gun is yours and equipped.", ok1.message)
+        assertEquals(ItemState.EQUIPPED, g.items(Group.CANNONS).first { it.item.id == "scatter_gun" }.state)
+
+        // Simulate returning from a battle (reload save from disk)
+        g.prepareBattle()
+        g.battleFinished()
+        assertTrue(g.catalog.owned(Group.CANNONS, "scatter_gun"))
+        assertEquals(ItemState.EQUIPPED, g.items(Group.CANNONS).first { it.item.id == "scatter_gun" }.state)
+
+        assertTrue(g.unlockItemByAd(Group.CANNONS, "spiral_blaster").ok)
+        g.prepareBattle()
+        g.battleFinished()
+        assertEquals(ItemState.OWNED, g.items(Group.CANNONS).first { it.item.id == "scatter_gun" }.state)
+        assertEquals(ItemState.EQUIPPED, g.items(Group.CANNONS).first { it.item.id == "spiral_blaster" }.state)
+    }
+
+    @Test
     fun shopThemesTrailsAndUiThemes() {
         val (g, _) = gameAt(Fixtures.now.toDouble())
         g.debugAddCoins(20000)
