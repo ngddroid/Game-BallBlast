@@ -122,9 +122,10 @@ fun HomeScreen(
     onModes: () -> Unit,
     onUpgrade: () -> Unit,
     onRewards: () -> Unit,
+    onExit: () -> Unit = {},
     tabContent: @Composable BoxScope.(String) -> Unit,
 ) {
-    BackHandler(enabled = tab != "play") { onTab("play") }
+    BackHandler { onExit() }
     Box(Modifier.fillMaxSize()) {
         PaperBackdrop()
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {

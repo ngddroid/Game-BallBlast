@@ -16,6 +16,9 @@ import androidx.compose.ui.graphics.Color
 import com.ngstudio.blobfall.MainActivity
 import com.ngstudio.blobfall.ads.Ads
 import com.ngstudio.blobfall.bridge.BattleLink
+import com.ngstudio.blobfall.firebase.FirebaseAnalyticsTracker
+import com.ngstudio.blobfall.firebase.FirebaseCrashlyticsReporter
+import com.ngstudio.blobfall.notifications.BlobfallNotifications
 import com.ngstudio.blobfall.ui.battle.BattleOverlay
 import com.ngstudio.blobfall.ui.battle.Hud
 import com.ngstudio.blobfall.ui.battle.Panel
@@ -97,6 +100,7 @@ class AppModel(val activity: MainActivity) {
     private val listener = object : BattleLink.Listener {
         override fun onReady() {
             godotReady = true
+            FirebaseCrashlyticsReporter.setGodotReady(true)
         }
 
         override fun onState(state: JsonObject) = battle.hud.apply(state)
@@ -119,6 +123,15 @@ class AppModel(val activity: MainActivity) {
                     afterBattle()
                     battle.tutorial = null
                     battle.panel = Panel.Result(data)
+                    val won = data.b("won")
+                    val score = data.i("score")
+                    FirebaseAnalyticsTracker.logBattleEnd(
+                        mode = battle.hud.mode,
+                        level = battle.hud.level,
+                        won = won,
+                        score = score,
+                    )
+                    FirebaseCrashlyticsReporter.log("battle_end:${battle.hud.mode}:${battle.hud.level}:won=$won:score=$score")
                 }
                 "closed" -> {
                     afterBattle()
@@ -159,6 +172,9 @@ class AppModel(val activity: MainActivity) {
         battle.hud.progress = 0f
         activity.audio.stopMusic()
         route = Route.Battle(mode, level)
+        FirebaseAnalyticsTracker.logBattleStart(mode, level)
+        FirebaseCrashlyticsReporter.setBattleContext(mode, level)
+        FirebaseCrashlyticsReporter.log("battle_start:$mode:$level")
         BattleLink.start(mode, level, trial)
     }
 
@@ -177,7 +193,11 @@ class AppModel(val activity: MainActivity) {
     }
 
     fun watchAd(placement: String, done: (Boolean) -> Unit) {
-        Ads.gateway.showRewarded(activity, placement) { ok -> activity.runOnUiThread { done(ok) } }
+        Ads.gateway.showRewarded(activity, placement) { ok ->
+            FirebaseAnalyticsTracker.logRewardedAd(placement, ok)
+            FirebaseCrashlyticsReporter.log("rewarded_ad:$placement:completed=$ok")
+            activity.runOnUiThread { done(ok) }
+        }
     }
 
     private fun parseColor(hex: String): Color = runCatching {
@@ -193,6 +213,31 @@ fun BlobfallApp(activity: MainActivity) {
         onDispose { app.detach() }
     }
     LaunchedEffect(Unit) { activity.uiReady = true }
+    LaunchedEffect(app.route) {
+        activity.setFullScreen(app.route is Route.Battle)
+        val screenName = when (val r = app.route) {
+            is Route.Splash -> "splash"
+            is Route.Onboarding -> "onboarding"
+            is Route.Home -> "home_${r.tab}"
+            is Route.Settings -> "settings"
+            is Route.Battle -> "battle_${r.mode}"
+        }
+        FirebaseAnalyticsTracker.logScreen(screenName)
+        FirebaseCrashlyticsReporter.log("screen:$screenName")
+        if (app.route is Route.Home &&
+            !BlobfallNotifications.wasPermissionAsked(activity) &&
+            BlobfallNotifications.isAppPreferenceEnabled(activity)
+        ) {
+            activity.requestNotificationPermission()
+        }
+    }
+    LaunchedEffect(activity.pendingNotificationTab, app.route) {
+        val tab = activity.pendingNotificationTab ?: return@LaunchedEffect
+        if (app.route !is Route.Splash && app.route !is Route.Battle) {
+            app.route = Route.Home(tab)
+            activity.pendingNotificationTab = null
+        }
+    }
     val version = rememberGameVersion(activity.game)
     val theme = remember(version) { Themes.byId(activity.game.uiTheme().id) }
     ProvideFeedback(app.feedback) {

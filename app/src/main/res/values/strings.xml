@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Blobfall</string>
+    <string name="default_notification_channel_id" translatable="false">blobfall_general</string>
+    <string name="notification_channel_general_name">General</string>
+    <string name="notification_channel_general_desc">Game news, updates, and announcements</string>
+    <string name="notification_channel_rewards_name">Rewards &amp; Chests</string>
+    <string name="notification_channel_rewards_desc">Daily gifts, ready chests, and factory payouts</string>
+    <string name="notification_channel_events_name">Events &amp; Challenges</string>
+    <string name="notification_channel_events_desc">Daily challenges and special events</string>
 </resources>

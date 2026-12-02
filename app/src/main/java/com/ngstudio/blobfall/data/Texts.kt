@@ -62,4 +62,10 @@ object Texts {
     const val REVIVE_TITLE = "REVIVE?"
     fun reviveProgress(percent: Int) = "Keep your progress: $percent% cleared!"
     fun upgradeTip(name: String) = "Tip: upgrade $name to hit harder!"
+
+    // exit dialog
+    const val EXIT_TITLE = "EXIT GAME?"
+    const val EXIT_TEXT = "Leaving so soon? Zippy will miss blasting gloobs with you!"
+    const val EXIT_STAY = "STAY"
+    const val EXIT_YES = "EXIT"
 }

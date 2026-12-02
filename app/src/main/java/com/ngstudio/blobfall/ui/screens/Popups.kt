@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ngstudio.blobfall.data.Texts
 import com.ngstudio.blobfall.ui.kit.Fmt
 import com.ngstudio.blobfall.ui.kit.LocalFeedback
 import com.ngstudio.blobfall.ui.kit.OutlinedText
@@ -60,6 +61,20 @@ fun ConfirmPopup(title: String, text: String, yes: String, onYes: () -> Unit, on
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PaperButton("CANCEL", Styles.Grey, Modifier.width(130.dp), height = 52.dp, sound = "ui_back", onClick = onClose)
             PaperButton(yes, Styles.Red, Modifier.width(130.dp), height = 52.dp, onClick = onYes)
+        }
+    }
+}
+
+/** Exit confirmation shown on the Home screen when pressing Back. */
+@Composable
+fun ExitPopup(onExit: () -> Unit, onClose: () -> Unit) {
+    val th = LocalMenuTheme.current
+    PaperDialog(Texts.EXIT_TITLE, Styles.Red, onDismiss = onClose) {
+        PIcon("zippy_sad", 96.dp, Modifier.popIn(), prefix = "pz_")
+        BasicText(Texts.EXIT_TEXT, style = Type.BodyStrong.copy(color = th.card.text, textAlign = TextAlign.Center))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            PaperButton(Texts.EXIT_STAY, Styles.Green, Modifier.weight(1f), height = 54.dp, sound = "ui_back", onClick = onClose)
+            PaperButton(Texts.EXIT_YES, Styles.Red, Modifier.weight(1f), height = 54.dp, sound = "ui_close", onClick = onExit)
         }
     }
 }

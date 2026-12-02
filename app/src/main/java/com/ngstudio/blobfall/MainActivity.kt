@@ -1,12 +1,17 @@
 package com.ngstudio.blobfall
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -14,6 +19,10 @@ import androidx.fragment.app.FragmentActivity
 import androidx.core.view.ViewCompat
 import com.ngstudio.blobfall.bridge.BlastBridge
 import com.ngstudio.blobfall.bridge.SafeArea
+import com.ngstudio.blobfall.firebase.FirebaseManager
+import com.ngstudio.blobfall.notifications.BlobfallNotifications
+import com.ngstudio.blobfall.notifications.LocalNotificationManager
+import com.ngstudio.blobfall.notifications.NotificationPermissionHelper
 import org.godotengine.godot.Godot
 import org.godotengine.godot.GodotFragment
 import org.godotengine.godot.GodotHost
@@ -35,6 +44,16 @@ class MainActivity : FragmentActivity(), GodotHost {
 
     @Volatile
     var uiReady = false
+    private var fullScreen = false
+    var pendingNotificationTab by mutableStateOf<String?>(null)
+    private var notificationPermissionCallback: ((Boolean) -> Unit)? = null
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            BlobfallNotifications.markPermissionAsked(this)
+            val callback = notificationPermissionCallback
+            notificationPermissionCallback = null
+            callback?.invoke(granted)
+        }
     lateinit var audio: com.ngstudio.blobfall.audio.MenuAudio
         private set
     lateinit var haptics: com.ngstudio.blobfall.platform.Haptics
@@ -48,6 +67,8 @@ class MainActivity : FragmentActivity(), GodotHost {
         val splash = installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        FirebaseManager.init(this)
+        pendingNotificationTab = BlobfallNotifications.extractRouteTab(intent)
         // Keep the system splash until the native UI has drawn its first frame.
         splash.setKeepOnScreenCondition { !uiReady }
         game = com.ngstudio.blobfall.data.GameData(filesDir)
@@ -58,7 +79,7 @@ class MainActivity : FragmentActivity(), GodotHost {
             audio.sfxVolume = it.sfx.toFloat()
             haptics.level = it.vibration
         }
-        enterImmersiveMode()
+        applySystemBars()
         com.ngstudio.blobfall.platform.FrameRate.attach(this)
 
         val container = FrameLayout(this).apply {
@@ -129,13 +150,24 @@ class MainActivity : FragmentActivity(), GodotHost {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) enterImmersiveMode()
+        if (hasFocus) applySystemBars()
     }
 
-    private fun enterImmersiveMode() {
+    fun setFullScreen(enabled: Boolean) {
+        if (fullScreen == enabled) return
+        fullScreen = enabled
+        applySystemBars()
+    }
+
+    private fun applySystemBars() {
         WindowInsetsControllerCompat(window, window.decorView).apply {
-            hide(WindowInsetsCompat.Type.systemBars())
-            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (fullScreen) {
+                hide(WindowInsetsCompat.Type.systemBars())
+                systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            } else {
+                show(WindowInsetsCompat.Type.systemBars())
+                systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
+            }
         }
     }
 
@@ -155,6 +187,24 @@ class MainActivity : FragmentActivity(), GodotHost {
 
     override fun onGodotMainLoopStarted() {}
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        BlobfallNotifications.extractRouteTab(intent)?.let { tab ->
+            pendingNotificationTab = tab
+        }
+    }
+
+    fun requestNotificationPermission(onResult: (Boolean) -> Unit = {}) {
+        val permission = BlobfallNotifications.runtimePermissionToRequest(this)
+        if (permission == null) {
+            onResult(NotificationPermissionHelper.canPostNotifications(this))
+            return
+        }
+        notificationPermissionCallback = onResult
+        notificationPermissionLauncher.launch(permission)
+    }
+
     override fun onResume() {
         super.onResume()
         if (::audio.isInitialized) audio.onResume()
@@ -162,10 +212,14 @@ class MainActivity : FragmentActivity(), GodotHost {
         if (::game.isInitialized) com.ngstudio.blobfall.platform.FrameRate.request(game.settings().fps)
         // a new UTC day may have started while the app was away (daily missions, deals, gifts)
         if (::game.isInitialized && !game.battleRunning) game.ensureToday()
+        LocalNotificationManager.cancel(this, LocalNotificationManager.ID_DAILY_REWARD)
     }
 
     override fun onStop() {
         if (::game.isInitialized && !game.battleRunning) game.flush()
+        if (BlobfallNotifications.isEnabled(this)) {
+            LocalNotificationManager.scheduleDailyRewardReminder(this)
+        }
         super.onStop()
     }
 

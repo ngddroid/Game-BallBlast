@@ -5,6 +5,7 @@
     <color name="brand_magenta">#FFFF3FA4</color>
     <color name="brand_cyan">#FF3FE0FF</color>
     <color name="brand_gold">#FFFFC93C</color>
+    <color name="notification_accent">#FFFF3FA4</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

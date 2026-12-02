@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "963425120324",
+    "project_id": "ballblast-367ca",
+    "storage_bucket": "ballblast-367ca.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:963425120324:android:e3c59c9d6367c170164c11",
+        "android_client_info": {
+          "package_name": "com.ngstudio.blobfall"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGSa13dLis_t_0K0Yqv54XGL7q2u2Zya8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
