@@ -224,11 +224,13 @@ fun BlobfallApp(activity: MainActivity) {
         }
         FirebaseAnalyticsTracker.logScreen(screenName)
         FirebaseCrashlyticsReporter.log("screen:$screenName")
-        if (app.route is Route.Home &&
-            !BlobfallNotifications.wasPermissionAsked(activity) &&
-            BlobfallNotifications.isAppPreferenceEnabled(activity)
-        ) {
-            activity.requestNotificationPermission()
+        if (app.route is Route.Home) {
+            activity.inAppUpdate.checkForUpdate()
+            if (!BlobfallNotifications.wasPermissionAsked(activity) &&
+                BlobfallNotifications.isAppPreferenceEnabled(activity)
+            ) {
+                activity.requestNotificationPermission()
+            }
         }
     }
     LaunchedEffect(activity.pendingNotificationTab, app.route) {
@@ -263,6 +265,19 @@ fun BlobfallApp(activity: MainActivity) {
                     else -> Menus(app, version)
                 }
                 if (app.route !is Route.Battle) app.popup?.invoke()
+                if (app.route !is Route.Battle &&
+                    app.route !is Route.Splash &&
+                    activity.inAppUpdate.updateDownloaded &&
+                    !activity.inAppUpdate.promptDismissed
+                ) {
+                    com.ngstudio.blobfall.ui.screens.UpdateReadyBanner(
+                        onRestart = {
+                            activity.game.flush()
+                            activity.inAppUpdate.completeUpdate()
+                        },
+                        onDismiss = { activity.inAppUpdate.dismissPrompt() },
+                    )
+                }
                 app.toastText?.let { t -> com.ngstudio.blobfall.ui.screens.Toast(t, app.toastIcon, app.toastKey) { app.toastText = null } }
             }
         }

@@ -23,6 +23,7 @@ import com.ngstudio.blobfall.firebase.FirebaseManager
 import com.ngstudio.blobfall.notifications.BlobfallNotifications
 import com.ngstudio.blobfall.notifications.LocalNotificationManager
 import com.ngstudio.blobfall.notifications.NotificationPermissionHelper
+import com.ngstudio.blobfall.platform.InAppUpdateManager
 import org.godotengine.godot.Godot
 import org.godotengine.godot.GodotFragment
 import org.godotengine.godot.GodotHost
@@ -54,6 +55,12 @@ class MainActivity : FragmentActivity(), GodotHost {
             notificationPermissionCallback = null
             callback?.invoke(granted)
         }
+    private val inAppUpdateLauncher =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+            if (::inAppUpdate.isInitialized) inAppUpdate.onActivityResult(result.resultCode)
+        }
+    lateinit var inAppUpdate: InAppUpdateManager
+        private set
     lateinit var audio: com.ngstudio.blobfall.audio.MenuAudio
         private set
     lateinit var haptics: com.ngstudio.blobfall.platform.Haptics
@@ -68,6 +75,7 @@ class MainActivity : FragmentActivity(), GodotHost {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         FirebaseManager.init(this)
+        inAppUpdate = InAppUpdateManager(this, inAppUpdateLauncher)
         pendingNotificationTab = BlobfallNotifications.extractRouteTab(intent)
         // Keep the system splash until the native UI has drawn its first frame.
         splash.setKeepOnScreenCondition { !uiReady }
@@ -115,6 +123,7 @@ class MainActivity : FragmentActivity(), GodotHost {
     }
 
     override fun onDestroy() {
+        if (::inAppUpdate.isInitialized) inAppUpdate.release()
         super.onDestroy()
         // Godot can't restart inside the same process: when the game is closed for good,
         // end the process so the next launch starts cleanly (progress is saved on pause).
@@ -207,6 +216,7 @@ class MainActivity : FragmentActivity(), GodotHost {
 
     override fun onResume() {
         super.onResume()
+        if (::inAppUpdate.isInitialized) inAppUpdate.onResume()
         if (::audio.isInitialized) audio.onResume()
         // evenly paced frames: the display runs at the game's chosen rate (60 or 90 Hz)
         if (::game.isInitialized) com.ngstudio.blobfall.platform.FrameRate.request(game.settings().fps)

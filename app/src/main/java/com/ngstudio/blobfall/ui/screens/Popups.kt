@@ -7,12 +7,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.width
@@ -162,6 +164,34 @@ fun Toast(text: String, icon: String?, key: Int, onGone: () -> Unit) {
         ) {
             if (icon != null) { PIcon(icon, 30.dp); Spacer(Modifier.width(8.dp)) }
             BasicText(text, style = Type.BodyStrong.copy(color = Ink.Cream))
+        }
+    }
+}
+
+/** Bottom banner shown when a Play flexible update has finished downloading and is ready to install. */
+@Composable
+fun UpdateReadyBanner(onRestart: () -> Unit, onDismiss: () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .paper(Styles.Dark, 20.dp, 6.dp)
+                .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                BasicText("Update downloaded", style = Type.BodyStrong.copy(color = Ink.Cream, fontSize = 15.sp))
+                BasicText("Restart to finish installing.", style = Type.Small.copy(color = Ink.Cream.copy(alpha = 0.8f)))
+            }
+            PaperButton("LATER", Styles.Grey, Modifier.width(84.dp), height = 42.dp, fontSize = 13f, sound = "ui_back", onClick = onDismiss)
+            PaperButton("RESTART", Styles.Green, Modifier.width(104.dp), height = 42.dp, fontSize = 13f, onClick = onRestart)
         }
     }
 }

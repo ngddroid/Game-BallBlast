@@ -75,6 +75,9 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.messaging)
 
+    implementation(libs.play.app.update)
+    implementation(libs.play.app.update.ktx)
+
     debugImplementation(libs.godot.debug)
     releaseImplementation(libs.godot)
 
