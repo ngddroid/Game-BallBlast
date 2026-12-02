@@ -31,3 +31,9 @@ render.experimental.xml
 
 # Android Profiling
 *.hprof
+
+# Local tools (Godot.app)
+.tools/
+
+# Godot editor & import cache
+game/.godot/
