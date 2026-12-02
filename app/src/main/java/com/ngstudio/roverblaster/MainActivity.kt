@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall
+package com.ngstudio.roverblaster
 
 import android.app.Activity
 import android.content.Intent
@@ -17,13 +17,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.core.view.ViewCompat
-import com.ngstudio.blobfall.bridge.BlastBridge
-import com.ngstudio.blobfall.bridge.SafeArea
-import com.ngstudio.blobfall.firebase.FirebaseManager
-import com.ngstudio.blobfall.notifications.BlobfallNotifications
-import com.ngstudio.blobfall.notifications.LocalNotificationManager
-import com.ngstudio.blobfall.notifications.NotificationPermissionHelper
-import com.ngstudio.blobfall.platform.InAppUpdateManager
+import com.ngstudio.roverblaster.bridge.BlastBridge
+import com.ngstudio.roverblaster.bridge.SafeArea
+import com.ngstudio.roverblaster.firebase.FirebaseManager
+import com.ngstudio.roverblaster.notifications.BlobfallNotifications
+import com.ngstudio.roverblaster.notifications.LocalNotificationManager
+import com.ngstudio.roverblaster.notifications.NotificationPermissionHelper
+import com.ngstudio.roverblaster.platform.InAppUpdateManager
 import org.godotengine.godot.Godot
 import org.godotengine.godot.GodotFragment
 import org.godotengine.godot.GodotHost
@@ -36,7 +36,7 @@ import java.lang.ref.WeakReference
  * - bottom: the Godot engine (one fragment for the app's lifetime), used ONLY for the battle playground
  *   (cannon, rover, falling Gloobs, effects);
  * - top: the native Jetpack Compose app (every menu, plus the HUD and panels drawn over the playground).
- * Godot idles behind the menus and starts a battle when [com.ngstudio.blobfall.bridge.BattleLink] tells it to.
+ * Godot idles behind the menus and starts a battle when [com.ngstudio.roverblaster.bridge.BattleLink] tells it to.
  */
 class MainActivity : FragmentActivity(), GodotHost {
 
@@ -61,12 +61,12 @@ class MainActivity : FragmentActivity(), GodotHost {
         }
     lateinit var inAppUpdate: InAppUpdateManager
         private set
-    lateinit var audio: com.ngstudio.blobfall.audio.MenuAudio
+    lateinit var audio: com.ngstudio.roverblaster.audio.MenuAudio
         private set
-    lateinit var haptics: com.ngstudio.blobfall.platform.Haptics
+    lateinit var haptics: com.ngstudio.roverblaster.platform.Haptics
         private set
     /** Save file + menu game logic (the native app owns the save while menus are on screen). */
-    lateinit var game: com.ngstudio.blobfall.data.GameData
+    lateinit var game: com.ngstudio.roverblaster.data.GameData
         private set
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,16 +79,16 @@ class MainActivity : FragmentActivity(), GodotHost {
         pendingNotificationTab = BlobfallNotifications.extractRouteTab(intent)
         // Keep the system splash until the native UI has drawn its first frame.
         splash.setKeepOnScreenCondition { !uiReady }
-        game = com.ngstudio.blobfall.data.GameData(filesDir)
-        audio = com.ngstudio.blobfall.audio.MenuAudio(this)
-        haptics = com.ngstudio.blobfall.platform.Haptics(this)
+        game = com.ngstudio.roverblaster.data.GameData(filesDir)
+        audio = com.ngstudio.roverblaster.audio.MenuAudio(this)
+        haptics = com.ngstudio.roverblaster.platform.Haptics(this)
         game.settings().let {
             audio.musicVolume = it.music.toFloat()
             audio.sfxVolume = it.sfx.toFloat()
             haptics.level = it.vibration
         }
         applySystemBars()
-        com.ngstudio.blobfall.platform.FrameRate.attach(this)
+        com.ngstudio.roverblaster.platform.FrameRate.attach(this)
 
         val container = FrameLayout(this).apply {
             id = CONTAINER_ID
@@ -117,7 +117,7 @@ class MainActivity : FragmentActivity(), GodotHost {
         onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
 
         val ui = androidx.compose.ui.platform.ComposeView(this).apply {
-            setContent { com.ngstudio.blobfall.ui.BlobfallApp(this@MainActivity) }
+            setContent { com.ngstudio.roverblaster.ui.BlobfallApp(this@MainActivity) }
         }
         container.addView(ui, FrameLayout.LayoutParams(-1, -1))
     }
@@ -151,9 +151,9 @@ class MainActivity : FragmentActivity(), GodotHost {
         }
     }
 
-    /** The Super button reacts on touch-down without taking the touch (see [com.ngstudio.blobfall.ui.battle.SuperTouch]). */
+    /** The Super button reacts on touch-down without taking the touch (see [com.ngstudio.roverblaster.ui.battle.SuperTouch]). */
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        com.ngstudio.blobfall.ui.battle.SuperTouch.onTouch(ev)
+        com.ngstudio.roverblaster.ui.battle.SuperTouch.onTouch(ev)
         return super.dispatchTouchEvent(ev)
     }
 
@@ -219,7 +219,7 @@ class MainActivity : FragmentActivity(), GodotHost {
         if (::inAppUpdate.isInitialized) inAppUpdate.onResume()
         if (::audio.isInitialized) audio.onResume()
         // evenly paced frames: the display runs at the game's chosen rate (60 or 90 Hz)
-        if (::game.isInitialized) com.ngstudio.blobfall.platform.FrameRate.request(game.settings().fps)
+        if (::game.isInitialized) com.ngstudio.roverblaster.platform.FrameRate.request(game.settings().fps)
         // a new UTC day may have started while the app was away (daily missions, deals, gifts)
         if (::game.isInitialized && !game.battleRunning) game.ensureToday()
         LocalNotificationManager.cancel(this, LocalNotificationManager.ID_DAILY_REWARD)

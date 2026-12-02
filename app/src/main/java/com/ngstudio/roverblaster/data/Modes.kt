@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 /**
  * Port of game/meta/modes.gd (Daily Challenge), the unlock rules of endless.gd / boss_rush.gd and

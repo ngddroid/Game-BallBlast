@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

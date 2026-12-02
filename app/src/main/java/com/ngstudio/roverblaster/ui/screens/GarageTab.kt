@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.screens
+package com.ngstudio.roverblaster.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -29,14 +29,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.ui.kit.Fmt
-import com.ngstudio.blobfall.ui.kit.OutlinedText
-import com.ngstudio.blobfall.ui.kit.PaperButton
-import com.ngstudio.blobfall.ui.kit.RoverSprite
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.ui.kit.Fmt
+import com.ngstudio.roverblaster.ui.kit.OutlinedText
+import com.ngstudio.roverblaster.ui.kit.PaperButton
+import com.ngstudio.roverblaster.ui.kit.RoverSprite
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 
 data class UpgradeUi(val key: String, val name: String, val icon: String, val level: Int, val now: String, val next: String, val desc: String, val maxed: Boolean, val cost: Long)
 data class GearUi(

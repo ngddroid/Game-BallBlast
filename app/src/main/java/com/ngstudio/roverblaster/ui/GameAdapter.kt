@@ -1,25 +1,25 @@
-package com.ngstudio.blobfall.ui
+package com.ngstudio.roverblaster.ui
 
 import androidx.compose.ui.graphics.Color
-import com.ngstudio.blobfall.data.ActionResult
-import com.ngstudio.blobfall.data.GameData
-import com.ngstudio.blobfall.data.Group
-import com.ngstudio.blobfall.data.ItemState
-import com.ngstudio.blobfall.ui.screens.AchievementUi
-import com.ngstudio.blobfall.ui.screens.Buy
-import com.ngstudio.blobfall.ui.screens.DealUi
-import com.ngstudio.blobfall.ui.screens.GarageData
-import com.ngstudio.blobfall.ui.screens.GearUi
-import com.ngstudio.blobfall.ui.screens.HomeData
-import com.ngstudio.blobfall.ui.screens.LoginDayUi
-import com.ngstudio.blobfall.ui.screens.MenuThemeUi
-import com.ngstudio.blobfall.ui.screens.MissionUi
-import com.ngstudio.blobfall.ui.screens.PlanetThemeUi
-import com.ngstudio.blobfall.ui.screens.QuestsData
-import com.ngstudio.blobfall.ui.screens.SettingsAccess
-import com.ngstudio.blobfall.ui.screens.ShopData
-import com.ngstudio.blobfall.ui.screens.TrailUi
-import com.ngstudio.blobfall.ui.screens.UpgradeUi
+import com.ngstudio.roverblaster.data.ActionResult
+import com.ngstudio.roverblaster.data.GameData
+import com.ngstudio.roverblaster.data.Group
+import com.ngstudio.roverblaster.data.ItemState
+import com.ngstudio.roverblaster.ui.screens.AchievementUi
+import com.ngstudio.roverblaster.ui.screens.Buy
+import com.ngstudio.roverblaster.ui.screens.DealUi
+import com.ngstudio.roverblaster.ui.screens.GarageData
+import com.ngstudio.roverblaster.ui.screens.GearUi
+import com.ngstudio.roverblaster.ui.screens.HomeData
+import com.ngstudio.roverblaster.ui.screens.LoginDayUi
+import com.ngstudio.roverblaster.ui.screens.MenuThemeUi
+import com.ngstudio.roverblaster.ui.screens.MissionUi
+import com.ngstudio.roverblaster.ui.screens.PlanetThemeUi
+import com.ngstudio.roverblaster.ui.screens.QuestsData
+import com.ngstudio.roverblaster.ui.screens.SettingsAccess
+import com.ngstudio.roverblaster.ui.screens.ShopData
+import com.ngstudio.roverblaster.ui.screens.TrailUi
+import com.ngstudio.roverblaster.ui.screens.UpgradeUi
 
 /**
  * Maps the data layer's snapshots onto what each native screen needs, and screen actions onto [GameData] calls.
@@ -200,7 +200,7 @@ class GameAdapter(val game: GameData) : HomeData, ShopData, GarageData, QuestsDa
     override fun set(key: String, value: Any) {
         val v: Any = if (value is Float) value.toDouble() else value
         lastResult = game.setSetting(key, v)
-        if (key == "fps") com.ngstudio.blobfall.platform.FrameRate.request((v as? Number)?.toInt() ?: 60)
+        if (key == "fps") com.ngstudio.roverblaster.platform.FrameRate.request((v as? Number)?.toInt() ?: 60)
     }
 
     companion object {

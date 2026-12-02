@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ads
+package com.ngstudio.roverblaster.ads
 
 import android.content.Context
 import android.content.Intent

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.legal
+package com.ngstudio.roverblaster.legal
 
 import android.annotation.SuppressLint
 import android.content.Context

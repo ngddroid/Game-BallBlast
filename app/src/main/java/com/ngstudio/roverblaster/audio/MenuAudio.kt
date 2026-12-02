@@ -1,10 +1,10 @@
-package com.ngstudio.blobfall.audio
+package com.ngstudio.roverblaster.audio
 
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.SoundPool
-import com.ngstudio.blobfall.R
+import com.ngstudio.roverblaster.R
 
 /**
  * Menu sounds (SoundPool, low latency) and the looping menu music. Battle audio is played by Godot.

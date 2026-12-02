@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.screens
+package com.ngstudio.roverblaster.ui.screens
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -29,20 +29,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.data.Texts
-import com.ngstudio.blobfall.ui.kit.Fmt
-import com.ngstudio.blobfall.ui.kit.LocalFeedback
-import com.ngstudio.blobfall.ui.kit.OutlinedText
-import com.ngstudio.blobfall.ui.kit.PIcon
-import com.ngstudio.blobfall.ui.kit.PaperButton
-import com.ngstudio.blobfall.ui.kit.PaperDialog
-import com.ngstudio.blobfall.ui.kit.breathe
-import com.ngstudio.blobfall.ui.kit.paper
-import com.ngstudio.blobfall.ui.kit.popIn
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.data.Texts
+import com.ngstudio.roverblaster.ui.kit.Fmt
+import com.ngstudio.roverblaster.ui.kit.LocalFeedback
+import com.ngstudio.roverblaster.ui.kit.OutlinedText
+import com.ngstudio.roverblaster.ui.kit.PIcon
+import com.ngstudio.roverblaster.ui.kit.PaperButton
+import com.ngstudio.roverblaster.ui.kit.PaperDialog
+import com.ngstudio.roverblaster.ui.kit.breathe
+import com.ngstudio.roverblaster.ui.kit.paper
+import com.ngstudio.roverblaster.ui.kit.popIn
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 import kotlinx.coroutines.delay
 
 @Composable

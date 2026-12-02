@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.theme
+package com.ngstudio.roverblaster.ui.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -10,7 +10,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.R
+import com.ngstudio.roverblaster.R
 
 /** Papercraft palette (same values as the Godot paper kit). */
 object Ink {

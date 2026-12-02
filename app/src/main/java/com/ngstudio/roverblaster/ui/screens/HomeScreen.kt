@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.screens
+package com.ngstudio.roverblaster.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -54,26 +54,26 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.ui.kit.Badge
-import com.ngstudio.blobfall.ui.kit.CurrencyPill
-import com.ngstudio.blobfall.ui.kit.Fmt
-import com.ngstudio.blobfall.ui.kit.LocalFeedback
-import com.ngstudio.blobfall.ui.kit.OutlinedText
-import com.ngstudio.blobfall.ui.kit.PIcon
-import com.ngstudio.blobfall.ui.kit.PaperBackdrop
-import com.ngstudio.blobfall.ui.kit.PaperButton
-import com.ngstudio.blobfall.ui.kit.PaperCard
-import com.ngstudio.blobfall.ui.kit.RoverSprite
-import com.ngstudio.blobfall.ui.kit.breathe
-import com.ngstudio.blobfall.ui.kit.paper
-import com.ngstudio.blobfall.ui.kit.paperGloob
-import com.ngstudio.blobfall.ui.kit.popIn
-import com.ngstudio.blobfall.ui.kit.rememberPress
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.PaperStyle
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.ui.kit.Badge
+import com.ngstudio.roverblaster.ui.kit.CurrencyPill
+import com.ngstudio.roverblaster.ui.kit.Fmt
+import com.ngstudio.roverblaster.ui.kit.LocalFeedback
+import com.ngstudio.roverblaster.ui.kit.OutlinedText
+import com.ngstudio.roverblaster.ui.kit.PIcon
+import com.ngstudio.roverblaster.ui.kit.PaperBackdrop
+import com.ngstudio.roverblaster.ui.kit.PaperButton
+import com.ngstudio.roverblaster.ui.kit.PaperCard
+import com.ngstudio.roverblaster.ui.kit.RoverSprite
+import com.ngstudio.roverblaster.ui.kit.breathe
+import com.ngstudio.roverblaster.ui.kit.paper
+import com.ngstudio.roverblaster.ui.kit.paperGloob
+import com.ngstudio.roverblaster.ui.kit.popIn
+import com.ngstudio.roverblaster.ui.kit.rememberPress
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.PaperStyle
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 import kotlin.math.sin
 
 /** What the Home screen needs from the data layer (implemented by the app's data adapter). */

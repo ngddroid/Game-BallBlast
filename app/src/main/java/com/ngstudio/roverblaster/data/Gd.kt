@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 import java.math.BigDecimal
 import java.math.RoundingMode

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -39,7 +39,7 @@ class NotificationReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION_SHOW_SCHEDULED = "com.ngstudio.blobfall.notifications.SHOW_SCHEDULED"
+        const val ACTION_SHOW_SCHEDULED = "com.ngstudio.roverblaster.notifications.SHOW_SCHEDULED"
     }
 }
 

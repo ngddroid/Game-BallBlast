@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.battle
+package com.ngstudio.roverblaster.ui.battle
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -63,18 +63,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.bridge.BattleLink
-import com.ngstudio.blobfall.ui.kit.Fmt
-import com.ngstudio.blobfall.ui.kit.LocalFeedback
-import com.ngstudio.blobfall.ui.kit.OutlinedText
-import com.ngstudio.blobfall.ui.kit.PIcon
-import com.ngstudio.blobfall.ui.kit.PaperButton
-import com.ngstudio.blobfall.ui.kit.PaperDialog
-import com.ngstudio.blobfall.ui.kit.paper
-import com.ngstudio.blobfall.ui.kit.popIn
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.bridge.BattleLink
+import com.ngstudio.roverblaster.ui.kit.Fmt
+import com.ngstudio.roverblaster.ui.kit.LocalFeedback
+import com.ngstudio.roverblaster.ui.kit.OutlinedText
+import com.ngstudio.roverblaster.ui.kit.PIcon
+import com.ngstudio.roverblaster.ui.kit.PaperButton
+import com.ngstudio.roverblaster.ui.kit.PaperDialog
+import com.ngstudio.roverblaster.ui.kit.paper
+import com.ngstudio.roverblaster.ui.kit.popIn
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

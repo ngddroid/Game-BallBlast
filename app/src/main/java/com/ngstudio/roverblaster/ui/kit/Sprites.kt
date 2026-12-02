@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.kit
+package com.ngstudio.roverblaster.ui.kit
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -24,8 +24,8 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.ui.theme.Fredoka
-import com.ngstudio.blobfall.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.Fredoka
+import com.ngstudio.roverblaster.ui.theme.Ink
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.doubleOrNull

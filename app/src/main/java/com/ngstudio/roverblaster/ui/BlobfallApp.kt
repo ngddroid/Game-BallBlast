@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui
+package com.ngstudio.roverblaster.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,24 +13,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.ngstudio.blobfall.MainActivity
-import com.ngstudio.blobfall.ads.Ads
-import com.ngstudio.blobfall.bridge.BattleLink
-import com.ngstudio.blobfall.firebase.FirebaseAnalyticsTracker
-import com.ngstudio.blobfall.firebase.FirebaseCrashlyticsReporter
-import com.ngstudio.blobfall.notifications.BlobfallNotifications
-import com.ngstudio.blobfall.ui.battle.BattleOverlay
-import com.ngstudio.blobfall.ui.battle.Hud
-import com.ngstudio.blobfall.ui.battle.Panel
-import com.ngstudio.blobfall.ui.battle.PauseSettings
-import com.ngstudio.blobfall.ui.battle.b
-import com.ngstudio.blobfall.ui.battle.f
-import com.ngstudio.blobfall.ui.battle.i
-import com.ngstudio.blobfall.ui.battle.s
-import com.ngstudio.blobfall.ui.kit.Feedback
-import com.ngstudio.blobfall.ui.kit.ProvideFeedback
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.Themes
+import com.ngstudio.roverblaster.MainActivity
+import com.ngstudio.roverblaster.ads.Ads
+import com.ngstudio.roverblaster.bridge.BattleLink
+import com.ngstudio.roverblaster.firebase.FirebaseAnalyticsTracker
+import com.ngstudio.roverblaster.firebase.FirebaseCrashlyticsReporter
+import com.ngstudio.roverblaster.notifications.BlobfallNotifications
+import com.ngstudio.roverblaster.ui.battle.BattleOverlay
+import com.ngstudio.roverblaster.ui.battle.Hud
+import com.ngstudio.roverblaster.ui.battle.Panel
+import com.ngstudio.roverblaster.ui.battle.PauseSettings
+import com.ngstudio.roverblaster.ui.battle.b
+import com.ngstudio.roverblaster.ui.battle.f
+import com.ngstudio.roverblaster.ui.battle.i
+import com.ngstudio.roverblaster.ui.battle.s
+import com.ngstudio.roverblaster.ui.kit.Feedback
+import com.ngstudio.roverblaster.ui.kit.ProvideFeedback
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.Themes
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -153,7 +153,7 @@ class AppModel(val activity: MainActivity) {
                 toast("Achievement: ${def.name} " + "★".repeat(tier), "trophy")
             }
         }
-        upgradeTip = { com.ngstudio.blobfall.data.Texts.upgradeTip(game.upgrades.bestTip().name) }
+        upgradeTip = { com.ngstudio.roverblaster.data.Texts.upgradeTip(game.upgrades.bestTip().name) }
         pauseSettings = {
             val st = game.settings()
             PauseSettings(st.music.toFloat(), st.sfx.toFloat(), st.vibration)
@@ -273,7 +273,7 @@ fun BlobfallApp(activity: MainActivity) {
                     activity.inAppUpdate.updateDownloaded &&
                     !activity.inAppUpdate.promptDismissed
                 ) {
-                    com.ngstudio.blobfall.ui.screens.UpdateReadyBanner(
+                    com.ngstudio.roverblaster.ui.screens.UpdateReadyBanner(
                         onRestart = {
                             activity.game.flush()
                             activity.inAppUpdate.completeUpdate()
@@ -281,7 +281,7 @@ fun BlobfallApp(activity: MainActivity) {
                         onDismiss = { activity.inAppUpdate.dismissPrompt() },
                     )
                 }
-                app.toastText?.let { t -> com.ngstudio.blobfall.ui.screens.Toast(t, app.toastIcon, app.toastKey) { app.toastText = null } }
+                app.toastText?.let { t -> com.ngstudio.roverblaster.ui.screens.Toast(t, app.toastIcon, app.toastKey) { app.toastText = null } }
             }
         }
     }
@@ -289,10 +289,10 @@ fun BlobfallApp(activity: MainActivity) {
 
 /** Re-composes when the save changes (every committed action bumps the data version). */
 @Composable
-fun rememberGameVersion(game: com.ngstudio.blobfall.data.GameData): Long {
+fun rememberGameVersion(game: com.ngstudio.roverblaster.data.GameData): Long {
     var v by remember { androidx.compose.runtime.mutableLongStateOf(game.version) }
     DisposableEffect(game) {
-        val l = com.ngstudio.blobfall.data.GameDataListener { ver, _ -> v = ver }
+        val l = com.ngstudio.roverblaster.data.GameDataListener { ver, _ -> v = ver }
         game.addListener(l)
         onDispose { game.removeListener(l) }
     }

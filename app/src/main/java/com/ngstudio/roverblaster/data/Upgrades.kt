@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 /** Port of game/meta/upgrades.gd: Power, Fire Rate, Armor, Magnet, Crit, Coin Bonus. */
 class Upgrades internal constructor(private val g: GameData) {

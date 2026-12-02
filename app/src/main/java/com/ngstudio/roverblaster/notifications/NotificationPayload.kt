@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import kotlinx.serialization.Serializable
 

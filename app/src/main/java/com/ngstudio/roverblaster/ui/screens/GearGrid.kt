@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.screens
+package com.ngstudio.roverblaster.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,20 +29,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.data.Catalog
-import com.ngstudio.blobfall.ui.kit.Fmt
-import com.ngstudio.blobfall.ui.kit.LocalFeedback
-import com.ngstudio.blobfall.ui.kit.OutlinedText
-import com.ngstudio.blobfall.ui.kit.PIcon
-import com.ngstudio.blobfall.ui.kit.PaperButton
-import com.ngstudio.blobfall.ui.kit.PaperDialog
-import com.ngstudio.blobfall.ui.kit.RoverSprite
-import com.ngstudio.blobfall.ui.kit.paper
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.PaperStyle
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.data.Catalog
+import com.ngstudio.roverblaster.ui.kit.Fmt
+import com.ngstudio.roverblaster.ui.kit.LocalFeedback
+import com.ngstudio.roverblaster.ui.kit.OutlinedText
+import com.ngstudio.roverblaster.ui.kit.PIcon
+import com.ngstudio.roverblaster.ui.kit.PaperButton
+import com.ngstudio.roverblaster.ui.kit.PaperDialog
+import com.ngstudio.roverblaster.ui.kit.RoverSprite
+import com.ngstudio.roverblaster.ui.kit.paper
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.PaperStyle
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 
 /** One-word role of each cannon. */
 internal val CANNON_TAGS = mapOf(
@@ -208,7 +208,7 @@ private fun GearDetail(group: String, g: GearUi, d: GarageData, onResult: (Buy, 
         }
         if (group == "rovers" && g.id.isNotEmpty()) {
             // what the perk does, scored 1..5 on three bars (same perk numbers the battle uses)
-            val pk = Catalog.PERKS[g.id] ?: com.ngstudio.blobfall.data.Perks()
+            val pk = Catalog.PERKS[g.id] ?: com.ngstudio.roverblaster.data.Perks()
             val attack = (1 + (pk.dmg / 0.04).toInt() + (pk.rate / 0.04).toInt() + (pk.crit / 0.03).toInt()).coerceIn(1, 5)
             val defence = (1 + pk.hearts * 2 + (if (pk.shield) 2 else 0) + (if (pk.shieldEvery > 0) 3 else 0) + pk.revive * 2).coerceIn(1, 5)
             val utility = (1 + (pk.coins / 0.06).toInt() + (pk.superAdd / 0.06).toInt() + ((pk.magnet - 1.0) / 0.15).toInt() + (if (pk.dashCd < 2.5) ((2.5 - pk.dashCd) / 0.4).toInt() else 0)).coerceIn(1, 5)

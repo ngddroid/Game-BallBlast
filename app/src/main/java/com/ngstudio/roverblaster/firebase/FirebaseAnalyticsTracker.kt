@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.firebase
+package com.ngstudio.roverblaster.firebase
 
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics

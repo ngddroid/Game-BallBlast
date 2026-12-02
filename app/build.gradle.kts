@@ -9,13 +9,13 @@ plugins {
 }
 
 android {
-    namespace = "com.ngstudio.blobfall"
+    namespace = "com.ngstudio.roverblaster"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.ngstudio.blobfall"
+        applicationId = "com.ngstudio.roverblaster"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.screens
+package com.ngstudio.roverblaster.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -28,15 +28,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.ui.kit.LocalFeedback
-import com.ngstudio.blobfall.ui.kit.OutlinedText
-import com.ngstudio.blobfall.ui.kit.PIcon
-import com.ngstudio.blobfall.ui.kit.PaperButton
-import com.ngstudio.blobfall.ui.kit.paper
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.ui.kit.LocalFeedback
+import com.ngstudio.roverblaster.ui.kit.OutlinedText
+import com.ngstudio.roverblaster.ui.kit.PIcon
+import com.ngstudio.roverblaster.ui.kit.PaperButton
+import com.ngstudio.roverblaster.ui.kit.paper
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 import kotlinx.coroutines.launch
 
 private const val MAX_LEVEL = 10000
@@ -64,7 +64,7 @@ fun RouteTab(d: HomeData, onPlay: (Int) -> Unit, onLocked: (Int) -> Unit) {
             items(MAX_LEVEL, key = { it }) { i -> RouteNode(d, i + 1, onPlay, onLocked) }
         }
         // a solid ribbon, so level nodes scrolling underneath never clash with the title
-        com.ngstudio.blobfall.ui.kit.Ribbon("STAR ROUTE", Styles.Purple, Modifier.align(Alignment.TopCenter).padding(top = 2.dp).width(250.dp))
+        com.ngstudio.roverblaster.ui.kit.Ribbon("STAR ROUTE", Styles.Purple, Modifier.align(Alignment.TopCenter).padding(top = 2.dp).width(250.dp))
         PaperButton("", Styles.Coral, Modifier.align(Alignment.BottomEnd).padding(14.dp).width(58.dp), icon = "play", height = 56.dp) {
             scope.launch { state.animateScrollToItem((cur - 3).coerceAtLeast(0)) }
         }

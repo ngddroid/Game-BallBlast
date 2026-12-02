@@ -1,7 +1,7 @@
-package com.ngstudio.blobfall.ads
+package com.ngstudio.roverblaster.ads
 
 import android.app.Activity
-import com.ngstudio.blobfall.BuildConfig
+import com.ngstudio.roverblaster.BuildConfig
 
 /**
  * One place for rewarded ads. Screens never talk to an ad SDK directly.

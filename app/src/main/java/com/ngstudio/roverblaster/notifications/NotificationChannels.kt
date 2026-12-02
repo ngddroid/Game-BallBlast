@@ -1,10 +1,10 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-import com.ngstudio.blobfall.R
+import com.ngstudio.roverblaster.R
 
 /**
  * Defines and registers Android 8.0+ (API 26+) notification channels for Blobfall.

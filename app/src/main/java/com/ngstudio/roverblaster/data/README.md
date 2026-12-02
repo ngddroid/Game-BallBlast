@@ -1,4 +1,4 @@
-# `com.ngstudio.blobfall.data`: menu game logic in Kotlin
+# `com.ngstudio.roverblaster.data`: menu game logic in Kotlin
 
 A port of the menu-side GDScript (`game/autoload/save.gd`, `game/meta/*.gd`, the menu helpers of
 `game/levels/difficulty.gd`, and the rules that lived in `game/ui/**`). The numbers, prices, unlock
@@ -190,7 +190,7 @@ Settings option lists: `Settings.VIBRATION_OPTIONS / QUALITY_OPTIONS / FPS_OPTIO
 
 ## Tests and fixtures
 
-`./gradlew :app:testDebugUnitTest`: 46 JUnit 4 tests in `app/src/test/java/com/ngstudio/blobfall/data/`.
+`./gradlew :app:testDebugUnitTest`: 46 JUnit 4 tests in `app/src/test/java/com/ngstudio/roverblaster/data/`.
 
 The fixtures (`fixtures/`) were produced by Godot 4.7.2 running the real GDScript on a **copy** of
 `game/`. The project was renamed to `BlobfallPortScratch` so user:// does not touch the real one.

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 /**
  * Bit-exact port of Godot 4's `RandomNumberGenerator` (core/math/random_pcg.* + thirdparty pcg32).

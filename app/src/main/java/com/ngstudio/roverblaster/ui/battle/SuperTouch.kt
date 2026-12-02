@@ -1,14 +1,14 @@
-package com.ngstudio.blobfall.ui.battle
+package com.ngstudio.roverblaster.ui.battle
 
 import android.util.Log
 import android.view.MotionEvent
-import com.ngstudio.blobfall.BuildConfig
+import com.ngstudio.roverblaster.BuildConfig
 import androidx.compose.runtime.mutableIntStateOf
 
 /**
  * Touch handling for the battle HUD's Super (power) button.
  *
- * The button itself takes no touches. [com.ngstudio.blobfall.MainActivity] shows every finger-down to [onTouch]
+ * The button itself takes no touches. [com.ngstudio.roverblaster.MainActivity] shows every finger-down to [onTouch]
  * before dispatching it: a finger that lands inside the hit circle while the Super is charged fires it at once,
  * and the very same touch still reaches Godot, so the rover keeps steering and shooting with that finger.
  * A second finger can tap the button while the first one steers. Nothing is ever swallowed, so reaching for the

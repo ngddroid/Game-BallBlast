@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 import java.io.File
 import java.nio.file.Files
@@ -20,8 +20,8 @@ import org.junit.Assert.fail
 /** Reference data dumped from the real GDScript by Godot 4.7.2 (see fixtures/README in data/README.md). */
 object Fixtures {
     val dir: File = listOf(
-        "src/test/java/com/ngstudio/blobfall/data/fixtures",
-        "app/src/test/java/com/ngstudio/blobfall/data/fixtures",
+        "src/test/java/com/ngstudio/roverblaster/data/fixtures",
+        "app/src/test/java/com/ngstudio/roverblaster/data/fixtures",
     ).map { File(it) }.firstOrNull { it.isDirectory } ?: error("fixtures folder not found from " + File(".").absolutePath)
 
     fun file(name: String) = File(dir, name)

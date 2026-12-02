@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 /**
  * Read-only snapshots for the native screens, with the same texts the Godot menus showed.

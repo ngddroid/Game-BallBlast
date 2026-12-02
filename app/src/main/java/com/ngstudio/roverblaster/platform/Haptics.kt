@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.platform
+package com.ngstudio.roverblaster.platform
 
 import android.content.Context
 import android.os.Build

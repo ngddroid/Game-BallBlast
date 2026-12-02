@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.ui.kit
+package com.ngstudio.roverblaster.ui.kit
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.Animatable
@@ -70,12 +70,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ngstudio.blobfall.R
-import com.ngstudio.blobfall.ui.theme.Ink
-import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
-import com.ngstudio.blobfall.ui.theme.PaperStyle
-import com.ngstudio.blobfall.ui.theme.Styles
-import com.ngstudio.blobfall.ui.theme.Type
+import com.ngstudio.roverblaster.R
+import com.ngstudio.roverblaster.ui.theme.Ink
+import com.ngstudio.roverblaster.ui.theme.LocalMenuTheme
+import com.ngstudio.roverblaster.ui.theme.PaperStyle
+import com.ngstudio.roverblaster.ui.theme.Styles
+import com.ngstudio.roverblaster.ui.theme.Type
 
 /** Sounds and haptics for UI interactions (wired to MenuAudio and the vibrator by the app). */
 interface Feedback {

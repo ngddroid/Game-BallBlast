@@ -1,8 +1,8 @@
-package com.ngstudio.blobfall.firebase
+package com.ngstudio.roverblaster.firebase
 
 import android.content.Context
 import com.google.firebase.FirebaseApp
-import com.ngstudio.blobfall.notifications.BlobfallNotifications
+import com.ngstudio.roverblaster.notifications.BlobfallNotifications
 
 /**
  * Entry point for initializing Firebase services in the app.

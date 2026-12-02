@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.bridge
+package com.ngstudio.roverblaster.bridge
 
 import android.content.Context
 import android.content.Intent
@@ -6,16 +6,16 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import com.ngstudio.blobfall.BuildConfig
-import com.ngstudio.blobfall.ads.Ads
-import com.ngstudio.blobfall.legal.LegalActivity
+import com.ngstudio.roverblaster.BuildConfig
+import com.ngstudio.roverblaster.ads.Ads
+import com.ngstudio.roverblaster.legal.LegalActivity
 import org.godotengine.godot.Godot
 import org.godotengine.godot.plugin.GodotPlugin
 import org.godotengine.godot.plugin.SignalInfo
 import org.godotengine.godot.plugin.UsedByGodot
 
 /**
- * Godot plugin registered by [com.ngstudio.blobfall.MainActivity].
+ * Godot plugin registered by [com.ngstudio.roverblaster.MainActivity].
  * GDScript reaches it with `Engine.get_singleton("BlastBridge")` (see game/autoload/bridge.gd).
  * Methods annotated with [UsedByGodot] run on the Godot thread.
  */

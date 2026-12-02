@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
@@ -11,8 +11,8 @@ import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.ngstudio.blobfall.MainActivity
-import com.ngstudio.blobfall.R
+import com.ngstudio.roverblaster.MainActivity
+import com.ngstudio.roverblaster.R
 import java.net.HttpURLConnection
 import java.net.URL
 

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import android.Manifest
 import android.app.Activity

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.data
+package com.ngstudio.roverblaster.data
 
 /** Fixed texts of the Godot menus/dialogs that belong to game logic (toasts, dialog bodies). */
 object Texts {

@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.bridge
+package com.ngstudio.roverblaster.bridge
 
 import android.app.Activity
 import android.graphics.Rect

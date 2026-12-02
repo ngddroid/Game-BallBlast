@@ -1,4 +1,4 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import android.Manifest
 import android.content.Context
@@ -6,8 +6,8 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
-import com.ngstudio.blobfall.BuildConfig
-import com.ngstudio.blobfall.firebase.FirebaseCrashlyticsReporter
+import com.ngstudio.roverblaster.BuildConfig
+import com.ngstudio.roverblaster.firebase.FirebaseCrashlyticsReporter
 
 /**
  * Public entry point for Blobfall's notification system (Firebase Cloud Messaging + Local).

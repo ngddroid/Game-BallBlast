@@ -1,8 +1,8 @@
-package com.ngstudio.blobfall.notifications
+package com.ngstudio.roverblaster.notifications
 
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import com.ngstudio.blobfall.firebase.FirebaseCrashlyticsReporter
+import com.ngstudio.roverblaster.firebase.FirebaseCrashlyticsReporter
 
 /**
  * Firebase Cloud Messaging service following official FCM Android documentation.
