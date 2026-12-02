@@ -38,6 +38,7 @@ import kotlinx.serialization.json.buildJsonObject
 
 /** Top-level destinations of the native app. The battle playground itself is drawn by Godot underneath. */
 sealed class Route {
+    data object StudioIntro : Route()
     data object Splash : Route()
     data object Onboarding : Route()
     data class Home(val tab: String = "play") : Route()
@@ -66,7 +67,7 @@ class BattleUi {
  * App state holder. Owns navigation, the battle UI and the link to Godot. Screens read and change state through it.
  */
 class AppModel(val activity: MainActivity) {
-    var route by mutableStateOf<Route>(Route.Splash)
+    var route by mutableStateOf<Route>(Route.StudioIntro)
     /** Popup shown over the menus (null = none). */
     var popup by mutableStateOf<(@Composable () -> Unit)?>(null)
     var toastText by mutableStateOf<String?>(null)
@@ -216,6 +217,7 @@ fun BlobfallApp(activity: MainActivity) {
     LaunchedEffect(app.route) {
         activity.setFullScreen(app.route is Route.Battle)
         val screenName = when (val r = app.route) {
+            is Route.StudioIntro -> "studio_intro"
             is Route.Splash -> "splash"
             is Route.Onboarding -> "onboarding"
             is Route.Home -> "home_${r.tab}"
@@ -235,7 +237,7 @@ fun BlobfallApp(activity: MainActivity) {
     }
     LaunchedEffect(activity.pendingNotificationTab, app.route) {
         val tab = activity.pendingNotificationTab ?: return@LaunchedEffect
-        if (app.route !is Route.Splash && app.route !is Route.Battle) {
+        if (app.route !is Route.StudioIntro && app.route !is Route.Splash && app.route !is Route.Battle) {
             app.route = Route.Home(tab)
             activity.pendingNotificationTab = null
         }
@@ -266,6 +268,7 @@ fun BlobfallApp(activity: MainActivity) {
                 }
                 if (app.route !is Route.Battle) app.popup?.invoke()
                 if (app.route !is Route.Battle &&
+                    app.route !is Route.StudioIntro &&
                     app.route !is Route.Splash &&
                     activity.inAppUpdate.updateDownloaded &&
                     !activity.inAppUpdate.promptDismissed

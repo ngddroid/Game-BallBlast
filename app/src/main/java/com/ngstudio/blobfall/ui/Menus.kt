@@ -47,6 +47,7 @@ import com.ngstudio.blobfall.ui.screens.RouteTab
 import com.ngstudio.blobfall.ui.screens.SettingsScreen
 import com.ngstudio.blobfall.ui.screens.ShopTab
 import com.ngstudio.blobfall.ui.screens.SplashScreen
+import com.ngstudio.blobfall.ui.screens.StudioIntroScreen
 import com.ngstudio.blobfall.ui.theme.Ink
 import com.ngstudio.blobfall.ui.theme.LocalMenuTheme
 import com.ngstudio.blobfall.ui.theme.Styles
@@ -137,6 +138,9 @@ fun Menus(app: AppModel, version: Long) {
     }
 
     when (val r = app.route) {
+        Route.StudioIntro -> StudioIntroScreen {
+            app.route = Route.Splash
+        }
         Route.Splash -> SplashScreen(ready = true) {
             game.ensureToday()
             app.route = if (game.onboardingDone()) Route.Home() else Route.Onboarding
