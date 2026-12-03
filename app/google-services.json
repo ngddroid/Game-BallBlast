@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "963425120324",
-    "project_id": "ballblast-367ca",
-    "storage_bucket": "ballblast-367ca.firebasestorage.app"
+    "project_number": "783474778581",
+    "project_id": "game-roverblastercannonpop",
+    "storage_bucket": "game-roverblastercannonpop.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:963425120324:android:e3c59c9d6367c170164c11",
+        "mobilesdk_app_id": "1:783474778581:android:5ca68c943b02e4845f9d5c",
         "android_client_info": {
           "package_name": "com.ngstudio.roverblaster"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCGSa13dLis_t_0K0Yqv54XGL7q2u2Zya8"
+          "current_key": "AIzaSyCNLaREho9405LIBHCp8r4wccx8oTOW7no"
         }
       ],
       "services": {
