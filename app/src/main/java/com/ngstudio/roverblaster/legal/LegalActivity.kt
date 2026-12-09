@@ -3,13 +3,16 @@ package com.ngstudio.roverblaster.legal
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
@@ -23,8 +26,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 /**
- * Terms of Use / Privacy Policy screen: a game-styled top bar and a WebView showing the
- * themed HTML bundled in `assets/legal/`. JavaScript is off; web links open in the browser.
+ * Terms of Use / Privacy Policy screen: a game-styled top bar and a WebView. It prefers the hosted
+ * web copy (see [PRIVACY_POLICY_URL] / [TERMS_URL]) and automatically falls back to the matching
+ * bundled `assets/legal/` copy if the web page cannot be reached (offline, timeout, 404, ...), so
+ * the pages always open. JavaScript is off; links to other sites and mailto open in the browser.
  */
 class LegalActivity : ComponentActivity() {
 
@@ -40,6 +45,10 @@ class LegalActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val page = if (intent.getStringExtra(EXTRA_PAGE) == PAGE_PRIVACY) PAGE_PRIVACY else PAGE_TERMS
         val title = if (page == PAGE_PRIVACY) "Privacy Policy" else "Terms of Use"
+        val assetUrl = "file:///android_asset/legal/$page.html"
+        // Prefer the hosted copy; blank falls back to the bundled asset only.
+        val webUrl = (if (page == PAGE_PRIVACY) PRIVACY_POLICY_URL else TERMS_URL).trim().ifBlank { null }
+        val webHost = webUrl?.let { runCatching { Uri.parse(it).host }.getOrNull() }
         val dp = resources.displayMetrics.density
         // Fredoka is a variable font; ask for the semi-bold instance (Android 8+), else the plain file.
         val display = runCatching {
@@ -98,16 +107,40 @@ class LegalActivity : ComponentActivity() {
             settings.allowContentAccess = false
             settings.domStorageEnabled = false
             webViewClient = object : WebViewClient() {
+                // If the hosted page fails to load, drop to the bundled copy (once).
+                private var usedFallback = false
+
+                private fun fallBackToAsset(view: WebView, request: WebResourceRequest) {
+                    if (webUrl != null && !usedFallback && request.isForMainFrame) {
+                        usedFallback = true
+                        view.loadUrl(assetUrl)
+                    }
+                }
+
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val url = request.url
-                    if (url.scheme == "file" && url.path?.startsWith("/android_asset/legal/") == true) return false
-                    if (url.scheme == "https" || url.scheme == "mailto") {
+                    val scheme = url.scheme
+                    // Keep our own pages in the WebView: bundled assets, or links on the hosted site.
+                    if (scheme == "file" && url.path?.startsWith("/android_asset/legal/") == true) return false
+                    if (webHost != null && (scheme == "http" || scheme == "https") && url.host == webHost) return false
+                    // Server redirects of our own page load (no user gesture) stay in the WebView.
+                    if (request.isForMainFrame && !request.hasGesture() && (scheme == "http" || scheme == "https")) return false
+                    // A user tapped a link to another site, or a mailto: open it outside the app.
+                    if (scheme == "https" || scheme == "http" || scheme == "mailto") {
                         runCatching { startActivity(Intent(Intent.ACTION_VIEW, url)) }
                     }
                     return true
                 }
+
+                override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                    fallBackToAsset(view, request)
+                }
+
+                override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: WebResourceResponse) {
+                    fallBackToAsset(view, request)
+                }
             }
-            loadUrl("file:///android_asset/legal/$page.html")
+            loadUrl(webUrl ?: assetUrl)
         }
         root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
@@ -136,6 +169,15 @@ class LegalActivity : ComponentActivity() {
         const val PAGE_TERMS = "terms"
         const val PAGE_PRIVACY = "privacy"
         private const val NIGHT = 0xFFFFE7C2.toInt()
+
+        /**
+         * Hosted copies of the two legal pages. When a URL is set, the screen loads it from the web
+         * and automatically falls back to the matching bundled asset in `assets/legal/` if the web
+         * copy cannot be reached (offline, timeout, 404, ...). Set either to "" to load only the
+         * bundled copy for that page.
+         */
+        private const val PRIVACY_POLICY_URL = "https://game-roverblastercannonpop.web.app/privacy_policy.html"
+        private const val TERMS_URL = "https://game-roverblastercannonpop.web.app/terms_conditions.html"
 
         fun intent(context: Context, page: String): Intent =
             Intent(context, LegalActivity::class.java).putExtra(EXTRA_PAGE, page)
