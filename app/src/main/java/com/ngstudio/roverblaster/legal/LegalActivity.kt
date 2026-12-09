@@ -45,7 +45,9 @@ class LegalActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val page = if (intent.getStringExtra(EXTRA_PAGE) == PAGE_PRIVACY) PAGE_PRIVACY else PAGE_TERMS
         val title = if (page == PAGE_PRIVACY) "Privacy Policy" else "Terms of Use"
-        val assetUrl = "file:///android_asset/legal/$page.html"
+        // Bundled file names (match the hosted page names, not the "privacy"/"terms" page keys).
+        val assetFile = if (page == PAGE_PRIVACY) "privacy_policy.html" else "terms_conditions.html"
+        val assetUrl = "file:///android_asset/legal/$assetFile"
         // Prefer the hosted copy; blank falls back to the bundled asset only.
         val webUrl = (if (page == PAGE_PRIVACY) PRIVACY_POLICY_URL else TERMS_URL).trim().ifBlank { null }
         val webHost = webUrl?.let { runCatching { Uri.parse(it).host }.getOrNull() }
