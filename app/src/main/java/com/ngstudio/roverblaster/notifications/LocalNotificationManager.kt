@@ -229,7 +229,7 @@ object LocalNotificationManager {
             payload = NotificationPayload(
                 id = ID_CHEST_READY,
                 title = "Your Chest is Ready!",
-                body = "Pop back into Rover Blaster: Cannon Pop to crack open your chest and grab your loot.",
+                body = "Pop back into Blobfall: Ball Blaster to crack open your chest and grab your loot.",
                 channelId = NotificationChannels.CHANNEL_REWARDS,
                 routeTab = "quests",
             ),
@@ -247,7 +247,7 @@ object LocalNotificationManager {
             payload = NotificationPayload(
                 id = ID_DAILY_REWARD,
                 title = "Daily Reward Waiting!",
-                body = "Your daily gift and fresh quests are ready in Rover Blaster: Cannon Pop.",
+                body = "Your daily gift and fresh quests are ready in Blobfall: Ball Blaster.",
                 channelId = NotificationChannels.CHANNEL_REWARDS,
                 routeTab = "play",
             ),

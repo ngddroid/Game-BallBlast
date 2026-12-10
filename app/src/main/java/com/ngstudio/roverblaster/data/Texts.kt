@@ -52,7 +52,7 @@ object Texts {
     const val RESET2_TEXT = "Last chance! Your whole journey will start again from Level 1."
     const val RESET2_YES = "ERASE"
     const val CREDITS_TITLE = "CREDITS"
-    const val CREDITS_TEXT = "Rover Blaster: Cannon Pop\nGame design, art, sound and code made for this game.\n\nBuilt with Godot Engine (MIT license).\nFonts: Lilita One and Nunito (SIL Open Font License)."
+    const val CREDITS_TEXT = "Blobfall: Ball Blaster\nGame design, art, sound and code made for this game.\n\nBuilt with Godot Engine (MIT license).\nFonts: Lilita One and Nunito (SIL Open Font License)."
     const val FOCUS_SUB = "Lift your finger to slow time instead of pausing"
     const val DMG_NUMBERS_SUB = "Show floating damage on hits"
     const val REDUCED_MOTION_SUB = "No screen shake or flashes"

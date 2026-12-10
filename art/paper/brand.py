@@ -99,7 +99,7 @@ def logo_sub():
     sp.piece(band, 'coral', thick=5)
     sp.ink(sp.stitches([(W / 2 - 262, y0 + 8), (W / 2 + 262, y0 + 8)], 6, 4, 2.0), INK, 0.4)
     sp.ink(sp.stitches([(W / 2 - 262, y1 - 8), (W / 2 + 262, y1 - 8)], 6, 4, 2.0), INK, 0.4)
-    t = sp.text(W / 2, (y0 + y1) / 2 + 2, 'ROVER  BLASTER', 50, anchor='mm')
+    t = sp.text(W / 2, (y0 + y1) / 2 + 2, 'BALL  BLASTER', 50, anchor='mm')
     sp.layer(sp.move(t, 0, 3), D('coral'), edge=0, shadow=0, grain=0.5)
     sp.layer(t, CREAM, edge=0.4, shadow=0.3)
     return sp.finish(border=6, hair=0.28, shadow=0.32, off=(2, 4), blur=3.5, target=(600, None))
