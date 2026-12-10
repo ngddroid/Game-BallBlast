@@ -101,6 +101,10 @@ class LegalActivity : ComponentActivity() {
         }, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
         root.addView(bar, LinearLayout.LayoutParams(-1, (72 * dp).toInt()))
 
+        // True once the hosted page failed and we dropped to the bundled copy. Kept in onCreate scope
+        // so the Back handler can leave the screen instead of returning to the failed hosted URL.
+        var usedFallback = false
+
         web = WebView(this).apply {
             setBackgroundColor(NIGHT)
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -109,9 +113,6 @@ class LegalActivity : ComponentActivity() {
             settings.allowContentAccess = false
             settings.domStorageEnabled = false
             webViewClient = object : WebViewClient() {
-                // If the hosted page fails to load, drop to the bundled copy (once).
-                private var usedFallback = false
-
                 private fun fallBackToAsset(view: WebView, request: WebResourceRequest) {
                     if (webUrl != null && !usedFallback && request.isForMainFrame) {
                         usedFallback = true
@@ -141,6 +142,13 @@ class LegalActivity : ComponentActivity() {
                 override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: WebResourceResponse) {
                     fallBackToAsset(view, request)
                 }
+
+                override fun onPageFinished(view: WebView, url: String) {
+                    // Once the bundled copy is showing, drop the failed hosted URL from history so the
+                    // device Back button leaves the screen instead of returning to the WebView's
+                    // "web page not available" error page.
+                    if (usedFallback && url == assetUrl) view.clearHistory()
+                }
             }
             loadUrl(webUrl ?: assetUrl)
         }
@@ -157,7 +165,8 @@ class LegalActivity : ComponentActivity() {
         }
 
         onBackPressedDispatcher.addCallback(this) {
-            if (web.canGoBack()) web.goBack() else finish()
+            // After a fallback, never step back into the failed hosted page — just leave.
+            if (!usedFallback && web.canGoBack()) web.goBack() else finish()
         }
     }
 
