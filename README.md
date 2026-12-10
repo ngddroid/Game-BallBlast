@@ -1,6 +1,6 @@
 # Blobfall: Rover Blaster
 
-Package `com.ngstudio.roverblaster`. An original arcade shooter: Zippy's rover blasts bouncing jelly **Gloobs**
+Package `com.ngstudio.blobfall`. An original arcade shooter: Zippy's rover blasts bouncing jelly **Gloobs**
 that split into smaller ones. 10,000 levels on a Star Route through 8 planets, a boss every 10th level.
 
 **Two layers in one Android app:**
@@ -91,7 +91,7 @@ python3 tools/gen_ui.py              # paper buttons, cards, panels (9-slice)
 ## QA on a device
 Launch arguments through `adb` (the debug-only ones are marked):
 ```bash
-adb shell am start -n com.ngstudio.roverblaster/.MainActivity -e args "--super-refill"
+adb shell am start -n com.ngstudio.blobfall/.MainActivity -e args "--super-refill"
 ```
 - `--cannon <id>`, `--rover <id>`, `--side <id>` (debug): battles use that gear without owning it.
 - `--super-refill` (debug): the Super recharges at once, for testing the power button.
@@ -113,7 +113,7 @@ Desktop runs of the playground (Godot HUD, handy for screenshots):
 * Release: "Finish Level X first" + Play Level X until a real ad SDK is added. TRY in the Garage is hidden until then.
 
 ## Adding AdMob later
-Write `AdMobGateway : AdGateway` in `app/src/main/java/com/ngstudio/roverblaster/ads/`, return it from `Ads.gateway`
+Write `AdMobGateway : AdGateway` in `app/src/main/java/com/ngstudio/blobfall/ads/`, return it from `Ads.gateway`
 for release, add the Google Mobile Ads SDK + UMP consent, add the INTERNET permission, then update the privacy
 policy (`app/src/main/assets/legal/privacy.html`) and the Play Data safety form. No screen changes are needed:
 level unlocks, revives and Garage TRY already call the rewarded-ad gateway.
